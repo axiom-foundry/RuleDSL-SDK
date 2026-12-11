@@ -51,4 +51,18 @@ The verifier reports `AXBC=4` and `LANG=0.10`. Evaluate with an `amount_minor` i
 | 10,000,000.00 | 1000000000 | ALLOW |
 | 10,000,000.01 | 1000000001 | REVIEW |
 
+With the Python binding installed, run this from the example directory inside the extracted bundle.
+
+```python
+import os
+from pathlib import Path
+from ruledsl import RuleDSL
+
+library = "ruledsl_capi.dll" if os.name == "nt" else "libruledsl_capi.so"
+with RuleDSL(str((Path("../../bin") / library).resolve())) as engine:
+    policy = engine.compile(Path("exact_minor_units.rule").read_text(encoding="utf-8"))
+    for amount in (1_000_000_000, 1_000_000_001):
+        print(amount, engine.evaluate(policy, {"amount_minor": amount}).action)
+```
+
 Use decimal-to-minor-unit conversion in the host and keep integer values and intermediates within ±(2^53 − 1). Recompile a policy after adding the directive. [Profile and migration details](../../docs/compatibility_matrix.md)

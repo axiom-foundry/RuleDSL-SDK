@@ -111,7 +111,7 @@ operations checklist, use the
   Get-Content .\RuleDSL-SDK-v1.1.0-windows-x86_64.SHA256SUMS.txt
   ```
 
-  Then use the library from the bundle's `bin/`.
+  Then use the library from the bundle's `bin/`. When a rule catalog mixes AXBC3 and AXBC4, the Python 1.2.0 MCP server reports the first compiled rule's schema in `engine_info.bytecode_schema_version`. Use `ruledslc verify` or the binding's compatibility query to identify the profile of a particular artifact.
 
 - **A rule library**: a directory holding `manifest.json` plus the rule
   files it declares. The published wheel includes an example; print its

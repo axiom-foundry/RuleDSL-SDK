@@ -109,6 +109,10 @@ your target hardware and workload.
 
 ## Published determinism evidence
 
+### v1.1.0 exact spending limit
+
+The release candidate compiled the same threshold policy on Ubuntu 24.04 and Windows Server 2022 (x86_64). Both returned `ALLOW` at 1,000,000,000 kuruş and `REVIEW` at 1,000,000,001. Both produced AXBC4 bytecode with SHA-256 `bfffbbb075bab4999f1816191454f13a4ace291d8e5c234008fdc08f772bee69`. The package workflows repeat these checks on the tagged release. [Runnable example](examples/02_threshold_gate/) · [Linux candidate run](https://github.com/axiom-foundry/RuleDSL-SDK/actions/runs/48854936442) · [Windows candidate run](https://github.com/axiom-foundry/RuleDSL-SDK/actions/runs/48854941578)
+
 ### v1.0.3 server and desktop results
 
 The published Linux and Windows packages matched **276/276 reference outputs** across **9 x86_64 hosts**. Each of the 138 fresh processes ran the same two cases, one policy decision and one expected error. The decision matched its 60-byte reference and the error matched its 29-byte reference and status code.
