@@ -222,6 +222,7 @@ jobs:
         shell: pwsh
         run: |
           $tag = if ($env:GITHUB_REF_NAME) { $env:GITHUB_REF_NAME } else { "manual" }
+          $tag = $tag -creplace '[^a-zA-Z0-9._-]', '-'
           $prefix = "RuleDSL-SDK-$tag-windows-x86_64"
           $stage = "$env:GITHUB_WORKSPACE\out\$prefix"
           New-Item -ItemType Directory -Force -Path $stage | Out-Null

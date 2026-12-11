@@ -26,10 +26,7 @@ If your team is evaluating embedded rule engines for production use, reach out â
 
 ## Contact
 
-For evaluation requests and partnership inquiries:
-
-- GitHub: [github.com/axiom-foundry/RuleDSL-SDK](https://github.com/axiom-foundry/RuleDSL-SDK)
-- Email: See repository contact information
+[Request a commercial evaluation](https://github.com/axiom-foundry/RuleDSL-SDK/issues/new?title=Commercial%20evaluation%20request). Tell us your target operating system and integration language. This opens a public GitHub issue. Customer rules, transaction data and contract details belong in the private onboarding conversation.
 
 ## References
 

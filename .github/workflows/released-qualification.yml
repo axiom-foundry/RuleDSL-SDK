@@ -1,0 +1,79 @@
+name: Qualify published RuleDSL v1.1.0 packages
+on:
+  workflow_dispatch:
+permissions:
+  contents: read
+env:
+  SDK: 5ae9f804b827bd81d152062e7f83bc2d0db8a469
+jobs:
+  paired-linux:
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - {slot: 1, host: ubuntu-24.04}
+          - {slot: 2, host: ubuntu-22.04}
+          - {slot: 3, host: ubuntu-24.04}
+          - {slot: 4, host: ubuntu-22.04}
+    runs-on: ${{ matrix.host }}
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803 # v6
+        with:
+          fetch-depth: 0
+          persist-credentials: false
+      - name: Verify the Linux release and share identical read-only inputs
+        shell: bash
+        run: |
+          set -euo pipefail
+          bundle=RuleDSL-SDK-v1.1.0-linux-x86_64
+          mkdir "$RUNNER_TEMP/corpus"
+          git archive "$SDK" | tar -x -C "$RUNNER_TEMP/corpus"
+          curl -fsSL --retry 3 "https://github.com/axiom-foundry/RuleDSL-SDK/releases/download/v1.1.0/$bundle.tar.gz" -o "$RUNNER_TEMP/linux.tar.gz"
+          echo "e7a43076a891865d739656ea3370dd75cd7e0e0017d8025d6f98f7247aa3352a  $RUNNER_TEMP/linux.tar.gz" | sha256sum --check -
+          tar -xzf "$RUNNER_TEMP/linux.tar.gz" -C "$RUNNER_TEMP"
+          CORPUS="$RUNNER_TEMP/corpus" BUNDLE_DIR="$RUNNER_TEMP/$bundle" OUT="$PWD/results" bash reports/cross_machine_replay_v1/v1.1.0/runner/paired/linux.sh
+      - name: Compare every pair directly and with the published reference
+        run: python3 reports/cross_machine_replay_v1/v1.1.0/runner/paired/verify.py "$RUNNER_TEMP/corpus" results
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4
+        with:
+          name: linux-slot-${{ github.run_attempt }}-${{ matrix.slot }}
+          path: results/
+          if-no-files-found: error
+          retention-days: 60
+
+  windows-native:
+    strategy:
+      fail-fast: false
+      matrix:
+        slot: [1, 2, 3, 4, 5, 6, 7, 8]
+    runs-on: windows-2022
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803 # v6
+        with:
+          fetch-depth: 0
+          persist-credentials: false
+      - name: Verify the native Windows bundle and replay in fresh processes
+        shell: pwsh
+        run: |
+          $ErrorActionPreference = 'Stop'
+          $bundle = 'RuleDSL-SDK-v1.1.0-windows-x86_64'
+          $archive = Join-Path $env:RUNNER_TEMP "$bundle.zip"
+          $corpus = Join-Path $env:RUNNER_TEMP 'corpus'
+          git -c core.autocrlf=false archive --format=zip "--output=$env:RUNNER_TEMP/corpus.zip" $env:SDK
+          if ($LASTEXITCODE -ne 0) { throw 'Corpus export failed' }
+          Expand-Archive "$env:RUNNER_TEMP/corpus.zip" $corpus
+          Invoke-WebRequest "https://github.com/axiom-foundry/RuleDSL-SDK/releases/download/v1.1.0/$bundle.zip" -OutFile $archive
+          if ((Get-FileHash $archive -Algorithm SHA256).Hash -ne '736a6ba3ba727092f26212128b9e0bdcd7746b80261c80114ff400231191c94b') { throw 'Windows release checksum mismatch' }
+          Expand-Archive $archive $env:RUNNER_TEMP
+          python reports/cross_machine_replay_v1/v1.1.0/runner/paired/windows.py $corpus "$env:RUNNER_TEMP/$bundle" results
+          if ($LASTEXITCODE -ne 0) { throw 'Native Windows replay failed' }
+          Get-Content results/runtime.json
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4
+        if: always()
+        with:
+          name: windows-slot-${{ github.run_attempt }}-${{ matrix.slot }}
+          path: results/
+          if-no-files-found: error
+          retention-days: 60

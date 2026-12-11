@@ -52,6 +52,23 @@ gcc -std=c11 -O2 -Wall -Wextra -I include examples/c/minimal_eval.c -L bin -lrul
 clang -std=c11 -O2 -Wall -Wextra -I include examples/c/minimal_eval.c -L bin -lruledsl_capi -o minimal_eval
 ```
 
+### Debian 12 and the v1.1.0 command-line compiler
+
+The published x86_64 engine library works with Debian 12's stock C++ runtime.
+The standalone compiler in that release requires the newer `GLIBCXX_3.4.32` symbol.
+For the CLI, install Python 3, CA certificates and `zstd`, then run these commands
+from the unpacked SDK. Use a new directory for the two user-local GCC libraries.
+
+```bash
+curl -fsSLO https://raw.githubusercontent.com/axiom-foundry/RuleDSL-SDK/6eb1b20129c3f1f5de4a42ad24fc2101e385c07d/Tools/release_bundle/install_cli_runtime.py
+python3 install_cli_runtime.py "$PWD/ruledsl-cli-runtime"
+LD_LIBRARY_PATH="$PWD/ruledsl-cli-runtime" ./bin/ruledslc compile examples/01_risk_scoring/rules.rule -o rules.axbc --lang 0.9 --target axbc3
+LD_LIBRARY_PATH="$PWD/ruledsl-cli-runtime" ./bin/ruledslc verify rules.axbc
+```
+
+The helper checks both conda-forge package digests. The two environment assignments apply only to the CLI processes.
+Applications using the shipped C, Python or C# bindings can use the system libraries directly.
+
 ## Compile a rule to bytecode
 
 Turn a rule into deterministic bytecode with the bundled `ruledslc` compiler (the `minimal_eval`

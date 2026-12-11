@@ -1,0 +1,269 @@
+{
+  "ec2": {
+    "cleanup": {
+      "group_removed": true,
+      "instance_states": [
+        "terminated",
+        "terminated"
+      ],
+      "remaining_volumes": 0,
+      "transfer_bucket_removed": true
+    },
+    "elapsed_seconds": 80.0,
+    "hosts": {
+      "ec2-c7i-flex-large": {
+        "ami": "ami-086cdc5fb4423be9f",
+        "archive_sha256": "3f2a098894f1b4b52d7cd15a5f846a439d0c3cc14a09deb4d9f6ea7f7e18116b",
+        "bytes": 19079,
+        "instance_type": "c7i-flex.large",
+        "region": "eu-north-1",
+        "workflow_commit": "84dfdacd08b247d8d74f0b763652a2e185225b81"
+      },
+      "ec2-t3-small": {
+        "ami": "ami-086cdc5fb4423be9f",
+        "archive_sha256": "1bdf9dcc060199720e85aeaeaf11a1727bb2e9dcfc7318217b4166b87d6d0cd8",
+        "bytes": 19046,
+        "instance_type": "t3.small",
+        "region": "eu-north-1",
+        "workflow_commit": "84dfdacd08b247d8d74f0b763652a2e185225b81"
+      }
+    },
+    "transport": "Content-hashed guest archives via short-lived private S3 objects"
+  },
+  "github": {
+    "artifacts": [
+      {
+        "digest": "sha256:e5791b60e389096143f7f8d77beef8788d425aed8c48c59386bed739cfeae497",
+        "file": "linux-slot-1-1.zip",
+        "id": 16564540920,
+        "name": "linux-slot-1-1",
+        "size_in_bytes": 166156
+      },
+      {
+        "digest": "sha256:76a81169d20f8614d3ff5e47fdb2659a1b684e041c29d4d8ea94f1715da70e6b",
+        "file": "linux-slot-1-2.zip",
+        "id": 16565035388,
+        "name": "linux-slot-1-2",
+        "size_in_bytes": 166012
+      },
+      {
+        "digest": "sha256:0b0e45c43d65d84dec3d3fac01ef6c43abf6c908689e433b1fdbc979be99f1ba",
+        "file": "linux-slot-1-3.zip",
+        "id": 16564591304,
+        "name": "linux-slot-1-3",
+        "size_in_bytes": 166159
+      },
+      {
+        "digest": "sha256:7c170542ba05f8905f2db4d33625d0063912151be904db89d2bfd9a6efe4d2be",
+        "file": "linux-slot-1-4.zip",
+        "id": 16563189978,
+        "name": "linux-slot-1-4",
+        "size_in_bytes": 166051
+      },
+      {
+        "digest": "sha256:7e8a7c498612690a71311cf6809cb0799bf04b80c5e7ca788942e609703c8557",
+        "file": "windows-slot-1-1.zip",
+        "id": 16564257960,
+        "name": "windows-slot-1-1",
+        "size_in_bytes": 17744
+      },
+      {
+        "digest": "sha256:7e6b65c62eb5ad94ecf5a086d27e9ac05cd1e17de5138b0b3ce7a14bb4d64df4",
+        "file": "windows-slot-1-2.zip",
+        "id": 16563222315,
+        "name": "windows-slot-1-2",
+        "size_in_bytes": 17750
+      },
+      {
+        "digest": "sha256:b049698e71ffd568c0f047c7069d09737d8ec26ec6c6d92899b5a7710a9449ea",
+        "file": "windows-slot-1-3.zip",
+        "id": 16564241267,
+        "name": "windows-slot-1-3",
+        "size_in_bytes": 17739
+      },
+      {
+        "digest": "sha256:1947c1e1e9936175d7e66a5728c119b3d38df418033180b7eb6c837cc16224f7",
+        "file": "windows-slot-1-4.zip",
+        "id": 16563314739,
+        "name": "windows-slot-1-4",
+        "size_in_bytes": 17738
+      },
+      {
+        "digest": "sha256:cdb7003cf0bcfa61fc91e1220349bc92603e5a7ba344a2e8f7ecceb3d896c7b9",
+        "file": "windows-slot-1-5.zip",
+        "id": 16563169852,
+        "name": "windows-slot-1-5",
+        "size_in_bytes": 17738
+      },
+      {
+        "digest": "sha256:e78071a082116c00978c75b1c0b11d0d8712eba705474b8d767377cfd84d9258",
+        "file": "windows-slot-1-6.zip",
+        "id": 16563733489,
+        "name": "windows-slot-1-6",
+        "size_in_bytes": 17736
+      },
+      {
+        "digest": "sha256:c044f6f707661aee028b6fbcebdc4a99dbceb7a80623d10709b20b15f8385b05",
+        "file": "windows-slot-1-7.zip",
+        "id": 16564167982,
+        "name": "windows-slot-1-7",
+        "size_in_bytes": 17739
+      },
+      {
+        "digest": "sha256:7bc2a7132f3e53c48b12b1f70cf44dca9a5c8c5108222ad78c3d07f9be31d602",
+        "file": "windows-slot-1-8.zip",
+        "id": 16563349690,
+        "name": "windows-slot-1-8",
+        "size_in_bytes": 17738
+      }
+    ],
+    "conclusion": "success",
+    "event": "push",
+    "head_branch": "evidence/v1.1.0-customer-replay",
+    "head_sha": "6eb1b20129c3f1f5de4a42ad24fc2101e385c07d",
+    "html_url": "https://github.com/axiom-foundry/RuleDSL-SDK/actions/runs/48863419365",
+    "id": 48863419365,
+    "jobs": [
+      {
+        "completed_at": "2026-12-11T19:56:49Z",
+        "conclusion": "success",
+        "html_url": "https://github.com/axiom-foundry/RuleDSL-SDK/actions/runs/48863419365/job/150260187127",
+        "id": 150260187127,
+        "labels": [
+          "ubuntu-24.04"
+        ],
+        "name": "paired-linux (1, ubuntu-24.04)",
+        "started_at": "2026-12-11T19:56:07Z"
+      },
+      {
+        "completed_at": "2026-12-11T19:56:45Z",
+        "conclusion": "success",
+        "html_url": "https://github.com/axiom-foundry/RuleDSL-SDK/actions/runs/48863419365/job/150260187070",
+        "id": 150260187070,
+        "labels": [
+          "ubuntu-22.04"
+        ],
+        "name": "paired-linux (2, ubuntu-22.04)",
+        "started_at": "2026-12-11T19:56:06Z"
+      },
+      {
+        "completed_at": "2026-12-11T19:56:51Z",
+        "conclusion": "success",
+        "html_url": "https://github.com/axiom-foundry/RuleDSL-SDK/actions/runs/48863419365/job/150260187117",
+        "id": 150260187117,
+        "labels": [
+          "ubuntu-24.04"
+        ],
+        "name": "paired-linux (3, ubuntu-24.04)",
+        "started_at": "2026-12-11T19:56:07Z"
+      },
+      {
+        "completed_at": "2026-12-11T19:56:52Z",
+        "conclusion": "success",
+        "html_url": "https://github.com/axiom-foundry/RuleDSL-SDK/actions/runs/48863419365/job/150260186986",
+        "id": 150260186986,
+        "labels": [
+          "ubuntu-22.04"
+        ],
+        "name": "paired-linux (4, ubuntu-22.04)",
+        "started_at": "2026-12-11T19:56:06Z"
+      },
+      {
+        "completed_at": "2026-12-11T19:56:32Z",
+        "conclusion": "success",
+        "html_url": "https://github.com/axiom-foundry/RuleDSL-SDK/actions/runs/48863419365/job/150260187206",
+        "id": 150260187206,
+        "labels": [
+          "windows-2022"
+        ],
+        "name": "windows-native (1)",
+        "started_at": "2026-12-11T19:56:06Z"
+      },
+      {
+        "completed_at": "2026-12-11T19:56:32Z",
+        "conclusion": "success",
+        "html_url": "https://github.com/axiom-foundry/RuleDSL-SDK/actions/runs/48863419365/job/150260187273",
+        "id": 150260187273,
+        "labels": [
+          "windows-2022"
+        ],
+        "name": "windows-native (2)",
+        "started_at": "2026-12-11T19:56:06Z"
+      },
+      {
+        "completed_at": "2026-12-11T19:56:47Z",
+        "conclusion": "success",
+        "html_url": "https://github.com/axiom-foundry/RuleDSL-SDK/actions/runs/48863419365/job/150260186783",
+        "id": 150260186783,
+        "labels": [
+          "windows-2022"
+        ],
+        "name": "windows-native (3)",
+        "started_at": "2026-12-11T19:56:06Z"
+      },
+      {
+        "completed_at": "2026-12-11T19:56:33Z",
+        "conclusion": "success",
+        "html_url": "https://github.com/axiom-foundry/RuleDSL-SDK/actions/runs/48863419365/job/150260187023",
+        "id": 150260187023,
+        "labels": [
+          "windows-2022"
+        ],
+        "name": "windows-native (4)",
+        "started_at": "2026-12-11T19:56:07Z"
+      },
+      {
+        "completed_at": "2026-12-11T19:56:33Z",
+        "conclusion": "success",
+        "html_url": "https://github.com/axiom-foundry/RuleDSL-SDK/actions/runs/48863419365/job/150260186985",
+        "id": 150260186985,
+        "labels": [
+          "windows-2022"
+        ],
+        "name": "windows-native (5)",
+        "started_at": "2026-12-11T19:56:07Z"
+      },
+      {
+        "completed_at": "2026-12-11T19:56:35Z",
+        "conclusion": "success",
+        "html_url": "https://github.com/axiom-foundry/RuleDSL-SDK/actions/runs/48863419365/job/150260188422",
+        "id": 150260188422,
+        "labels": [
+          "windows-2022"
+        ],
+        "name": "windows-native (6)",
+        "started_at": "2026-12-11T19:56:06Z"
+      },
+      {
+        "completed_at": "2026-12-11T19:56:38Z",
+        "conclusion": "success",
+        "html_url": "https://github.com/axiom-foundry/RuleDSL-SDK/actions/runs/48863419365/job/150260186518",
+        "id": 150260186518,
+        "labels": [
+          "windows-2022"
+        ],
+        "name": "windows-native (7)",
+        "started_at": "2026-12-11T19:56:06Z"
+      },
+      {
+        "completed_at": "2026-12-11T19:56:31Z",
+        "conclusion": "success",
+        "html_url": "https://github.com/axiom-foundry/RuleDSL-SDK/actions/runs/48863419365/job/150260187016",
+        "id": 150260187016,
+        "labels": [
+          "windows-2022"
+        ],
+        "name": "windows-native (8)",
+        "started_at": "2026-12-11T19:56:07Z"
+      }
+    ],
+    "run_attempt": 1
+  },
+  "initial_attempt": "https://github.com/axiom-foundry/RuleDSL-SDK/actions/runs/48862544889",
+  "workstation": {
+    "archive_sha256": "ba62248c86fe7265baba31bc3b5e7055527a573d6f4a29928891562d62fac7e4",
+    "bytes": 49894,
+    "file": "fedora-matrix.tgz",
+    "workflow_commit": "84dfdacd08b247d8d74f0b763652a2e185225b81"
+  }
+}

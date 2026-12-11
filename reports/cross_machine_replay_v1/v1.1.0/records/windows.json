@@ -1,0 +1,976 @@
+{
+  "archive": "windows-slot-1-1.zip",
+  "cpu": "INTEL(R) XEON(R) PLATINUM 8573C",
+  "engine_sha256": "7fdb7e8a95c7d9064f7c69d73db045bb8ab7d8569811d0eb45e084e78b5b0cbb",
+  "observed": {
+    "business": [
+      {
+        "action": "ALLOW",
+        "amount": 0.0,
+        "currency": null,
+        "matched": true,
+        "outputs": {},
+        "rule": "default_allow",
+        "window_count": 0.0,
+        "window_unit": null
+      },
+      {
+        "action": "DECLINE",
+        "amount": 0.0,
+        "currency": null,
+        "matched": true,
+        "outputs": {},
+        "rule": "high_risk",
+        "window_count": 0.0,
+        "window_unit": null
+      },
+      {
+        "action": "DECLINE",
+        "amount": 0.0,
+        "currency": null,
+        "matched": true,
+        "outputs": {},
+        "rule": "high_risk",
+        "window_count": 0.0,
+        "window_unit": null
+      },
+      {
+        "action": "ALLOW",
+        "amount": 0.0,
+        "currency": null,
+        "matched": true,
+        "outputs": {},
+        "rule": "vip_override",
+        "window_count": 0.0,
+        "window_unit": null
+      },
+      {
+        "action": "DECLINE",
+        "amount": 0.0,
+        "currency": null,
+        "matched": true,
+        "outputs": {},
+        "rule": "high_amount",
+        "window_count": 0.0,
+        "window_unit": null
+      },
+      {
+        "action": "ALLOW",
+        "amount": 0.0,
+        "currency": null,
+        "matched": true,
+        "outputs": {},
+        "rule": "default_allow",
+        "window_count": 0.0,
+        "window_unit": null
+      },
+      {
+        "action": "DECLINE",
+        "amount": 0.0,
+        "currency": null,
+        "matched": true,
+        "outputs": {},
+        "rule": "high_amount",
+        "window_count": 0.0,
+        "window_unit": null
+      },
+      {
+        "action": "DECLINE",
+        "amount": 0.0,
+        "currency": null,
+        "matched": true,
+        "outputs": {
+          "reason": "geo_high",
+          "risk_score": 90.0
+        },
+        "rule": "block_high_risk_geo",
+        "window_count": 0.0,
+        "window_unit": null
+      },
+      {
+        "action": "ALLOW",
+        "amount": 0.0,
+        "currency": null,
+        "matched": true,
+        "outputs": {},
+        "rule": "allow_otherwise",
+        "window_count": 0.0,
+        "window_unit": null
+      },
+      {
+        "action": "DECLINE",
+        "amount": 0.0,
+        "currency": null,
+        "matched": true,
+        "outputs": {
+          "reason": "risky_channel"
+        },
+        "rule": "block_risky_channel",
+        "window_count": 0.0,
+        "window_unit": null
+      },
+      {
+        "action": "ALLOW",
+        "amount": 0.0,
+        "currency": null,
+        "matched": true,
+        "outputs": {},
+        "rule": "allow_other",
+        "window_count": 0.0,
+        "window_unit": null
+      },
+      {
+        "action": "REVIEW",
+        "amount": 0.0,
+        "currency": null,
+        "matched": true,
+        "outputs": {
+          "reason": "internal_domain"
+        },
+        "rule": "flag_internal_domain",
+        "window_count": 0.0,
+        "window_unit": null
+      },
+      {
+        "action": "ALLOW",
+        "amount": 0.0,
+        "currency": null,
+        "matched": true,
+        "outputs": {},
+        "rule": "allow_other",
+        "window_count": 0.0,
+        "window_unit": null
+      },
+      {
+        "action": "ALLOW",
+        "amount": 0.0,
+        "currency": null,
+        "matched": true,
+        "outputs": {},
+        "rule": "allow_other",
+        "window_count": 0.0,
+        "window_unit": null
+      },
+      {
+        "action": "DECLINE",
+        "amount": 0.0,
+        "currency": null,
+        "matched": true,
+        "outputs": {
+          "reason": "usd_threshold"
+        },
+        "rule": "decline_large_usd",
+        "window_count": 0.0,
+        "window_unit": null
+      },
+      {
+        "action": "ALLOW",
+        "amount": 0.0,
+        "currency": null,
+        "matched": true,
+        "outputs": {},
+        "rule": "allow_other",
+        "window_count": 0.0,
+        "window_unit": null
+      },
+      {
+        "action": "REVIEW",
+        "amount": 0.0,
+        "currency": null,
+        "matched": true,
+        "outputs": {
+          "reason": "eur_threshold"
+        },
+        "rule": "review_large_eur",
+        "window_count": 0.0,
+        "window_unit": null
+      },
+      {
+        "action": "ALLOW",
+        "amount": 0.0,
+        "currency": null,
+        "matched": true,
+        "outputs": {},
+        "rule": "allow_other",
+        "window_count": 0.0,
+        "window_unit": null
+      },
+      {
+        "action": "ALLOW",
+        "amount": 0.0,
+        "currency": null,
+        "matched": true,
+        "outputs": {},
+        "rule": "allow_small",
+        "window_count": 0.0,
+        "window_unit": null
+      },
+      {
+        "action": "LIMIT",
+        "amount": 200.0,
+        "currency": "USD",
+        "matched": true,
+        "outputs": {
+          "reason": "daily_limit"
+        },
+        "rule": "daily_spending_cap",
+        "window_count": 1.0,
+        "window_unit": "D"
+      },
+      {
+        "action": "REVIEW",
+        "amount": 0.0,
+        "currency": null,
+        "matched": true,
+        "outputs": {
+          "risk_score": 5.5
+        },
+        "rule": "compute_risk",
+        "window_count": 0.0,
+        "window_unit": null
+      },
+      {
+        "action": "ALLOW",
+        "amount": 0.0,
+        "currency": null,
+        "matched": true,
+        "outputs": {
+          "reason": "trusted_device"
+        },
+        "rule": "trusted_device",
+        "window_count": 0.0,
+        "window_unit": null
+      },
+      {
+        "action": "REVIEW",
+        "amount": 0.0,
+        "currency": null,
+        "matched": true,
+        "outputs": {
+          "reason": "new_device_risk"
+        },
+        "rule": "new_device_high_amount",
+        "window_count": 0.0,
+        "window_unit": null
+      },
+      {
+        "action": "ALLOW",
+        "amount": 0.0,
+        "currency": null,
+        "matched": true,
+        "outputs": {},
+        "rule": "allow_small",
+        "window_count": 0.0,
+        "window_unit": null
+      },
+      {
+        "action": "REVIEW",
+        "amount": 0.0,
+        "currency": null,
+        "matched": true,
+        "outputs": {
+          "reason": "medium_amount",
+          "risk_score": 60.0
+        },
+        "rule": "review_medium_amount",
+        "window_count": 0.0,
+        "window_unit": null
+      },
+      {
+        "action": "REVIEW",
+        "amount": 0.0,
+        "currency": null,
+        "matched": true,
+        "outputs": {
+          "reason": "medium_amount",
+          "risk_score": 60.0
+        },
+        "rule": "review_medium_amount",
+        "window_count": 0.0,
+        "window_unit": null
+      },
+      {
+        "action": "DECLINE",
+        "amount": 0.0,
+        "currency": null,
+        "matched": true,
+        "outputs": {
+          "reason": "high_amount",
+          "risk_score": 95.0
+        },
+        "rule": "decline_high_amount",
+        "window_count": 0.0,
+        "window_unit": null
+      },
+      {
+        "action": "DECLINE",
+        "amount": 0.0,
+        "currency": null,
+        "matched": true,
+        "outputs": {
+          "category": "high_risk",
+          "reason": "multi_signal_fraud",
+          "risk_score": 95.0
+        },
+        "rule": "fraud_score",
+        "window_count": 0.0,
+        "window_unit": null
+      },
+      {
+        "action": "ALLOW",
+        "amount": 0.0,
+        "currency": null,
+        "matched": true,
+        "outputs": {
+          "reason": "baseline",
+          "risk_score": 10.0
+        },
+        "rule": "allow_default",
+        "window_count": 0.0,
+        "window_unit": null
+      },
+      {
+        "action": "LIMIT",
+        "amount": 500.0,
+        "currency": "USD",
+        "matched": true,
+        "outputs": {},
+        "rule": "limit_daily",
+        "window_count": 1.0,
+        "window_unit": "D"
+      },
+      {
+        "action": "REVIEW",
+        "amount": 0.0,
+        "currency": null,
+        "matched": true,
+        "outputs": {
+          "reason": "high_amount"
+        },
+        "rule": "review_high_amount",
+        "window_count": 0.0,
+        "window_unit": null
+      },
+      {
+        "action": "DECLINE",
+        "amount": 0.0,
+        "currency": null,
+        "matched": true,
+        "outputs": {
+          "reason": "sanctioned"
+        },
+        "rule": "block_sanctioned",
+        "window_count": 0.0,
+        "window_unit": null
+      },
+      {
+        "action": "ALLOW",
+        "amount": 0.0,
+        "currency": null,
+        "matched": true,
+        "outputs": {
+          "reason": "pilot_conditions_met",
+          "route": "straight_through"
+        },
+        "rule": "allow_pilot_purchase",
+        "window_count": 0.0,
+        "window_unit": null
+      },
+      {
+        "action": "ALLOW",
+        "amount": 0.0,
+        "currency": null,
+        "matched": true,
+        "outputs": {
+          "reason": "pilot_conditions_met",
+          "route": "straight_through"
+        },
+        "rule": "allow_pilot_purchase",
+        "window_count": 0.0,
+        "window_unit": null
+      },
+      {
+        "action": "REVIEW",
+        "amount": 0.0,
+        "currency": null,
+        "matched": true,
+        "outputs": {
+          "reason": "amount_above_pilot_limit",
+          "route": "human_review"
+        },
+        "rule": "review_above_pilot_limit",
+        "window_count": 0.0,
+        "window_unit": null
+      },
+      {
+        "action": "ALLOW",
+        "amount": 0.0,
+        "currency": null,
+        "matched": true,
+        "outputs": {},
+        "rule": "allowed",
+        "window_count": 0.0,
+        "window_unit": null
+      },
+      {
+        "action": "ALLOW",
+        "amount": 0.0,
+        "currency": null,
+        "matched": true,
+        "outputs": {},
+        "rule": "allowed",
+        "window_count": 0.0,
+        "window_unit": null
+      },
+      {
+        "action": "REVIEW",
+        "amount": 0.0,
+        "currency": null,
+        "matched": true,
+        "outputs": {},
+        "rule": "above",
+        "window_count": 0.0,
+        "window_unit": null
+      },
+      {
+        "action": "REVIEW",
+        "amount": 0.0,
+        "currency": null,
+        "matched": true,
+        "outputs": {},
+        "rule": "above",
+        "window_count": 0.0,
+        "window_unit": null
+      },
+      {
+        "action": "REVIEW",
+        "amount": 0.0,
+        "currency": null,
+        "matched": true,
+        "outputs": {},
+        "rule": "above",
+        "window_count": 0.0,
+        "window_unit": null
+      },
+      {
+        "action": "ALLOW",
+        "amount": 0.0,
+        "currency": null,
+        "matched": true,
+        "outputs": {},
+        "rule": "allowed",
+        "window_count": 0.0,
+        "window_unit": null
+      },
+      {
+        "action": "ALLOW",
+        "amount": 0.0,
+        "currency": null,
+        "matched": true,
+        "outputs": {},
+        "rule": "allowed",
+        "window_count": 0.0,
+        "window_unit": null
+      },
+      {
+        "action": "REVIEW",
+        "amount": 0.0,
+        "currency": null,
+        "matched": true,
+        "outputs": {},
+        "rule": "above",
+        "window_count": 0.0,
+        "window_unit": null
+      },
+      {
+        "action": "REVIEW",
+        "amount": 0.0,
+        "currency": null,
+        "matched": true,
+        "outputs": {},
+        "rule": "above",
+        "window_count": 0.0,
+        "window_unit": null
+      },
+      {
+        "action": "REVIEW",
+        "amount": 0.0,
+        "currency": null,
+        "matched": true,
+        "outputs": {},
+        "rule": "above",
+        "window_count": 0.0,
+        "window_unit": null
+      },
+      {
+        "action": "ALLOW",
+        "amount": 0.0,
+        "currency": null,
+        "matched": true,
+        "outputs": {},
+        "rule": "allowed",
+        "window_count": 0.0,
+        "window_unit": null
+      },
+      {
+        "action": "ALLOW",
+        "amount": 0.0,
+        "currency": null,
+        "matched": true,
+        "outputs": {},
+        "rule": "allowed",
+        "window_count": 0.0,
+        "window_unit": null
+      },
+      {
+        "action": "REVIEW",
+        "amount": 0.0,
+        "currency": null,
+        "matched": true,
+        "outputs": {},
+        "rule": "above",
+        "window_count": 0.0,
+        "window_unit": null
+      },
+      {
+        "action": "REVIEW",
+        "amount": 0.0,
+        "currency": null,
+        "matched": true,
+        "outputs": {},
+        "rule": "above",
+        "window_count": 0.0,
+        "window_unit": null
+      },
+      {
+        "action": "REVIEW",
+        "amount": 0.0,
+        "currency": null,
+        "matched": true,
+        "outputs": {},
+        "rule": "above",
+        "window_count": 0.0,
+        "window_unit": null
+      },
+      {
+        "action": "ALLOW",
+        "amount": 0.0,
+        "currency": null,
+        "matched": true,
+        "outputs": {},
+        "rule": "allowed",
+        "window_count": 0.0,
+        "window_unit": null
+      },
+      {
+        "action": "ALLOW",
+        "amount": 0.0,
+        "currency": null,
+        "matched": true,
+        "outputs": {},
+        "rule": "allowed",
+        "window_count": 0.0,
+        "window_unit": null
+      },
+      {
+        "action": "REVIEW",
+        "amount": 0.0,
+        "currency": null,
+        "matched": true,
+        "outputs": {},
+        "rule": "above",
+        "window_count": 0.0,
+        "window_unit": null
+      },
+      {
+        "action": "REVIEW",
+        "amount": 0.0,
+        "currency": null,
+        "matched": true,
+        "outputs": {},
+        "rule": "above",
+        "window_count": 0.0,
+        "window_unit": null
+      },
+      {
+        "action": "REVIEW",
+        "amount": 0.0,
+        "currency": null,
+        "matched": true,
+        "outputs": {},
+        "rule": "above",
+        "window_count": 0.0,
+        "window_unit": null
+      },
+      {
+        "action": "ALLOW",
+        "amount": 0.0,
+        "currency": null,
+        "matched": true,
+        "outputs": {},
+        "rule": "allowed",
+        "window_count": 0.0,
+        "window_unit": null
+      },
+      {
+        "action": "ALLOW",
+        "amount": 0.0,
+        "currency": null,
+        "matched": true,
+        "outputs": {},
+        "rule": "allowed",
+        "window_count": 0.0,
+        "window_unit": null
+      },
+      {
+        "action": "REVIEW",
+        "amount": 0.0,
+        "currency": null,
+        "matched": true,
+        "outputs": {},
+        "rule": "above",
+        "window_count": 0.0,
+        "window_unit": null
+      },
+      {
+        "action": "REVIEW",
+        "amount": 0.0,
+        "currency": null,
+        "matched": true,
+        "outputs": {},
+        "rule": "above",
+        "window_count": 0.0,
+        "window_unit": null
+      },
+      {
+        "action": "REVIEW",
+        "amount": 0.0,
+        "currency": null,
+        "matched": true,
+        "outputs": {},
+        "rule": "above",
+        "window_count": 0.0,
+        "window_unit": null
+      },
+      {
+        "action": "ALLOW",
+        "amount": 0.0,
+        "currency": null,
+        "matched": true,
+        "outputs": {},
+        "rule": "allowed",
+        "window_count": 0.0,
+        "window_unit": null
+      },
+      {
+        "action": "ALLOW",
+        "amount": 0.0,
+        "currency": null,
+        "matched": true,
+        "outputs": {},
+        "rule": "allowed",
+        "window_count": 0.0,
+        "window_unit": null
+      },
+      {
+        "action": "REVIEW",
+        "amount": 0.0,
+        "currency": null,
+        "matched": true,
+        "outputs": {},
+        "rule": "above",
+        "window_count": 0.0,
+        "window_unit": null
+      },
+      {
+        "action": "REVIEW",
+        "amount": 0.0,
+        "currency": null,
+        "matched": true,
+        "outputs": {},
+        "rule": "above",
+        "window_count": 0.0,
+        "window_unit": null
+      },
+      {
+        "action": "REVIEW",
+        "amount": 0.0,
+        "currency": null,
+        "matched": true,
+        "outputs": {},
+        "rule": "above",
+        "window_count": 0.0,
+        "window_unit": null
+      },
+      {
+        "action": "REVIEW",
+        "amount": 0.0,
+        "currency": null,
+        "matched": true,
+        "outputs": {},
+        "rule": "others",
+        "window_count": 0.0,
+        "window_unit": null
+      },
+      {
+        "action": "REVIEW",
+        "amount": 0.0,
+        "currency": null,
+        "matched": true,
+        "outputs": {},
+        "rule": "others",
+        "window_count": 0.0,
+        "window_unit": null
+      },
+      {
+        "action": "ALLOW",
+        "amount": 0.0,
+        "currency": null,
+        "matched": true,
+        "outputs": {},
+        "rule": "approved",
+        "window_count": 0.0,
+        "window_unit": null
+      },
+      {
+        "action": "REVIEW",
+        "amount": 0.0,
+        "currency": null,
+        "matched": true,
+        "outputs": {},
+        "rule": "others",
+        "window_count": 0.0,
+        "window_unit": null
+      },
+      {
+        "action": "REVIEW",
+        "amount": 0.0,
+        "currency": null,
+        "matched": true,
+        "outputs": {},
+        "rule": "others",
+        "window_count": 0.0,
+        "window_unit": null
+      },
+      {
+        "action": "REVIEW",
+        "amount": 0.0,
+        "currency": null,
+        "matched": true,
+        "outputs": {},
+        "rule": "others",
+        "window_count": 0.0,
+        "window_unit": null
+      },
+      {
+        "action": "REVIEW",
+        "amount": 0.0,
+        "currency": null,
+        "matched": true,
+        "outputs": {},
+        "rule": "others",
+        "window_count": 0.0,
+        "window_unit": null
+      },
+      {
+        "action": "ALLOW",
+        "amount": 0.0,
+        "currency": null,
+        "matched": true,
+        "outputs": {},
+        "rule": "approved",
+        "window_count": 0.0,
+        "window_unit": null
+      },
+      {
+        "action": "REVIEW",
+        "amount": 0.0,
+        "currency": null,
+        "matched": true,
+        "outputs": {},
+        "rule": "others",
+        "window_count": 0.0,
+        "window_unit": null
+      },
+      {
+        "action": "REVIEW",
+        "amount": 0.0,
+        "currency": null,
+        "matched": true,
+        "outputs": {},
+        "rule": "others",
+        "window_count": 0.0,
+        "window_unit": null
+      },
+      {
+        "action": "REVIEW",
+        "amount": 0.0,
+        "currency": null,
+        "matched": true,
+        "outputs": {},
+        "rule": "others",
+        "window_count": 0.0,
+        "window_unit": null
+      },
+      {
+        "action": "REVIEW",
+        "amount": 0.0,
+        "currency": null,
+        "matched": true,
+        "outputs": {},
+        "rule": "others",
+        "window_count": 0.0,
+        "window_unit": null
+      },
+      {
+        "action": "ALLOW",
+        "amount": 0.0,
+        "currency": null,
+        "matched": true,
+        "outputs": {},
+        "rule": "approved",
+        "window_count": 0.0,
+        "window_unit": null
+      },
+      {
+        "action": "REVIEW",
+        "amount": 0.0,
+        "currency": null,
+        "matched": true,
+        "outputs": {},
+        "rule": "others",
+        "window_count": 0.0,
+        "window_unit": null
+      },
+      {
+        "action": "REVIEW",
+        "amount": 0.0,
+        "currency": null,
+        "matched": true,
+        "outputs": {},
+        "rule": "others",
+        "window_count": 0.0,
+        "window_unit": null
+      },
+      {
+        "action": "REVIEW",
+        "amount": 0.0,
+        "currency": null,
+        "matched": true,
+        "outputs": {},
+        "rule": "others",
+        "window_count": 0.0,
+        "window_unit": null
+      },
+      {
+        "action": "REVIEW",
+        "amount": 0.0,
+        "currency": null,
+        "matched": true,
+        "outputs": {},
+        "rule": "others",
+        "window_count": 0.0,
+        "window_unit": null
+      },
+      {
+        "action": "ALLOW",
+        "amount": 0.0,
+        "currency": null,
+        "matched": true,
+        "outputs": {},
+        "rule": "approved",
+        "window_count": 0.0,
+        "window_unit": null
+      },
+      {
+        "action": "REVIEW",
+        "amount": 0.0,
+        "currency": null,
+        "matched": true,
+        "outputs": {},
+        "rule": "others",
+        "window_count": 0.0,
+        "window_unit": null
+      },
+      {
+        "action": "REVIEW",
+        "amount": 0.0,
+        "currency": null,
+        "matched": true,
+        "outputs": {},
+        "rule": "others",
+        "window_count": 0.0,
+        "window_unit": null
+      }
+    ],
+    "bytecode_sha256": {
+      "cookbook-1": "d79462dbd5ffe16667f50cb97ae870372003c9f7f72bb8891183adf288b459c8",
+      "cookbook-10": "6d06e1118a025270a1314dcec95b0b2e9fffdb8ea3950bf9b96a0f5c1d8aaf78",
+      "cookbook-11": "3791844396fefc6a130b0989e6f150eda52dad2b6e63cff44d7221b2bd0e267a",
+      "cookbook-12": "af28f0f281b83b3eeb5979c25f0af7d9e4a22a3eb4ed6102aa73d3541e1c0fb7",
+      "cookbook-2": "bd881d804732e834ec03b53a918730e90ba40e388a1d331e2a55410a27818f45",
+      "cookbook-3": "71f18d69e482d14c99362028600290ffca69a098ee9fbba031dc1398df47eb34",
+      "cookbook-4": "fa69cca23ed16d5874fde183ce34159ea8ab12dde121ca989bebca573e1008c5",
+      "cookbook-5": "65c2d8ce53614e669bfffa227bcba7d0e4ea76b6f73aaa9eb2a0ba7c73c10a08",
+      "cookbook-6": "2372260e1fc7756087a1b05bf4428513483753dd1c5707cce7ff76248115226c",
+      "cookbook-7": "c88421d6c328dffc0ecf3065d445ea473f78123205c28b0c47c48d5e0d4ad982",
+      "cookbook-8": "bbf8c2355043d5a0fdf6b2e59b08da73518b229b12322d011c7d69797186aace",
+      "cookbook-9": "eb4284ec17f4ed5751a3eda7c31cf162d7057da582caac3f065a53089c449bc8",
+      "merchant-numeric-eq": "b3a0279f9c2bcde537a8841b01ecd68423c667c9744b040eab7ec58dc5be350a",
+      "merchant-numeric-in": "0dd1422bf374f9f8f145c08a754b059a77f285e402169ec7d57e03fb4b2d4336",
+      "merchant-text-eq": "8bbe095a02fa0a178c453c4306ab6c2a97ea69d7ae43169b5fd1d1bbbc30add0",
+      "merchant-text-in": "7522507898d075a201a508b1a8ad9676d00870e785954f015535a3ef6858fb7e",
+      "minor-cap-100000000": "2df8a7bc2fff3758603737de7d8b49c3378d80d5d69392880ae86c06208fe2cc",
+      "minor-cap-1000000000": "d1b1af72a07e05c7d29da6b67c93e6cc91dab014b5c32250bedb60b7945bf02e",
+      "minor-cap-2000000000": "2d7ffab4739cbbcca398a7a94f483a8da3c1537cabc206850e7e35eee75d8c15",
+      "minor-cap-50000": "9070f72302a73ea20726547265af65b378958b03d2677ffae621c48f36fbf441",
+      "minor-cap-500000": "18e0930575d5e35c6570361eacfc5b6d1aeaaf57300ae341e17d9ff4a6758243",
+      "minor-cap-500000000": "977aaca3545a5b2ad346aefd1326afe584cf292c2c7d015c90fc321b66ac5ece",
+      "purchase": "92001d99313a7efb640894577e6c0566b8911175d034a688c277a13ded342804"
+    },
+    "missing_amount_error": 11,
+    "other_currency_and_negative_amount": "REVIEW",
+    "usd": [
+      {
+        "action": "ALLOW",
+        "fields": {
+          "amount_cents": 999999999,
+          "currency": "USD"
+        },
+        "matched_rule": "within_usd_limit",
+        "usd": "9999999.99"
+      },
+      {
+        "action": "ALLOW",
+        "fields": {
+          "amount_cents": 1000000000,
+          "currency": "USD"
+        },
+        "matched_rule": "within_usd_limit",
+        "usd": "10000000.00"
+      },
+      {
+        "action": "REVIEW",
+        "fields": {
+          "amount_cents": 1000000001,
+          "currency": "USD"
+        },
+        "matched_rule": "above_usd_limit",
+        "usd": "10000000.01"
+      },
+      {
+        "action": "REVIEW",
+        "fields": {
+          "amount_cents": 1000000002,
+          "currency": "USD"
+        },
+        "matched_rule": "above_usd_limit",
+        "usd": "10000000.02"
+      }
+    ],
+    "usd_bytecode_sha256": "4f9d8f96eeb114b32f69d859a98eae539ada183f82ddb00c7b73dd9d7b1ef018",
+    "usd_source_sha256": "7320731a66b16816092222a135637a4cd47ec7a7e8ae5d3344b3307e504a53b1"
+  },
+  "os": "Windows Server 2022",
+  "sample": "rep-1"
+}

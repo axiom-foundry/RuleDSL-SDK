@@ -102,7 +102,7 @@ jobs:
       - name: Install build deps
         run: |
           sudo apt-get update
-          sudo apt-get install -y ninja-build
+          sudo apt-get install -y ninja-build g++-12
 
       - name: Configure engine (Release)
         # The engine is PRIVATE source built inside this PUBLIC repo's CI.
@@ -110,7 +110,7 @@ jobs:
         # source paths; surface only a short tail on failure for debugging.
         run: |
           set -euo pipefail
-          if ! cmake -S engine -B engine/build -G Ninja -DCMAKE_BUILD_TYPE=Release > engine/configure.log 2>&1; then
+          if ! cmake -S engine -B engine/build -G Ninja -DCMAKE_BUILD_TYPE=Release -DCMAKE_CXX_COMPILER=g++-12 -DCMAKE_C_COMPILER=gcc-12 > engine/configure.log 2>&1; then
             echo "::error::engine configure failed"
             tail -n 50 engine/configure.log
             exit 1
@@ -164,6 +164,16 @@ jobs:
           elif "$C" compile "$RULE" -o /tmp/smoke.axbc --lang 0.9 --target axbc3; then :;
           else echo "WARN: sample compile failed (non-fatal smoke step)"; fi
           if [ -f /tmp/smoke.axbc ]; then "$C" verify /tmp/smoke.axbc || echo "WARN: verify failed (non-fatal)"; fi
+
+      - name: Compile and verify with the stock Debian 12 C++ runtime
+        run: |
+          set -euo pipefail
+          docker run --rm --platform linux/amd64 \
+            -v "${{ steps.bins.outputs.compiler_bin }}:/tmp/ruledslc:ro" \
+            -v "$GITHUB_WORKSPACE/sdk/examples/01_risk_scoring/rules.rule:/tmp/fixture.rule:ro" \
+            docker.io/library/debian@sha256:311f7a192fd9a92b165a86b32fa3aae9005b11849bfb1db2d4fd784559ee464f \
+            sh -ec '/tmp/ruledslc compile /tmp/fixture.rule -o /tmp/fixture.axbc --lang 0.9 --target axbc3
+                    /tmp/ruledslc verify /tmp/fixture.axbc'
 
       - name: Assemble SDK bundle (bin/ populated)
         shell: pwsh
@@ -260,6 +270,7 @@ jobs:
         run: |
           set -euo pipefail
           TAG="${GITHUB_REF_NAME:-manual}"
+          TAG="${TAG//[^a-zA-Z0-9._-]/-}"
           PREFIX="RuleDSL-SDK-${TAG}-linux-x86_64"
           mkdir -p "$GITHUB_WORKSPACE/out"
 
