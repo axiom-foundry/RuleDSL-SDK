@@ -14,3 +14,39 @@ jobs:
       - name: Run evidence sanity scanner
         run: |
           python Tools/evidence_sanity/scan_evidence.py
+
+      - name: Recompute the v1.1.0 records from the committed cloud and workstation captures
+        run: python3 reports/cross_machine_replay_v1/v1.1.0/verify.py
+
+  customer-finance:
+    name: customer finance replay (${{ matrix.os }})
+    runs-on: ${{ matrix.os }}
+    strategy:
+      fail-fast: false
+      matrix:
+        os: [ubuntu-24.04, windows-2022]
+    permissions:
+      contents: read
+    steps:
+      - uses: actions/checkout@v4
+      - name: Run the documented customer command against the published archive
+        shell: pwsh
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          $ErrorActionPreference = 'Stop'
+          $report = 'reports/cross_machine_replay_v1/v1.1.0'
+          $release = Get-Content "$report/runner/inputs/release.json" -Raw | ConvertFrom-Json -AsHashtable
+          $platform = if ($IsWindows) { 'windows' } else { 'linux' }
+          $bundle = "RuleDSL-SDK-v1.1.0-$platform-x86_64"
+          $asset = if ($IsWindows) { "$bundle.zip" } else { "$bundle.tar.gz" }
+          gh release download $release.tag --repo axiom-foundry/RuleDSL-SDK --pattern $asset --dir $env:RUNNER_TEMP
+          if ($LASTEXITCODE) { throw 'Download failed' }
+          $archive = Join-Path $env:RUNNER_TEMP $asset
+          if ((Get-FileHash $archive -Algorithm SHA256).Hash -ne $release.archives[$asset]) { throw 'Archive digest mismatch' }
+          if ($IsWindows) { Expand-Archive $archive $env:RUNNER_TEMP } else {
+            tar -xzf $archive -C $env:RUNNER_TEMP
+            if ($LASTEXITCODE) { throw 'Extraction failed' }
+          }
+          python "$report/replay_finance.py" (Join-Path $env:RUNNER_TEMP $bundle) (Join-Path $env:RUNNER_TEMP 'finance-results')
+          if ($LASTEXITCODE) { throw 'Customer replay failed' }
