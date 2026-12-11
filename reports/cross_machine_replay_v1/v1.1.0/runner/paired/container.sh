@@ -18,7 +18,7 @@ export DEBIAN_FRONTEND=noninteractive
 apt-get "${apt_opts[@]}" update -qq
 apt-get "${apt_opts[@]}" install -y --no-install-recommends python3 locales tzdata libstdc++6
 if [[ "$ID" == debian ]]; then
-    apt-get "${apt_opts[@]}" install -y --no-install-recommends zstd
+    apt-get "${apt_opts[@]}" install -y --no-install-recommends ca-certificates zstd
     python3 /install-cli-runtime.py /tmp/ruledsl-cli-runtime
     export RULEDSL_CLI_RUNTIME=/tmp/ruledsl-cli-runtime
     LD_LIBRARY_PATH="$RULEDSL_CLI_RUNTIME" ldd /bundle/bin/ruledslc > /out/cli-libraries.txt
