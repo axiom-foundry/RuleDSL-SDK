@@ -270,6 +270,7 @@ jobs:
         run: |
           set -euo pipefail
           TAG="${GITHUB_REF_NAME:-manual}"
+          TAG="${TAG//[^a-zA-Z0-9._-]/-}"
           PREFIX="RuleDSL-SDK-${TAG}-linux-x86_64"
           mkdir -p "$GITHUB_WORKSPACE/out"
 
