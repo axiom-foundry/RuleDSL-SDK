@@ -12,14 +12,32 @@ env:
   SDK: e606eb435b190b6d2292457ceeae426c65fe28e7
 jobs:
   paired-linux:
-    runs-on: ubuntu-22.04
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - {slot: 1, host: ubuntu-24.04}
+          - {slot: 2, host: ubuntu-22.04}
+          - {slot: 3, host: ubuntu-24.04}
+          - {slot: 4, host: ubuntu-22.04}
+    runs-on: ${{ matrix.host }}
     timeout-minutes: 20
     steps:
+      - name: Identify assigned CPU before running the paired experiment
+        id: cpu
+        shell: bash
+        run: |
+          lscpu | grep -E 'Vendor ID|Model name'
+          if grep -q '^vendor_id[[:space:]]*:[[:space:]]*AuthenticAMD$' /proc/cpuinfo; then
+            echo "amd=yes" >> "$GITHUB_OUTPUT"
+          fi
       - uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803 # v6
+        if: steps.cpu.outputs.amd == 'yes'
         with:
           fetch-depth: 0
           persist-credentials: false
       - name: Verify the Linux release and share identical read-only inputs
+        if: steps.cpu.outputs.amd == 'yes'
         shell: bash
         run: |
           set -euo pipefail
@@ -31,11 +49,12 @@ jobs:
           tar -xzf "$RUNNER_TEMP/linux.tar.gz" -C "$RUNNER_TEMP"
           CORPUS="$RUNNER_TEMP/corpus" BUNDLE_DIR="$RUNNER_TEMP/$bundle" OUT="$PWD/results" bash Tools/replay_proof/paired/linux.sh
       - name: Compare every pair directly and with the published reference
+        if: steps.cpu.outputs.amd == 'yes'
         run: python3 Tools/replay_proof/paired/verify.py "$RUNNER_TEMP/corpus" results
       - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4
-        if: always()
+        if: success() && steps.cpu.outputs.amd == 'yes'
         with:
-          name: paired-linux-${{ github.run_attempt }}
+          name: amd-candidate-${{ github.run_attempt }}-${{ matrix.slot }}
           path: results/
           if-no-files-found: error
           retention-days: 60
@@ -83,8 +102,24 @@ jobs:
           persist-credentials: false
       - uses: actions/download-artifact@d3f86a106a0bac45b974a628896c90dbdf5c8093 # v4
         with:
+          pattern: amd-candidate-${{ github.run_attempt }}-*
+          path: candidates
+      - name: Select the lowest numbered completed AMD allocation
+        shell: bash
+        run: |
+          set -euo pipefail
+          shopt -s nullglob
+          candidates=(candidates/amd-candidate-*)
+          if (( ${#candidates[@]} == 0 )); then echo "No AMD allocation" >&2; exit 1; fi
+          mkdir -p acquired
+          echo "Selected ${candidates[0]}"
+          mv "${candidates[0]}" acquired/linux
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4
+        with:
           name: paired-linux-${{ github.run_attempt }}
-          path: acquired/linux
+          path: acquired/linux/
+          if-no-files-found: error
+          retention-days: 60
       - uses: actions/download-artifact@d3f86a106a0bac45b974a628896c90dbdf5c8093 # v4
         with:
           name: native-windows-${{ github.run_attempt }}
