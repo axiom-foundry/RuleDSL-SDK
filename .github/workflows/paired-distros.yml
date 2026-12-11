@@ -1,0 +1,104 @@
+name: Paired AMD Linux distributions and native Windows replay
+on:
+  push:
+    branches: [evidence/paired-distros-20261211]
+    paths:
+      - .github/workflows/paired-distros.yml
+      - Tools/replay_proof/paired/**
+      - Tools/replay_proof/run_host_matrix.py
+permissions:
+  contents: read
+env:
+  SDK: e606eb435b190b6d2292457ceeae426c65fe28e7
+jobs:
+  paired-linux:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803 # v6
+        with:
+          fetch-depth: 0
+          persist-credentials: false
+      - name: Verify the Linux release and share identical read-only inputs
+        shell: bash
+        run: |
+          set -euo pipefail
+          bundle=RuleDSL-SDK-v1.0.2-linux-x86_64
+          mkdir "$RUNNER_TEMP/corpus"
+          git archive "$SDK" | tar -x -C "$RUNNER_TEMP/corpus"
+          curl -fsSL --retry 3 "https://github.com/axiom-foundry/RuleDSL-SDK/releases/download/v1.0.2/$bundle.tar.gz" -o "$RUNNER_TEMP/linux.tar.gz"
+          echo "726ac33d51b46f842c1574adb0dac22926aa201b618f12e42a21082273ab3496  $RUNNER_TEMP/linux.tar.gz" | sha256sum --check -
+          tar -xzf "$RUNNER_TEMP/linux.tar.gz" -C "$RUNNER_TEMP"
+          CORPUS="$RUNNER_TEMP/corpus" BUNDLE_DIR="$RUNNER_TEMP/$bundle" OUT="$PWD/results" bash Tools/replay_proof/paired/linux.sh
+      - name: Compare every pair directly and with the published reference
+        run: python3 Tools/replay_proof/paired/verify.py "$RUNNER_TEMP/corpus" results
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4
+        if: always()
+        with:
+          name: paired-linux-${{ github.run_attempt }}
+          path: results/
+          if-no-files-found: error
+          retention-days: 60
+
+  windows-native:
+    runs-on: windows-2022
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803 # v6
+        with:
+          fetch-depth: 0
+          persist-credentials: false
+      - name: Verify the native Windows bundle and replay in fresh processes
+        shell: pwsh
+        run: |
+          $ErrorActionPreference = 'Stop'
+          $bundle = 'RuleDSL-SDK-v1.0.2-windows-x86_64'
+          $archive = Join-Path $env:RUNNER_TEMP "$bundle.zip"
+          $corpus = Join-Path $env:RUNNER_TEMP 'corpus'
+          git -c core.autocrlf=false archive --format=zip "--output=$env:RUNNER_TEMP/corpus.zip" $env:SDK
+          if ($LASTEXITCODE -ne 0) { throw 'Corpus export failed' }
+          Expand-Archive "$env:RUNNER_TEMP/corpus.zip" $corpus
+          Invoke-WebRequest "https://github.com/axiom-foundry/RuleDSL-SDK/releases/download/v1.0.2/$bundle.zip" -OutFile $archive
+          if ((Get-FileHash $archive -Algorithm SHA256).Hash -ne '75f2f595f3b9e95d0ed3b012c9fcdf2bb1bc1f9d245755436f8c0d9d20ad8f17') { throw 'Windows release checksum mismatch' }
+          Expand-Archive $archive $env:RUNNER_TEMP
+          python Tools/replay_proof/paired/windows.py $corpus "$env:RUNNER_TEMP/$bundle" results
+          if ($LASTEXITCODE -ne 0) { throw 'Native Windows replay failed' }
+          Get-Content results/runtime.json
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4
+        if: always()
+        with:
+          name: native-windows-${{ github.run_attempt }}
+          path: results/
+          if-no-files-found: error
+          retention-days: 60
+
+  compare:
+    runs-on: ubuntu-24.04
+    needs: [paired-linux, windows-native]
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803 # v6
+        with:
+          fetch-depth: 0
+          persist-credentials: false
+      - uses: actions/download-artifact@d3f86a106a0bac45b974a628896c90dbdf5c8093 # v4
+        with:
+          name: paired-linux-${{ github.run_attempt }}
+          path: acquired/linux
+      - uses: actions/download-artifact@d3f86a106a0bac45b974a628896c90dbdf5c8093 # v4
+        with:
+          name: native-windows-${{ github.run_attempt }}
+          path: acquired/windows
+      - name: Check both original artifacts against the corpus and each other
+        shell: bash
+        run: |
+          set -euo pipefail
+          mkdir "$RUNNER_TEMP/corpus"
+          git archive "$SDK" | tar -x -C "$RUNNER_TEMP/corpus"
+          python3 Tools/replay_proof/paired/verify.py "$RUNNER_TEMP/corpus" acquired/linux --windows acquired/windows | tee comparison.json
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4
+        with:
+          name: comparison-${{ github.run_attempt }}
+          path: comparison.json
+          if-no-files-found: error
+          retention-days: 60

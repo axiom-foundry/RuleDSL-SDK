@@ -57,8 +57,11 @@ def sample(repo, bundle, out):
     write_json(out / 'environment.json', dict(requested_locale=os.environ['LC_ALL'],
                effective_locale=effective, decimal_separator=decimal,
                requested_timezone=os.environ['TZ'], utc_offset_seconds=offset))
-    engine_path = bundle / 'bin/libruledsl_capi.so'
-    if digest(engine_path.read_bytes()) != ENGINE_SHA:
+    capture_cases(repo, bundle, out, bundle / 'bin/libruledsl_capi.so', ENGINE_SHA)
+
+
+def capture_cases(repo, bundle, out, engine_path, expected_engine_sha):
+    if digest(engine_path.read_bytes()) != expected_engine_sha:
         raise RuntimeError('Unexpected release engine digest')
     sys.path.insert(0, str(bundle / 'bindings/python'))
     import ruledsl
