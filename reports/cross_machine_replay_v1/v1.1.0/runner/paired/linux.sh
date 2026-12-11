@@ -13,6 +13,7 @@ for distro in ubuntu debian; do
     mkdir "$OUT/$distro"
     docker run --rm --platform linux/amd64 \
         -e GITHUB_SHA -e GITHUB_RUN_ID -e GITHUB_RUN_ATTEMPT -e GITHUB_JOB -e BASE_IMAGE -e SNAPSHOT \
+        -v "$tools_dir/../../../../Tools/release_bundle/install_cli_runtime.py:/install-cli-runtime.py:ro" \
         -v "$tools_dir:/tools:ro" -v "$CORPUS:/corpus:ro" -v "$BUNDLE_DIR:/bundle:ro" \
         -v /etc/ssl/certs/ca-certificates.crt:/tmp/ca.crt:ro -v "$OUT/$distro:/out" \
         "$BASE_IMAGE" bash /tools/paired/container.sh

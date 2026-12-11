@@ -53,7 +53,10 @@ def run(engine, bundle, out, serialize_decision):
     compiler = bundle / "bin" / ("ruledslc.exe" if os.name == "nt" else "ruledslc")
     with tempfile.TemporaryDirectory() as tmp:
         target = Path(tmp) / "usd.axbc"
-        subprocess.run([str(compiler), "compile", str(rule), "-o", str(target)], check=True)
+        cli_env = os.environ.copy()
+        if "RULEDSL_CLI_RUNTIME" in cli_env:
+            cli_env["LD_LIBRARY_PATH"] = cli_env["RULEDSL_CLI_RUNTIME"]
+        subprocess.run([str(compiler), "compile", str(rule), "-o", str(target)], check=True, env=cli_env)
         check(target.read_bytes() == code.data, "USD bytecode differs between CLI and binding")
 
     dollars = []

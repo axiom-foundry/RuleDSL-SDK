@@ -17,6 +17,13 @@ apt_opts=(-o Dir::Etc::sourcelist=/tmp/pinned.list -o Dir::Etc::sourceparts=-
 export DEBIAN_FRONTEND=noninteractive
 apt-get "${apt_opts[@]}" update -qq
 apt-get "${apt_opts[@]}" install -y --no-install-recommends python3 locales tzdata libstdc++6
+if [[ "$ID" == debian ]]; then
+    apt-get "${apt_opts[@]}" install -y --no-install-recommends zstd
+    python3 /install-cli-runtime.py /tmp/ruledsl-cli-runtime
+    export RULEDSL_CLI_RUNTIME=/tmp/ruledsl-cli-runtime
+    LD_LIBRARY_PATH="$RULEDSL_CLI_RUNTIME" ldd /bundle/bin/ruledslc > /out/cli-libraries.txt
+    (cd "$RULEDSL_CLI_RUNTIME" && sha256sum libstdc++.so.6 libgcc_s.so.1) > /out/cli-runtime.sha256
+fi
 localedef -i en_US -f UTF-8 en_US.UTF-8
 localedef -i tr_TR -f UTF-8 tr_TR.UTF-8
 dpkg-query -W -f='${binary:Package}\t${Version}\n' | LC_ALL=C sort > /out/packages.tsv
