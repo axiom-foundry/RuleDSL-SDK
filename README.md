@@ -1,7 +1,7 @@
 # RuleDSL SDK (C API)
 
 RuleDSL is infrastructure for **executable business policies**: a deterministic rule-evaluation engine embedded through a stable public C ABI design. See the [product overview and live demos](https://axiom-foundry.github.io/RuleDSL-SDK/).
-The published v1.0.3 packages matched all 276 reference outputs for two fixed test cases across 9 Intel and AMD x86_64 hosts. [Tested platforms and raw evidence](#v103-server-and-desktop-results)
+The published v1.1.0 packages matched all **624 reference outputs** from four fixed cases across **15 Intel and AMD x86_64 hosts**. On native Linux and Windows, one cent changed a USD 10 million decision from ALLOW to REVIEW. [Customer guide and downloads](https://axiom-foundry.github.io/RuleDSL-SDK/qualification/) · [Tested platforms and raw evidence](reports/cross_machine_replay_v1/v1.1.0/)
 
 **Linux & Windows x86_64 · engine/binary bundle v1.1.0 · language profiles 0.9 and 0.10 · Python package 1.2.0 · MCP package surface 0.2.0.**
 
@@ -100,7 +100,7 @@ independently reproducible public evidence.
 - Malformed rule sources and supported tampered-bytecode detection paths (flipped bits, truncated files, wrong magic, oversized payloads) are exercised by the adversarial corpus. Verify integrity and compatibility before evaluation; direct evaluation of malformed bytecode is outside the contract.
 - SQL, markup, and CRLF content is ordinary string data when it satisfies the documented encoding, schema, type, and size contract. Rejection claims apply to violations such as invalid encoding, NUL, schema/type mismatch, and configured limits — not to those strings merely because of their content.
 - Rule-complexity limits, NULLs, documented size checks, and NaN/Infinity exercise supported error paths. Invalid pointers, ownership/lifetime violations, and double-free are not promised detection paths.
-- Locale independence — evaluation does not use locale, timezone, or wall-clock as inputs (determinism contract, DET-002); cross-locale checks are part of internal engine qualification. Public determinism evidence is limited to the committed DET corpus below.
+- Locale independence — evaluation does not use locale, timezone, or wall-clock as inputs (determinism contract, DET-002); cross-locale checks are part of internal engine qualification. Public measurements for the published release include both locales on the Linux systems listed below.
 - Concurrency — two live calls on the same compiler can be detected and return `AX_ERR_CONCURRENT_COMPILER_USE`; destroying a compiler while a call is running is undefined behavior in the raw C API. The shipped Python and C# wrappers serialize native calls and protect `close()`/`Dispose()`. Concurrent and long-running soak checks under AddressSanitizer/UndefinedBehaviorSanitizer are internal engine release qualification, not independently visible runs in this public repository.
 
 **Performance shape.** Evaluation is in-process — no network hop, no serialization — and bytecode
@@ -109,9 +109,9 @@ your target hardware and workload.
 
 ## Published determinism evidence
 
-### v1.1.0 exact spending limit
+### v1.1.0 server and desktop results
 
-The release candidate compiled the same threshold policy on Ubuntu 24.04 and Windows Server 2022 (x86_64). Both returned `ALLOW` at 1,000,000,000 kuruş and `REVIEW` at 1,000,000,001. Both produced AXBC4 bytecode with SHA-256 `bfffbbb075bab4999f1816191454f13a4ace291d8e5c234008fdc08f772bee69`. The package workflows repeat these checks on the tagged release. [Runnable example](examples/02_threshold_gate/) · [Linux candidate run](https://github.com/axiom-foundry/RuleDSL-SDK/actions/runs/48854936442) · [Windows candidate run](https://github.com/axiom-foundry/RuleDSL-SDK/actions/runs/48854941578)
+All 156 fresh processes matched four reference outputs each and reproduced 85 business scenarios per process. The 15 hosts comprise eight native Windows Server 2022 guests (Intel Xeon and AMD EPYC), four GitHub Linux guests (each running paired Ubuntu 24.04 and Debian 12 containers), two native Ubuntu EC2 guests and a Fedora 45 workstation. The USD policy returned `ALLOW` at 1,000,000,000 cents and `REVIEW` at 1,000,000,001 cents. On Debian 12 the standalone compiler used an isolated GCC runtime. [Platform table and reproducible evidence](reports/cross_machine_replay_v1/v1.1.0/) · [USD rule](reports/cross_machine_replay_v1/v1.1.0/runner/inputs/usd_spending_limit.rule) · [TRY threshold example](examples/02_threshold_gate/)
 
 ### v1.0.3 server and desktop results
 
