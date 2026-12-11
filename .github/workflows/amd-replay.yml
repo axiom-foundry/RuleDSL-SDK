@@ -1,0 +1,88 @@
+name: AMD determinism replay
+on:
+  push:
+    branches: [evidence/amd-replay-20261211]
+    paths:
+      - .github/workflows/amd-replay.yml
+      - Tools/replay_proof/run_host_matrix.py
+
+permissions:
+  contents: read
+
+jobs:
+  replay:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 8
+    env:
+      SDK_COMMIT: e606eb435b190b6d2292457ceeae426c65fe28e7
+      BUNDLE: RuleDSL-SDK-v1.0.2-linux-x86_64
+    steps:
+      - uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803 # v6
+        with:
+          fetch-depth: 0
+          persist-credentials: false
+
+      - name: Identify the actual runner CPU
+        id: cpu
+        shell: bash
+        run: |
+          mkdir -p evidence
+          python3 - <<'PY'
+          import json
+          import os
+          import platform
+          from pathlib import Path
+
+          fields = {}
+          for line in Path('/proc/cpuinfo').read_text().split('\n\n', 1)[0].splitlines():
+              key, separator, value = line.partition(':')
+              if separator:
+                  fields[key.strip()] = value.strip()
+          result = {
+              'architecture': platform.machine(),
+              'vendor': fields['vendor_id'],
+              'model': fields['model name'],
+              'sdk_commit': os.environ['SDK_COMMIT'],
+              'workflow_commit': os.environ['GITHUB_SHA'],
+              'repository': os.environ['GITHUB_REPOSITORY'],
+              'run_id': os.environ['GITHUB_RUN_ID'],
+              'attempt': os.environ['GITHUB_RUN_ATTEMPT'],
+          }
+          record = json.dumps(result, indent=2) + '\n'
+          Path('evidence/runner.json').write_text(record)
+          print(record)
+          matches = result['vendor'] == 'AuthenticAMD' and result['architecture'] == 'x86_64'
+          with open(os.environ['GITHUB_OUTPUT'], 'a') as output:
+              print('amd=' + str(matches).lower(), file=output)
+          PY
+
+      - name: Replay two cases in twelve fresh processes
+        if: steps.cpu.outputs.amd == 'true'
+        shell: bash
+        run: |
+          set -euo pipefail
+          sudo localedef -i en_US -f UTF-8 en_US.UTF-8
+          sudo localedef -i tr_TR -f UTF-8 tr_TR.UTF-8
+          mkdir "$RUNNER_TEMP/corpus"
+          git archive "$SDK_COMMIT" | tar -x -C "$RUNNER_TEMP/corpus"
+          curl -fsSL --retry 3 "https://github.com/axiom-foundry/RuleDSL-SDK/releases/download/v1.0.2/$BUNDLE.tar.gz" -o "$RUNNER_TEMP/release.tar.gz"
+          echo "726ac33d51b46f842c1574adb0dac22926aa201b618f12e42a21082273ab3496  $RUNNER_TEMP/release.tar.gz" | sha256sum -c -
+          tar -xzf "$RUNNER_TEMP/release.tar.gz" -C "$RUNNER_TEMP"
+          python3 Tools/replay_proof/run_host_matrix.py "$RUNNER_TEMP/corpus" "$RUNNER_TEMP/$BUNDLE" evidence/host
+          cat evidence/host/host.json
+          cat evidence/host/en_US_UTC_1/DET-{001,003}.json
+
+      - name: Retain observed CPU, process records and raw bytes
+        if: always()
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4
+        with:
+          name: replay-${{ github.run_id }}-${{ github.run_attempt }}
+          path: evidence/
+          if-no-files-found: error
+          retention-days: 30
+
+      - name: Require an observed AMD x86_64 runner
+        if: steps.cpu.outputs.amd != 'true'
+        run: |
+          echo "::error::No AMD hardware result was obtained on this runner. See runner.json."
+          exit 1
