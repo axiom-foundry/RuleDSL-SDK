@@ -117,6 +117,7 @@ docs/release_audit_summary_plan.md
 docs/release_notes/v1.0.1.md
 docs/release_notes/v1.0.2.md
 docs/release_notes/v1.0.3.md
+docs/release_notes/v1.1.0.md
 docs/replay_contract.md
 docs/rule_cookbook.md
 docs/sdk_struct_contract.md
@@ -130,6 +131,7 @@ examples/01_risk_scoring/expected_output.txt
 examples/01_risk_scoring/main.c
 examples/01_risk_scoring/rules.rule
 examples/02_threshold_gate/README.md
+examples/02_threshold_gate/exact_minor_units.rule
 examples/02_threshold_gate/expected_output.txt
 examples/02_threshold_gate/main.c
 examples/02_threshold_gate/rules.rule

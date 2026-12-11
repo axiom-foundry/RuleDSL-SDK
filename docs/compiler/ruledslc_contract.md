@@ -8,7 +8,7 @@ The compiler is distributed as a licensed binary for local customer use.
 ## Stable CLI Surface (MVP)
 
 ```text
-ruledslc compile <input.rule> -o <output.axbc> [--lang 0.9] [--target axbc3] [--emit-manifest <path.json>]
+ruledslc compile <input.rule> -o <output.axbc> [--lang 0.9|0.10] [--target axbc3|axbc4] [--emit-manifest <path.json>]
 ruledslc verify <input.axbc>
 ruledslc --version
 ruledslc --help
@@ -67,7 +67,7 @@ For the same compiler version, same input bytes, and same compile flags, `ruleds
 `ruledslc --version` returns machine-readable metadata:
 
 ```text
-RuleDSL/1.0.3 (lang=0.9; axbc=3; abi=1)
+RuleDSL/1.1.0 (lang=0.9,0.10; axbc=3,4; abi=1)
 BUILD_HASH=<short-hash>
 ```
 
@@ -75,7 +75,10 @@ BUILD_HASH=<short-hash>
 
 | Compiler | Language | Bytecode target | SDK ABI | Minimum engine version |
 | --- | --- | --- | --- | --- |
-| `1.0.x` | `0.9` | `axbc3` | `1` | `1.0.0` |
+| `1.0.x` or `1.1.0` | `0.9` | `axbc3` | `1` | `1.0.0` |
+| `1.1.0` | `0.10` | `axbc4` | `1` | `1.1.0` |
+
+A source file beginning with `exact_comparisons;` selects 0.10. An explicit `--lang 0.10` or `--target axbc4` also selects it for unmarked source. A conflicting request for 0.9 or AXBC3 returns exit code 4. With no selection, unmarked source compiles as 0.9 / AXBC3. The manifest records the resolved pair and `verify` reports it.
 
 Compatibility rules:
 - Compiler major version change MAY introduce breaking compile behavior.

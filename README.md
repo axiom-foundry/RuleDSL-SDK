@@ -3,11 +3,11 @@
 RuleDSL is infrastructure for **executable business policies**: a deterministic rule-evaluation engine embedded through a stable public C ABI design. See the [product overview and live demos](https://axiom-foundry.github.io/RuleDSL-SDK/).
 The published v1.0.3 packages matched all 276 reference outputs for two fixed test cases across 9 Intel and AMD x86_64 hosts. [Tested platforms and raw evidence](#v103-server-and-desktop-results)
 
-**Linux & Windows x86_64 · engine/binary bundle v1.0.3 · language implementation v0.9 (v1.0 = target spec) · Python package 1.2.0 · MCP package surface 0.2.0.**
+**Linux & Windows x86_64 · engine/binary bundle v1.1.0 · language profiles 0.9 and 0.10 · Python package 1.2.0 · MCP package surface 0.2.0.**
 
 The PyPI 1.2.0 artifacts were built from source commit
 `837ae3062d666c5e3ef0711966eb8f95605412e5`. This documentation records that
-published state; the engine binary remains the separate v1.0.3 bundle.
+published state; the engine binary remains the separate v1.1.0 bundle.
 
 **Use cases**: transaction risk scoring, host-enforced spending-limit evaluation, compliance gating, offer eligibility, real-time policy evaluation, **and a deterministic decision layer for AI agents (via MCP)**.
 
@@ -19,7 +19,7 @@ published state; the engine binary remains the separate v1.0.3 bundle.
 
 > **Get started:** Download the latest bundle from [Releases](https://github.com/axiom-foundry/RuleDSL-SDK/releases). The bundle includes the engine library, compiler, headers, language bindings, and documentation — everything you need to integrate.
 >
-> **See it before you integrate:** the [demos](https://axiom-foundry.github.io/RuleDSL-SDK/demos/) show the engine running live, and `pip install ruledsl` adds the desktop **workbench** (`ruledsl-workbench`) — author rules interactively, read the engine's decision trace, and replay production `.axbc` bytecode on your desk. Pure Python; the engine itself still comes from the v1.0.3 bundle. **MCP early access:** `pip install "ruledsl[mcp]"` installs the current 1.2.0 Python package and MCP 0.2.0 surface. The [MCP quickstart](docs/mcp_quickstart.md) also keeps a checkout/PYTHONPATH route for development and source inspection.
+> **See it before you integrate:** the [demos](https://axiom-foundry.github.io/RuleDSL-SDK/demos/) show the engine running live, and `pip install ruledsl` adds the desktop **workbench** (`ruledsl-workbench`) — author rules interactively, read the engine's decision trace, and replay production `.axbc` bytecode on your desk. Pure Python; the engine itself still comes from the v1.1.0 bundle. **MCP early access:** `pip install "ruledsl[mcp]"` installs the current 1.2.0 Python package and MCP 0.2.0 surface. The [MCP quickstart](docs/mcp_quickstart.md) also keeps a checkout/PYTHONPATH route for development and source inspection.
 
 ## Quickstart
 
@@ -74,7 +74,9 @@ ax_compiler_destroy(c);
 
 ## Language version & conformance
 
-The Quickstart compiles with `--lang 0.9`. The shipped engine implements **language version v0.9** — the honest, deterministic subset of the **v1.0** target specification. The v1.0 spec is the normative target; known divergences in the shipped v0.9 behavior are documented here:
+For spending limits, express amounts in integer minor units and start the policy with `exact_comparisons;`. Under that profile a one-kuruş excess over TRY 10,000,000.00 triggers the rule. Integer inputs and intermediate values are exact within ±(2^53 − 1). [Runnable threshold example](examples/02_threshold_gate/) · [Compiler and runtime compatibility](docs/compatibility_matrix.md)
+
+The Quickstart uses the default language profile 0.9. Unmarked policies and existing AXBC3 artifacts retain their original tolerance. Language 0.10 records the exact comparison choice in AXBC4. The following documents describe the default profile and its target specification.
 
 - **Shipped behavior, and where it diverges from the v1.0 target** — [`docs/language/conformance_status_v0_9.md`](docs/language/conformance_status_v0_9.md)
 - **The v1.0 target specification** — [`docs/language/spec_v1_0.md`](docs/language/spec_v1_0.md)
@@ -106,6 +108,10 @@ evaluation avoids parsing on the hot path. Throughput scales with per-thread com
 your target hardware and workload.
 
 ## Published determinism evidence
+
+### v1.1.0 exact spending limit
+
+The release candidate compiled the same threshold policy on Ubuntu 24.04 and Windows Server 2022 (x86_64). Both returned `ALLOW` at 1,000,000,000 kuruş and `REVIEW` at 1,000,000,001. Both produced AXBC4 bytecode with SHA-256 `bfffbbb075bab4999f1816191454f13a4ace291d8e5c234008fdc08f772bee69`. The package workflows repeat these checks on the tagged release. [Runnable example](examples/02_threshold_gate/) · [Linux candidate run](https://github.com/axiom-foundry/RuleDSL-SDK/actions/runs/48854936442) · [Windows candidate run](https://github.com/axiom-foundry/RuleDSL-SDK/actions/runs/48854941578)
 
 ### v1.0.3 server and desktop results
 
@@ -145,7 +151,7 @@ AI agents are getting real work in regulated flows. The question is never whethe
 
 - **Three tools, closed surface:** `list_rules` · `evaluate_case` · `engine_info`. There is deliberately no `decide`, no `write_rule`, no free-text compile — an agent can invoke decision logic, never alter it.
 - **Successful evaluations can leave replay evidence:** with `--decision-log` enabled, each successful `evaluate_case` writes a canonical decision record containing `rule_sha256`, `bytecode_sha256`, and `decision_hash`. The `decision_hash` covers only the canonical decision payload; there is no whole-record hash or hash chain. Failed calls return typed errors and write no decision record. This file is evidence for recomputation, not an audit ledger or system of record.
-- **Install today:** `pip install "ruledsl[mcp]"` installs Python package 1.2.0 and the MCP 0.2.0 surface. Setup, including Claude Desktop config and the developer/source checkout alternative: [docs/mcp_quickstart.md](docs/mcp_quickstart.md). The engine library still comes from the v1.0.3 release bundle.
+- **Install today:** `pip install "ruledsl[mcp]"` installs Python package 1.2.0 and the MCP 0.2.0 surface. Setup, including Claude Desktop config and the developer/source checkout alternative: [docs/mcp_quickstart.md](docs/mcp_quickstart.md). The engine library still comes from the v1.1.0 release bundle.
 
 Early access: the tool surface may still evolve before it joins the frozen compatibility contract.
 

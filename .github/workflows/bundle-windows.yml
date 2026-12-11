@@ -161,6 +161,8 @@ jobs:
           $env:PYTHONPATH = "$B/bindings/python"
           python "$env:GITHUB_WORKSPACE/sdk/Tools/release_bundle/check_patch_103.py" "$B/bin/ruledsl_capi.dll"
           if ($LASTEXITCODE -ne 0) { throw "Native patch behavior check failed" }
+          python "$env:GITHUB_WORKSPACE/sdk/Tools/release_bundle/check_exact_comparisons.py" "$B"
+          if ($LASTEXITCODE -ne 0) { throw "Numeric profile test failed" }
 
           # 1) Example folders 01..05.
           Get-ChildItem -Path "$B\examples" -Directory -Filter "0*" | ForEach-Object {

@@ -1,5 +1,9 @@
 # RuleDSL SDK Release Notes
 
+## Native engine and SDK v1.1.0
+
+Opt into exact comparisons for spending limits, numeric IDs and timestamps. Both platform bundles include a runnable minor-unit policy. [Release notes](docs/release_notes/v1.1.0.md)
+
 ## Native engine and SDK v1.0.3
 
 The native packages correct assigned outputs, scientific-notation priorities and the C compatibility query. [Release notes](docs/release_notes/v1.0.3.md)

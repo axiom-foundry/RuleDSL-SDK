@@ -200,6 +200,7 @@ jobs:
           fail=0
 
           PYTHONPATH="$B/bindings/python" python3 "$GITHUB_WORKSPACE/sdk/Tools/release_bundle/check_patch_103.py" "$B/bin/libruledsl_capi.so"
+          python3 "$GITHUB_WORKSPACE/sdk/Tools/release_bundle/check_exact_comparisons.py" "$B"
 
           # 1) Example folders 01..05: compile rule + build main.c + diff expected_output.
           for d in "$B"/examples/0*/; do

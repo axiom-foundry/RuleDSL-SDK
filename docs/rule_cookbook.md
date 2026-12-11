@@ -1,7 +1,7 @@
 # RuleDSL Rule Cookbook
 
 Practical examples for every grammar feature, organized by business scenario.
-Each example is a complete, compilable rule file.
+Each example is a complete, compilable rule file. For monetary limits that must distinguish a single minor unit, see the [exact comparison example](../examples/02_threshold_gate/).
 
 ## Table of Contents
 
