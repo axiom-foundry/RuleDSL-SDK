@@ -67,6 +67,11 @@ configuration:
 
 ## Changelog
 
+- **1.2.1** — Workbench replays Unicode and escaped strings, captures the
+  effective clock of each case, and clears old cases on policy changes.
+  Invalid input stays an error. Unmatched cases have a separate count,
+  and displayed limits keep the precision of the returned amount.
+
 - **1.2.0** — MCP contract stabilization. The experimental MCP surface gets a
   strict, published contract: per-rule input schemas, typed errors carried as
   `isError`, matching value fidelity in the Python and C# bindings, and CI that

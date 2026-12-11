@@ -137,8 +137,8 @@ jobs:
               digest = hashlib.sha256(open(path, "rb").read()).hexdigest()
               print("%-44s sha256=%s" % (os.path.basename(path), digest))
 
-          assert os.path.basename(whl) == "ruledsl-1.2.0-py3-none-any.whl", whl
-          assert os.path.basename(sdist) == "ruledsl-1.2.0.tar.gz", sdist
+          assert os.path.basename(whl) == "ruledsl-1.2.1-py3-none-any.whl", whl
+          assert os.path.basename(sdist) == "ruledsl-1.2.1.tar.gz", sdist
 
           zf = zipfile.ZipFile(whl)
           names = zf.namelist()
@@ -147,7 +147,7 @@ jobs:
           assert len(md_names) == 1, md_names
           md = email.message_from_bytes(zf.read(md_names[0]))
           assert md["Name"] == "ruledsl", md["Name"]
-          assert md["Version"] == "1.2.0", md["Version"]
+          assert md["Version"] == "1.2.1", md["Version"]
           assert md["Requires-Python"] == ">=3.7", md["Requires-Python"]
 
           wh_names = [n for n in names if n.endswith(".dist-info/WHEEL")]
@@ -328,6 +328,9 @@ jobs:
           export RULEDSL_DLL="$ENGINE_LIB"
           export RULEDSL_WRAPPER="$SITE"
           python tests/mcp/test_binding_lifecycle.py
+
+      - name: Workbench replay regression tests on the installed wheel
+        run: RULEDSL_DLL="$ENGINE_LIB" xvfb-run -a python -I tests/test_workbench.py -v
 
       # The real GUI path, not a re-implementation of it: this constructs the
       # actual Workbench window from the installed wheel under a virtual

@@ -159,6 +159,7 @@ AXIOM_API size_t ax_last_error_detail_utf8(char* buf, size_t cap);
 AXIOM_API void ax_clear_last_error(void);
 
 // Output field accessors — query assigned fields from the most recent ax_eval_bytecode call.
+// A failed evaluation leaves the output count at zero. Read the decision only on AX_ERR_OK.
 // Pointers returned by ax_eval_output_field_at are valid until the next ax_eval_bytecode call
 // on the same compiler instance, or until ax_compiler_destroy.
 AXIOM_API uint32_t ax_eval_output_field_count(const AXCompiler* compiler);

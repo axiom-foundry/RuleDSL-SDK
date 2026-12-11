@@ -44,7 +44,7 @@ class RcArtifactContractTests(unittest.TestCase):
         return (
             "Metadata-Version: 2.1\n"
             "Name: ruledsl\n"
-            "Version: 1.2.0\n"
+            "Version: 1.2.1\n"
             "Requires-Python: >=3.7\n\n"
         ).encode("ascii")
 
@@ -52,10 +52,10 @@ class RcArtifactContractTests(unittest.TestCase):
         path = self.dist / rc_artifact.WHEEL_FILENAME
         with zipfile.ZipFile(str(path), "w", compression=zipfile.ZIP_DEFLATED) as archive:
             archive.writestr(
-                "ruledsl-1.2.0.dist-info/METADATA", self._package_metadata()
+                "ruledsl-1.2.1.dist-info/METADATA", self._package_metadata()
             )
             archive.writestr(
-                "ruledsl-1.2.0.dist-info/WHEEL",
+                "ruledsl-1.2.1.dist-info/WHEEL",
                 "Wheel-Version: 1.0\n"
                 "Generator: contract-test\n"
                 "Root-Is-Purelib: true\n"
@@ -67,7 +67,7 @@ class RcArtifactContractTests(unittest.TestCase):
         path = self.dist / rc_artifact.SDIST_FILENAME
         payload = self._package_metadata()
         with tarfile.open(str(path), "w:gz") as archive:
-            info = tarfile.TarInfo("ruledsl-1.2.0/PKG-INFO")
+            info = tarfile.TarInfo("ruledsl-1.2.1/PKG-INFO")
             info.size = len(payload)
             archive.addfile(info, io.BytesIO(payload))
 
@@ -90,7 +90,7 @@ class RcArtifactContractTests(unittest.TestCase):
             item["filename"]: item for item in metadata["artifacts"]
         }
         return {
-            "info": {"name": "ruledsl", "version": "1.2.0"},
+            "info": {"name": "ruledsl", "version": "1.2.1"},
             "urls": [
                 {
                     "filename": filename,
@@ -126,7 +126,7 @@ class RcArtifactContractTests(unittest.TestCase):
 
     def test_valid_bundle_and_safe_zip_round_trip(self):
         metadata = self._verify()
-        self.assertEqual(metadata["package"]["version"], "1.2.0")
+        self.assertEqual(metadata["package"]["version"], "1.2.1")
         archive_path = self.temp / "artifact.zip"
         with zipfile.ZipFile(str(archive_path), "w") as archive:
             for path in self.bundle.iterdir():
@@ -169,7 +169,7 @@ class RcArtifactContractTests(unittest.TestCase):
         cases = (
             {"expected_source_sha": "3" * 40},
             {"expected_tree_hash": "4" * 40},
-            {"expected_version": "1.2.1"},
+            {"expected_version": "1.2.2"},
             {"expected_run_id": "987654321"},
             {"expected_run_attempt": "2"},
             {"expected_repository": "attacker/RuleDSL-SDK"},
@@ -374,7 +374,7 @@ class RcArtifactContractTests(unittest.TestCase):
         )
         self.assertEqual(
             rc_artifact.validate_dispatch(
-                "pypi", RUN_ID, "456", "789", "publish-ruledsl-1.2.0"
+                "pypi", RUN_ID, "456", "789", "publish-ruledsl-1.2.1"
             )["target"],
             "pypi",
         )
@@ -382,11 +382,11 @@ class RcArtifactContractTests(unittest.TestCase):
             ("production", RUN_ID, "456", "", ""),
             ("testpypi; echo unsafe", RUN_ID, "456", "", ""),
             ("testpypi", RUN_ID, "456", "789", ""),
-            ("pypi", "0", "456", "789", "publish-ruledsl-1.2.0"),
-            ("pypi", "-1", "456", "789", "publish-ruledsl-1.2.0"),
-            ("pypi", "1; echo unsafe", "456", "789", "publish-ruledsl-1.2.0"),
-            ("pypi", RUN_ID, "../456", "789", "publish-ruledsl-1.2.0"),
-            ("pypi", RUN_ID, "456", "", "publish-ruledsl-1.2.0"),
+            ("pypi", "0", "456", "789", "publish-ruledsl-1.2.1"),
+            ("pypi", "-1", "456", "789", "publish-ruledsl-1.2.1"),
+            ("pypi", "1; echo unsafe", "456", "789", "publish-ruledsl-1.2.1"),
+            ("pypi", RUN_ID, "../456", "789", "publish-ruledsl-1.2.1"),
+            ("pypi", RUN_ID, "456", "", "publish-ruledsl-1.2.1"),
             ("pypi", RUN_ID, "456", "789", "yes"),
         ):
             with self.subTest(

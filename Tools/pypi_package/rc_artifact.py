@@ -1,4 +1,4 @@
-"""Create and verify the immutable RuleDSL 1.2.0 PyPI RC artifact.
+"""Create and verify the immutable RuleDSL 1.2.1 PyPI RC artifact.
 
 The RC build and publish workflows intentionally share this implementation.
 Publishing must never infer trust from filenames alone: the GitHub workflow
@@ -25,16 +25,16 @@ from pathlib import Path, PurePosixPath
 
 
 PACKAGE_NAME = "ruledsl"
-PACKAGE_VERSION = "1.2.0"
+PACKAGE_VERSION = "1.2.1"
 REQUIRES_PYTHON = ">=3.7"
 WHEEL_TAG = "py3-none-any"
-WHEEL_FILENAME = "ruledsl-1.2.0-py3-none-any.whl"
-SDIST_FILENAME = "ruledsl-1.2.0.tar.gz"
+WHEEL_FILENAME = "ruledsl-1.2.1-py3-none-any.whl"
+SDIST_FILENAME = "ruledsl-1.2.1.tar.gz"
 METADATA_FILENAME = "RC_METADATA.json"
 CHECKSUM_FILENAME = "SHA256SUMS.txt"
 TESTPYPI_REGISTRY_FILENAME = "TESTPYPI_REGISTRY.json"
 TESTPYPI_RECEIPT_FILENAME = "TESTPYPI_VERIFICATION.json"
-TESTPYPI_JSON_URL = "https://test.pypi.org/pypi/ruledsl/1.2.0/json"
+TESTPYPI_JSON_URL = "https://test.pypi.org/pypi/ruledsl/1.2.1/json"
 TESTPYPI_FILE_HOST = "test-files.pythonhosted.org"
 REPOSITORY = "axiom-foundry/RuleDSL-SDK"
 RC_WORKFLOW = ".github/workflows/pypi-rc-build.yml"
@@ -169,7 +169,7 @@ def verify_distribution_metadata(directory):
         names = archive.namelist()
         metadata_names = [name for name in names if name.endswith(".dist-info/METADATA")]
         wheel_names = [name for name in names if name.endswith(".dist-info/WHEEL")]
-        expected_prefix = "ruledsl-1.2.0.dist-info/"
+        expected_prefix = "ruledsl-1.2.1.dist-info/"
         if metadata_names != [expected_prefix + "METADATA"]:
             _fail("wheel must contain exactly the expected METADATA path")
         if wheel_names != [expected_prefix + "WHEEL"]:
@@ -189,7 +189,7 @@ def verify_distribution_metadata(directory):
     if tags != [WHEEL_TAG]:
         _fail("wheel Tag must be exactly %s" % WHEEL_TAG)
 
-    pkg_info_name = "ruledsl-1.2.0/PKG-INFO"
+    pkg_info_name = "ruledsl-1.2.1/PKG-INFO"
     with tarfile.open(str(sdist), "r:gz") as archive:
         matches = [member for member in archive.getmembers() if member.name == pkg_info_name]
         if len(matches) != 1 or not matches[0].isfile():
@@ -256,7 +256,7 @@ def _validate_metadata_shape(metadata):
         "wheel_tag": WHEEL_TAG,
     }
     if package != expected_package:
-        _fail("package metadata does not match the ruledsl 1.2.0 contract")
+        _fail("package metadata does not match the ruledsl 1.2.1 contract")
 
     source = metadata["source"]
     _require_exact_keys(source, ("commit_sha", "tree_hash"), "source")
@@ -648,7 +648,7 @@ def validate_testpypi_payload(payload, metadata):
     if not isinstance(info, dict):
         _fail("TestPyPI JSON response lacks package info")
     if info.get("name") != PACKAGE_NAME or info.get("version") != PACKAGE_VERSION:
-        _fail("TestPyPI package identity is not ruledsl 1.2.0")
+        _fail("TestPyPI package identity is not ruledsl 1.2.1")
     files = _validate_registry_file_records(
         payload.get("urls"), metadata, "TestPyPI urls", exact_keys=False
     )
@@ -677,7 +677,7 @@ def _fetch_testpypi_json():
         headers={
             "Accept": "application/json",
             "Accept-Encoding": "identity",
-            "User-Agent": "RuleDSL-SDK-release-verifier/1.2.0",
+            "User-Agent": "RuleDSL-SDK-release-verifier/1.2.1",
         },
     )
     with _open_without_redirects(request, timeout=20) as response:
@@ -729,7 +729,7 @@ def _download_registry_file(entry, destination):
         headers={
             "Accept": "application/octet-stream",
             "Accept-Encoding": "identity",
-            "User-Agent": "RuleDSL-SDK-release-verifier/1.2.0",
+            "User-Agent": "RuleDSL-SDK-release-verifier/1.2.1",
         },
     )
     digest = hashlib.sha256()
@@ -1019,9 +1019,9 @@ def validate_dispatch(
         testpypi_run_id = _require_positive_id(
             testpypi_run_id, "TestPyPI publish run ID"
         )
-        if production_confirmation != "publish-ruledsl-1.2.0":
+        if production_confirmation != "publish-ruledsl-1.2.1":
             _fail(
-                "production_confirmation must be exactly publish-ruledsl-1.2.0"
+                "production_confirmation must be exactly publish-ruledsl-1.2.1"
             )
     return {
         "target": target,

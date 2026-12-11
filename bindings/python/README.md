@@ -293,7 +293,16 @@ Same bytecode, same input → the same decision and trace, on your desk.
 current ruleset (or the loaded bytecode in replay mode) and lists one decision
 per row: action, matched rule, outputs, and decision-hash prefix, with a
 per-action summary. Double-click a row to inspect that case in Result/Trace.
-Each case may carry its own `now_utc_ms`; otherwise the panel clock applies.
+Each case may carry its own `now_utc_ms`. The batch captures the panel clock
+for rows that omit it, including an empty clock. Opening rows in a different
+order preserves those times. Changing the rules or replay file clears the table.
+An unmatched row is shown as **NO MATCH** and counted separately from REVIEW.
+
+Use JSON strings in double quotes for escaped text in the editor. For example,
+`city = "İzmir"` and `city = "\u0130zmir"` supply the same text. Use single
+quotes for literal backslashes. Supply each field once, with at most one
+numeric clock per JSON record. Duplicate keys reject the file. Invalid values
+in an individual row produce an error in both the table and the details pane.
 
 **Explicit clock, humane input** — the clock field accepts epoch milliseconds
 *or* ISO-8601 (`2023-11-14T22:13:20Z`), translates between the two live, and a
@@ -315,5 +324,5 @@ dependencies.
 ## Engine Version
 
 ```python
-print(engine.version())  # "RuleDSL/1.1.0 (abi=1)"
+print(engine.version())  # "RuleDSL/1.1.1 (abi=1)"
 ```

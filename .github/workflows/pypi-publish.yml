@@ -19,7 +19,7 @@ on:
         required: true
         type: string
       rc_artifact_id:
-        description: "ruledsl-1.2.0-rc artifact ID from that run"
+        description: "ruledsl-1.2.1-rc artifact ID from that run"
         required: true
         type: string
       testpypi_run_id:
@@ -28,7 +28,7 @@ on:
         default: ""
         type: string
       production_confirmation:
-        description: "For pypi only: type publish-ruledsl-1.2.0"
+        description: "For pypi only: type publish-ruledsl-1.2.1"
         required: false
         default: ""
         type: string
@@ -38,9 +38,9 @@ permissions:
   contents: read
 
 env:
-  PACKAGE_VERSION: "1.2.0"
-  RC_ARTIFACT_NAME: ruledsl-1.2.0-rc
-  TESTPYPI_RECEIPT_PREFIX: ruledsl-1.2.0-testpypi-receipt
+  PACKAGE_VERSION: "1.2.1"
+  RC_ARTIFACT_NAME: ruledsl-1.2.1-rc
+  TESTPYPI_RECEIPT_PREFIX: ruledsl-1.2.1-testpypi-receipt
 
 jobs:
   validate-rc:
@@ -193,7 +193,7 @@ jobs:
           RC_RUN_ID: ${{ inputs.rc_run_id }}
           RC_ARTIFACT_ID: ${{ inputs.rc_artifact_id }}
           RC_ARTIFACT_NAME: ${{ env.RC_ARTIFACT_NAME }}
-          ARTIFACT_ZIP: ${{ runner.temp }}/ruledsl-1.2.0-rc.zip
+          ARTIFACT_ZIP: ${{ runner.temp }}/ruledsl-1.2.1-rc.zip
         with:
           script: |
             const fs = require('fs');
@@ -221,7 +221,7 @@ jobs:
         run: |
           set -euo pipefail
           python Tools/pypi_package/rc_artifact.py extract \
-            --archive "$RUNNER_TEMP/ruledsl-1.2.0-rc.zip" \
+            --archive "$RUNNER_TEMP/ruledsl-1.2.1-rc.zip" \
             --output-dir "$RUNNER_TEMP/rc-artifact"
           python Tools/pypi_package/rc_artifact.py verify \
             --artifact-dir "$RUNNER_TEMP/rc-artifact" \
@@ -323,7 +323,7 @@ jobs:
           RC_RUN_ID: ${{ inputs.rc_run_id }}
           RC_ARTIFACT_ID: ${{ inputs.rc_artifact_id }}
           RC_ARTIFACT_NAME: ${{ env.RC_ARTIFACT_NAME }}
-          ARTIFACT_ZIP: ${{ runner.temp }}/ruledsl-1.2.0-rc.zip
+          ARTIFACT_ZIP: ${{ runner.temp }}/ruledsl-1.2.1-rc.zip
         with:
           script: |
             const fs = require('fs');
@@ -350,7 +350,7 @@ jobs:
         run: |
           set -euo pipefail
           python Tools/pypi_package/rc_artifact.py extract \
-            --archive "$RUNNER_TEMP/ruledsl-1.2.0-rc.zip" \
+            --archive "$RUNNER_TEMP/ruledsl-1.2.1-rc.zip" \
             --output-dir "$RUNNER_TEMP/rc-artifact"
           python Tools/pypi_package/rc_artifact.py verify \
             --artifact-dir "$RUNNER_TEMP/rc-artifact" \
@@ -376,7 +376,7 @@ jobs:
           set -euo pipefail
           python -m venv "$RUNNER_TEMP/testpypi-smoke"
           VENV_BIN="$RUNNER_TEMP/testpypi-smoke/bin"
-          "$VENV_BIN/python" -m pip install "$RUNNER_TEMP/testpypi-registry/ruledsl-1.2.0-py3-none-any.whl"
+          "$VENV_BIN/python" -m pip install "$RUNNER_TEMP/testpypi-registry/ruledsl-1.2.1-py3-none-any.whl"
           "$VENV_BIN/python" -m pip check
           cd "$RUNNER_TEMP"
           "$VENV_BIN/python" -c "import ruledsl; print('import ok:', ruledsl.RuleDSL.__name__, ruledsl.Bytecode.__name__)"

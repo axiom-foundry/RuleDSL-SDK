@@ -10,8 +10,8 @@ permissions:
   contents: read
 
 env:
-  PACKAGE_VERSION: "1.2.0"
-  ARTIFACT_NAME: ruledsl-1.2.0-rc
+  PACKAGE_VERSION: "1.2.1"
+  ARTIFACT_NAME: ruledsl-1.2.1-rc
 
 jobs:
   build-rc:
@@ -89,7 +89,7 @@ jobs:
           set -euo pipefail
           python -m venv "$RUNNER_TEMP/wheel-smoke"
           VENV_BIN="$RUNNER_TEMP/wheel-smoke/bin"
-          "$VENV_BIN/python" -m pip install "$RUNNER_TEMP/ruledsl-dist/ruledsl-1.2.0-py3-none-any.whl"
+          "$VENV_BIN/python" -m pip install "$RUNNER_TEMP/ruledsl-dist/ruledsl-1.2.1-py3-none-any.whl"
           "$VENV_BIN/python" -m pip check
           cd "$RUNNER_TEMP"
           "$VENV_BIN/python" -c "import ruledsl; print('import ok:', ruledsl.RuleDSL.__name__, ruledsl.Bytecode.__name__)"

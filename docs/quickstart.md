@@ -1,6 +1,7 @@
 # Quickstart (5-Min Customer Evaluation)
 
-This guide assumes you are at the repository root.
+Download the [evaluation bundle for your platform](https://github.com/axiom-foundry/RuleDSL-SDK/releases/latest)
+and extract it. Start in the directory containing `bin`, `include` and `examples`.
 
 ## What is included in this public repo
 
@@ -13,7 +14,8 @@ This guide assumes you are at the repository root.
 
 This repository publishes the SDK surface (headers + docs + sample code).
 
-Redistributable binaries are available as the **release bundle** (`.zip`) attached to the [GitHub Releases](https://github.com/axiom-foundry/RuleDSL-SDK/releases) page. The bundle includes `ruledsl_capi.dll`, `ruledsl_capi.lib`, and the `ruledslc` compiler.
+The bundle contains the `ruledslc` compiler and the runtime library for Linux
+(`libruledsl_capi.so`) or Windows (`ruledsl_capi.dll` and the import library).
 
 ## Prerequisites
 
@@ -52,7 +54,13 @@ gcc -std=c11 -O2 -Wall -Wextra -I include examples/c/minimal_eval.c -L bin -lrul
 clang -std=c11 -O2 -Wall -Wextra -I include examples/c/minimal_eval.c -L bin -lruledsl_capi -o minimal_eval
 ```
 
-### Debian 12 and the v1.1.0 command-line compiler
+<a id="debian-12-and-the-v110-command-line-compiler"></a>
+### Debian 12 and the command-line compiler
+
+On Debian 12, v1.1.1 works with the system C++ runtime. Proceed to
+[Compile a rule to bytecode](#compile-a-rule-to-bytecode) and use `./bin/ruledslc` directly.
+
+#### Older v1.1.0 bundles only
 
 The published x86_64 engine library works with Debian 12's stock C++ runtime.
 The standalone compiler in that release requires the newer `GLIBCXX_3.4.32` symbol.
@@ -74,8 +82,16 @@ Applications using the shipped C, Python or C# bindings can use the system libra
 Turn a rule into deterministic bytecode with the bundled `ruledslc` compiler (the `minimal_eval`
 program loads this `.axbc` and evaluates it):
 
+On Linux, including Debian 12 with v1.1.1, run the compiler from the extracted bundle.
+
 ```text
-ruledslc compile examples/01_risk_scoring/rules.rule -o rules.axbc --lang 0.9 --target axbc3
+./bin/ruledslc compile examples/01_risk_scoring/rules.rule -o rules.axbc --lang 0.9 --target axbc3
+```
+
+In the Windows x64 Developer Command Prompt run the following command.
+
+```bat
+.\bin\ruledslc.exe compile examples\01_risk_scoring\rules.rule -o rules.axbc --lang 0.9 --target axbc3
 ```
 
 ## Run
@@ -83,36 +99,41 @@ ruledslc compile examples/01_risk_scoring/rules.rule -o rules.axbc --lang 0.9 --
 Windows:
 
 ```text
+set PATH=%CD%\bin;%PATH%
 minimal_eval.exe rules.axbc
 ```
 
 Linux:
 
 ```text
-./minimal_eval rules.axbc
+LD_LIBRARY_PATH=./bin ./minimal_eval rules.axbc
 ```
 
 ## Expected output (sample)
 
 ```text
-RuleDSL/1.1.0 (abi=1)
+RuleDSL/1.1.1 (abi=1)
 Decision: matched=1 action_type=0
 DETERMINISTIC_OK
 ```
 
-## Python / C# (No Compilation Needed)
+## Python and C# examples
 
 If you prefer Python or C#, skip the C build steps and use the ready-made bindings:
 
 ```
-# Python
-cd bindings/python/examples
-python quick_test.py path/to/ruledsl_capi.dll
+# Linux
+python3 bindings/python/examples/quick_test.py ./bin/libruledsl_capi.so
 
-# C#
-cd bindings/csharp/examples
-# Copy ruledsl_capi.dll into the directory, then:
-dotnet run
+# Windows
+python bindings/python/examples/quick_test.py .\bin\ruledsl_capi.dll
+
+# C# on Linux with the .NET 8 SDK
+LD_LIBRARY_PATH="$PWD/bin" dotnet run --project bindings/csharp/examples/RiskScoring.csproj
+
+# C# in the Windows Developer Command Prompt with the .NET 8 SDK
+set PATH=%CD%\bin;%PATH%
+dotnet run --project bindings\csharp\examples\RiskScoring.csproj
 ```
 
 See [`bindings/python/README.md`](../bindings/python/README.md) and [`bindings/csharp/README.md`](../bindings/csharp/README.md) for full documentation.

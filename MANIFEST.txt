@@ -118,6 +118,7 @@ docs/release_notes/v1.0.1.md
 docs/release_notes/v1.0.2.md
 docs/release_notes/v1.0.3.md
 docs/release_notes/v1.1.0.md
+docs/release_notes/v1.1.1.md
 docs/replay_contract.md
 docs/rule_cookbook.md
 docs/sdk_struct_contract.md
@@ -176,6 +177,7 @@ site/index.html
 site/language/index.html
 site/qualification/index.html
 site/qualification/ruledsl-v1.1.0-platforms.png
+tests/clock_and_outputs.c
 tests/fixtures/evidence_sample.json
 tests/mcp/test_binding_lifecycle.py
 tests/mcp/test_cli.py
@@ -184,3 +186,4 @@ tests/mcp/test_library.py
 tests/mcp/test_pilot_pack.py
 tests/mcp/test_validate.py
 tests/mcp/test_wire_parity.py
+tests/test_workbench.py
