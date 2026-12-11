@@ -1,0 +1,71 @@
+{
+  "artifacts": [
+    {
+      "digest": "sha256:ead60cc72c2d2e343f1b60cc809cb19528fb2b0568a813fa3119ae996db0d447",
+      "id": 16557212934,
+      "name": "windows-probe-1-1",
+      "size_in_bytes": 10963
+    },
+    {
+      "digest": "sha256:939f1914fe26266b8799206008d5e46728887e42a6dcff2209214695f1f4542e",
+      "id": 16557442565,
+      "name": "windows-probe-2-1",
+      "size_in_bytes": 362
+    },
+    {
+      "digest": "sha256:dc03cb18f031aaf550e965d022906875774b794e823b0634251de322d88fa68e",
+      "id": 16556357940,
+      "name": "windows-probe-3-1",
+      "size_in_bytes": 362
+    },
+    {
+      "digest": "sha256:4172d347c2d30f0625b85ba6a776022ffbc2f0d520ae2351b6a4f45bb09fc9f7",
+      "id": 16556582265,
+      "name": "windows-probe-4-1",
+      "size_in_bytes": 361
+    }
+  ],
+  "conclusion": "success",
+  "head_sha": "1317a1ad46b9dbdf270832dea8566e06a5ccc0bd",
+  "html_url": "https://github.com/axiom-foundry/RuleDSL-SDK/actions/runs/48847844427",
+  "id": 48847844427,
+  "jobs": [
+    {
+      "conclusion": "success",
+      "html_url": "https://github.com/axiom-foundry/RuleDSL-SDK/actions/runs/48847844427/job/150205037459",
+      "id": 150205037459,
+      "labels": [
+        "windows-2022"
+      ],
+      "name": "windows-probe (3)"
+    },
+    {
+      "conclusion": "success",
+      "html_url": "https://github.com/axiom-foundry/RuleDSL-SDK/actions/runs/48847844427/job/150205037929",
+      "id": 150205037929,
+      "labels": [
+        "windows-2022"
+      ],
+      "name": "windows-probe (1)"
+    },
+    {
+      "conclusion": "success",
+      "html_url": "https://github.com/axiom-foundry/RuleDSL-SDK/actions/runs/48847844427/job/150205038026",
+      "id": 150205038026,
+      "labels": [
+        "windows-2022"
+      ],
+      "name": "windows-probe (2)"
+    },
+    {
+      "conclusion": "success",
+      "html_url": "https://github.com/axiom-foundry/RuleDSL-SDK/actions/runs/48847844427/job/150205038100",
+      "id": 150205038100,
+      "labels": [
+        "windows-2022"
+      ],
+      "name": "windows-probe (4)"
+    }
+  ],
+  "run_attempt": 1
+}

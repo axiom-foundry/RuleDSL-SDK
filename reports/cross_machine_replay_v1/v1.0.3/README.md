@@ -15,6 +15,8 @@ On 11 December 2026 the official release archives produced 270 matching output f
 | Intel Xeon Platinum 8573C | Debian 12 container | GitHub Actions | 1 | 12 | 24/24 |
 | Intel Xeon Platinum 8573C | Ubuntu 24.04.5 LTS container | GitHub Actions | 1 | 12 | 24/24 |
 
+A subsequent native Windows capture added an Intel Xeon Platinum 8573C. The combined result is 276 matching outputs in 138 processes on 9 hosts. [Additional raw captures and combined verifier](windows-intel/)
+
 ## What was compared
 
 | Case | Status | Serialized result | SHA-256 |

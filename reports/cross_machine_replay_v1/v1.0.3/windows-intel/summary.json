@@ -1,0 +1,58 @@
+{
+  "added_hosts": [
+    {
+      "build": "20348",
+      "cpu": "INTEL(R) XEON(R) PLATINUM 8573C",
+      "os": "Microsoft Windows Server 2022 Datacenter",
+      "outputs": 6,
+      "processes": 3,
+      "slot": 1
+    }
+  ],
+  "baseline_hosts": 8,
+  "baseline_outputs": 270,
+  "baseline_processes": 135,
+  "case_count": 2,
+  "cases": {
+    "DET-001": {
+      "bytes": 60,
+      "sha256": "f3714ba24ad7a84218874bff096eab721bd67bcd5641cd45d2973fd86d55c5e1",
+      "status": 0
+    },
+    "DET-003": {
+      "bytes": 29,
+      "sha256": "9b0dd8f9caeadd8e6ed1fabd65305041bc5d518cbf5716f54178691d88727a65",
+      "status": 10
+    }
+  },
+  "probe_run": "48847844427/1",
+  "probes": [
+    {
+      "cpu": "INTEL(R) XEON(R) PLATINUM 8573C",
+      "replayed": true,
+      "slot": 1
+    },
+    {
+      "cpu": "AMD EPYC 9V45 96-Core Processor",
+      "replayed": false,
+      "slot": 2
+    },
+    {
+      "cpu": "AMD EPYC 9V74 80-Core Processor",
+      "replayed": false,
+      "slot": 3
+    },
+    {
+      "cpu": "AMD EPYC 7763 64-Core Processor",
+      "replayed": false,
+      "slot": 4
+    }
+  ],
+  "release": "v1.0.3",
+  "result": "PASS",
+  "sdk_commit": "99ab0bf5cae1efb1b0219fa9938690f521f2a6e7",
+  "strict_decision_records": 138,
+  "total_hosts": 9,
+  "total_outputs": 276,
+  "total_processes": 138
+}
