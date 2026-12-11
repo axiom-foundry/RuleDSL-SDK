@@ -17,8 +17,8 @@ on:
 
 # Pinned engine release: bump deliberately when a newer engine is published.
 env:
-  ENGINE_RELEASE: v1.0.2
-  ENGINE_ASSET: RuleDSL-SDK-v1.0.2-linux-x86_64
+  ENGINE_RELEASE: v1.0.3
+  ENGINE_ASSET: RuleDSL-SDK-v1.0.3-linux-x86_64
 
 jobs:
   csharp:

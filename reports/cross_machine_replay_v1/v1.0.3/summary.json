@@ -1,0 +1,143 @@
+{
+  "cases": {
+    "DET-001": {
+      "bytes": 60,
+      "sha256": "f3714ba24ad7a84218874bff096eab721bd67bcd5641cd45d2973fd86d55c5e1",
+      "status": 0
+    },
+    "DET-003": {
+      "bytes": 29,
+      "sha256": "9b0dd8f9caeadd8e6ed1fabd65305041bc5d518cbf5716f54178691d88727a65",
+      "status": 10
+    }
+  },
+  "engine_source": "42108aca6d1eb91e66f0c623e9d0bfcb01bf9539",
+  "fresh_processes": 135,
+  "github_run": "48839585442/1",
+  "golden_output_files": 270,
+  "hosts": 8,
+  "patch_checks_performed_in_processes": 135,
+  "platform_rows": [
+    {
+      "cpu": "AMD EPYC 9V45 96-Core Processor",
+      "host": "linux-slot-1-1",
+      "kernel": "7.0.0-1020-azure",
+      "libc": "glibc 2.39",
+      "os": "Ubuntu 24.04.5 LTS",
+      "processes": 12,
+      "provider": "GitHub Actions",
+      "runtime": "container"
+    },
+    {
+      "cpu": "AMD EPYC 9V45 96-Core Processor",
+      "host": "linux-slot-1-1",
+      "kernel": "7.0.0-1020-azure",
+      "libc": "glibc 2.36",
+      "os": "Debian GNU/Linux 12 (bookworm)",
+      "processes": 12,
+      "provider": "GitHub Actions",
+      "runtime": "container"
+    },
+    {
+      "cpu": "AMD EPYC 9V74 80-Core Processor",
+      "host": "linux-slot-1-2",
+      "kernel": "6.8.0-1073-azure",
+      "libc": "glibc 2.39",
+      "os": "Ubuntu 24.04.5 LTS",
+      "processes": 12,
+      "provider": "GitHub Actions",
+      "runtime": "container"
+    },
+    {
+      "cpu": "AMD EPYC 9V74 80-Core Processor",
+      "host": "linux-slot-1-2",
+      "kernel": "6.8.0-1073-azure",
+      "libc": "glibc 2.36",
+      "os": "Debian GNU/Linux 12 (bookworm)",
+      "processes": 12,
+      "provider": "GitHub Actions",
+      "runtime": "container"
+    },
+    {
+      "cpu": "AMD EPYC 9V74 80-Core Processor",
+      "host": "linux-slot-1-3",
+      "kernel": "7.0.0-1020-azure",
+      "libc": "glibc 2.39",
+      "os": "Ubuntu 24.04.5 LTS",
+      "processes": 12,
+      "provider": "GitHub Actions",
+      "runtime": "container"
+    },
+    {
+      "cpu": "AMD EPYC 9V74 80-Core Processor",
+      "host": "linux-slot-1-3",
+      "kernel": "7.0.0-1020-azure",
+      "libc": "glibc 2.36",
+      "os": "Debian GNU/Linux 12 (bookworm)",
+      "processes": 12,
+      "provider": "GitHub Actions",
+      "runtime": "container"
+    },
+    {
+      "cpu": "INTEL(R) XEON(R) PLATINUM 8573C",
+      "host": "linux-slot-1-4",
+      "kernel": "6.8.0-1073-azure",
+      "libc": "glibc 2.39",
+      "os": "Ubuntu 24.04.5 LTS",
+      "processes": 12,
+      "provider": "GitHub Actions",
+      "runtime": "container"
+    },
+    {
+      "cpu": "INTEL(R) XEON(R) PLATINUM 8573C",
+      "host": "linux-slot-1-4",
+      "kernel": "6.8.0-1073-azure",
+      "libc": "glibc 2.36",
+      "os": "Debian GNU/Linux 12 (bookworm)",
+      "processes": 12,
+      "provider": "GitHub Actions",
+      "runtime": "container"
+    },
+    {
+      "cpu": "AMD EPYC 7763 64-Core Processor",
+      "host": "windows",
+      "kernel": "10.0.20348",
+      "os": "Windows Server 2022",
+      "processes": 3,
+      "provider": "GitHub Actions",
+      "runtime": "native guest"
+    },
+    {
+      "cpu": "12th Gen Intel(R) Core(TM) i5-1235U",
+      "host": "fedora",
+      "kernel": "7.3.8-300.fc45.x86_64",
+      "os": "Fedora Linux 45 (KDE Plasma Desktop Edition)",
+      "processes": 12,
+      "provider": "Local",
+      "runtime": "native"
+    },
+    {
+      "cpu": "Intel(R) Xeon(R) Platinum 8259CL CPU @ 2.50GHz",
+      "host": "ec2-t3-small",
+      "kernel": "7.0.0-1021-aws",
+      "os": "Ubuntu 24.04.5 LTS",
+      "processes": 12,
+      "provider": "AWS EC2 t3.small",
+      "runtime": "native"
+    },
+    {
+      "cpu": "Intel(R) Xeon(R) Platinum 8488C",
+      "host": "ec2-c7i-flex-large",
+      "kernel": "7.0.0-1021-aws",
+      "os": "Ubuntu 24.04.5 LTS",
+      "processes": 12,
+      "provider": "AWS EC2 c7i-flex.large",
+      "runtime": "native"
+    }
+  ],
+  "release": "v1.0.3",
+  "result": "PASS",
+  "sdk_source": "99ab0bf5cae1efb1b0219fa9938690f521f2a6e7",
+  "strict_decision_records": 135,
+  "workflow_commit": "1d9ca3596f67e174baeae738adce9cc12f512f8e"
+}
