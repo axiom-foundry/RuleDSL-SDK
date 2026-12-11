@@ -270,6 +270,9 @@ foreach ($name in $exampleDirs) {
     }
 }
 
+$exactPolicy = "02_threshold_gate/exact_minor_units.rule"
+Copy-Item -Force (Join-Path $repoRoot "examples/$exactPolicy") (Join-Path $examplesOut $exactPolicy)
+
 # --- examples/c (C API usage; quickstart.md references examples/c/minimal_eval.c) ---
 # Ship the full examples/c set so a bundle-only customer can follow every documented
 # C path (quickstart build + the example smoke set) against the shipped binaries.

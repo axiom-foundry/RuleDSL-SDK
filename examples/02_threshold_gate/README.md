@@ -33,3 +33,22 @@ Expected output:
 ACTION=REVIEW
 RESULT=OK
 ```
+
+## Exact spending limit (native SDK 1.1.0)
+
+The companion policy `exact_minor_units.rule` uses integer kuruş and selects `exact_comparisons;` on its first line after the comment. Compile it with the CLI or pass the same source to the binding.
+
+```text
+ruledslc compile exact_minor_units.rule -o exact_minor_units.axbc
+ruledslc verify exact_minor_units.axbc
+```
+
+The verifier reports `AXBC=4` and `LANG=0.10`. Evaluate with an `amount_minor` input.
+
+| TRY amount | Integer kuruş | Action |
+| --- | ---: | --- |
+| 9,999,999.99 | 999999999 | ALLOW |
+| 10,000,000.00 | 1000000000 | ALLOW |
+| 10,000,000.01 | 1000000001 | REVIEW |
+
+Use decimal-to-minor-unit conversion in the host and keep integer values and intermediates within ±(2^53 − 1). Recompile a policy after adding the directive. [Profile and migration details](../../docs/compatibility_matrix.md)

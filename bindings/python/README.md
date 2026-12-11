@@ -315,5 +315,5 @@ dependencies.
 ## Engine Version
 
 ```python
-print(engine.version())  # "RuleDSL/1.0.3 (abi=1)"
+print(engine.version())  # "RuleDSL/1.1.0 (abi=1)"
 ```

@@ -11,6 +11,8 @@ of where the shipped engine matches the v1.0 target and where it does not.
 > annex disagree, the annex states the *target* and this page states the *shipped v0.9
 > behavior*.
 
+Native SDK 1.1.0 also offers an opt-in comparison profile for new policies. [Compatibility matrix](../compatibility_matrix.md)
+
 ## 1. Conformant
 
 The shipped engine matches the v1.0 target for these requirements (several are covered

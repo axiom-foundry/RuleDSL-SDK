@@ -1,0 +1,12 @@
+# Integer minor units. 1,000,000,000 kurus is TRY 10,000,000.00.
+exact_comparisons;
+
+rule above_cap priority 100 {
+  when amount_minor > 1000000000;
+  then review;
+}
+
+rule within_cap {
+  when true;
+  then allow;
+}
