@@ -163,6 +163,12 @@ jobs:
           if ($LASTEXITCODE -ne 0) { throw "Native patch behavior check failed" }
           python "$env:GITHUB_WORKSPACE/sdk/Tools/release_bundle/check_exact_comparisons.py" "$B"
           if ($LASTEXITCODE -ne 0) { throw "Numeric profile test failed" }
+          Push-Location $B
+          cl /nologo /W4 /std:c11 /I include "$env:GITHUB_WORKSPACE/sdk/tests/clock_and_outputs.c" /link /LIBPATH:bin ruledsl_capi.lib /OUT:clock_and_outputs.exe
+          if ($LASTEXITCODE -ne 0) { throw "C client build failed" }
+          .\clock_and_outputs.exe
+          if ($LASTEXITCODE -ne 0) { throw "Clock and assigned output checks failed" }
+          Pop-Location
 
           # 1) Example folders 01..05.
           Get-ChildItem -Path "$B\examples" -Directory -Filter "0*" | ForEach-Object {

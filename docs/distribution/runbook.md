@@ -72,7 +72,7 @@ ruledslc verify rules.axbc
 
 On a native release tag, `.github/workflows/publish-bundles.yml` waits for the Linux and Windows bundle jobs. Each job builds from the reviewed engine pin and exercises the packaged library and compiler. The publish job checks both archive checksum files and uploads the three archives and both checksum files to one GitHub Release. The platform workflows also support manual candidate builds.
 
-## PyPI 1.2.0 operator flow
+## PyPI 1.2.1 operator flow
 
 The release rule is **build once, publish the same bytes**. Never rebuild after
 TestPyPI: the wheel and sdist uploaded to production PyPI must come from the
@@ -84,7 +84,7 @@ same immutable GitHub Actions artifact.
 2. Run `pypi-publish.yml` with `target=testpypi` and those RC IDs. The fixed
    GitHub environment is `testpypi`. After upload, the separate
    `verify-testpypi-registry` job (which has no OIDC token permission) queries
-   the TestPyPI 1.2.0 JSON endpoint with bounded retries. It requires exactly
+   the TestPyPI 1.2.1 JSON endpoint with bounded retries. It requires exactly
    the expected wheel and sdist, compares TestPyPI's SHA-256 values with
    `RC_METADATA.json`, downloads and fully hashes both files, and installs the
    downloaded wheel in a clean virtual environment for `pip check`, imports,
@@ -93,7 +93,7 @@ same immutable GitHub Actions artifact.
    If registry propagation is delayed, rerun only the failed verification job;
    the already-successful TestPyPI upload job does not need to run again.
 3. Run `pypi-publish.yml` with `target=pypi`, the **same** RC IDs, the successful
-   TestPyPI publish run ID, and confirmation `publish-ruledsl-1.2.0`. The fixed
+   TestPyPI publish run ID, and confirmation `publish-ruledsl-1.2.1`. The fixed
    GitHub environment is `pypi` and must require an authorized reviewer before
    its OIDC publish job may start.
 

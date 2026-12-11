@@ -4,7 +4,7 @@ Status: **EXPERIMENTAL** — not part of the release contract surface; no
 ABI or compatibility promise; may change or be withdrawn without a major
 engine version bump. Design contract: `docs/design/mcp_server_v0.md`.
 
-Version pairing: **engine bundle v1.1.0**, **Python package 1.2.0**, and
+Version pairing: **engine bundle v1.1.1**, **Python package 1.2.1**, and
 **MCP package surface 0.2.0**. The Python package is pure Python; the engine
 binary is never inside it.
 
@@ -13,11 +13,11 @@ purchase fields, golden stdio acceptance cases, and a 2–4 week shadow-mode
 operations checklist, use the
 [`purchase_approval` MCP pilot pack](../examples/mcp_pilot/README.md).
 
-> `pip install "ruledsl[mcp]"` installs the published 1.2.0 contract described
-> here. Version 1.1.1 was the previous contract: it used
+> `pip install "ruledsl[mcp]"` installs the published 1.2.1 contract described
+> here. The older Python package 1.1.1 used
 > `manifest_version: 1`, declared no `input_schema`, returned failures as
 > ordinary successful results instead of `isError`, and coerced
-> `now_utc_ms`. Upgrade to 1.2.0 before following this quickstart.
+> `now_utc_ms`. Upgrade to 1.2.1 before following this quickstart.
 
 > **"The agent invokes; the engine decides."** The MCP server is a thin,
 > deterministic invocation boundary — the AI client picks which declared
@@ -97,21 +97,21 @@ operations checklist, use the
 
 - **The engine library** (`ruledsl_capi.dll` on Windows,
   `libruledsl_capi.so` on Linux) from a **release bundle**: download
-  `RuleDSL-SDK-v1.1.0` for your platform and verify hashes first —
+  `RuleDSL-SDK-v1.1.1` for your platform and verify hashes first —
   `SHA256SUMS.txt` is authoritative (see `docs/distribution.md`):
 
   ```bash
   # Linux
-  sha256sum --ignore-missing -c RuleDSL-SDK-v1.1.0-linux-x86_64.SHA256SUMS.txt
+  sha256sum --ignore-missing -c RuleDSL-SDK-v1.1.1-linux-x86_64.SHA256SUMS.txt
   ```
 
   ```powershell
   # Windows (PowerShell): compute, then compare against the .SHA256SUMS.txt value
-  Get-FileHash .\RuleDSL-SDK-v1.1.0-windows-x86_64.zip -Algorithm SHA256
-  Get-Content .\RuleDSL-SDK-v1.1.0-windows-x86_64.SHA256SUMS.txt
+  Get-FileHash .\RuleDSL-SDK-v1.1.1-windows-x86_64.zip -Algorithm SHA256
+  Get-Content .\RuleDSL-SDK-v1.1.1-windows-x86_64.SHA256SUMS.txt
   ```
 
-  Then use the library from the bundle's `bin/`. When a rule catalog mixes AXBC3 and AXBC4, the Python 1.2.0 MCP server reports the first compiled rule's schema in `engine_info.bytecode_schema_version`. Use `ruledslc verify` or the binding's compatibility query to identify the profile of a particular artifact.
+  Then use the library from the bundle's `bin/`. When a rule catalog mixes AXBC3 and AXBC4, the Python 1.2.1 MCP server reports the first compiled rule's schema in `engine_info.bytecode_schema_version`. Use `ruledslc verify` or the binding's compatibility query to identify the profile of a particular artifact.
 
 - **A rule library**: a directory holding `manifest.json` plus the rule
   files it declares. The published wheel includes an example; print its
@@ -256,7 +256,7 @@ python -m ruledsl_mcp.smoke \
 ```
 
 `Tools/mcp_demo/smoke_client.py` is the historical entry point and still
-works from a checkout; it simply delegates here. With the 1.2.0 package,
+works from a checkout; it simply delegates here. With the 1.2.1 package,
 `--rules` and `--wrapper` can both be omitted: the packaged example library
 and the installed `ruledsl` wrapper are found automatically. CI runs both routes on every PR
 (`verify-mcp-python` job) against the shipped release engine — downloaded
@@ -290,10 +290,10 @@ repository's canonical `rules/` so the two can never drift.
 | server exits at startup: rule entry must declare … `input_schema` | manifest v2 requires an input contract per rule | see §7 |
 | server exits at startup: unsupported keyword in `input_schema` | an unknown keyword is fatal, never ignored — otherwise a constraint would look enforced when it is not | use only the keywords in §7 |
 | server exits: "requires Python 3.10+" | the MCP server needs 3.10+ (the `mcp` SDK's floor); the base binding works on 3.7+ | create the venv with a newer interpreter |
-| `ModuleNotFoundError: ruledsl` or `ruledsl_mcp` | the 1.2.0 package is not installed, or the source checkout is not on `PYTHONPATH` | install with `python -m pip install "ruledsl[mcp]"`; for the developer/source route, set `PYTHONPATH=<RuleDSL-SDK>/bindings/python` |
+| `ModuleNotFoundError: ruledsl` or `ruledsl_mcp` | the 1.2.1 package is not installed, or the source checkout is not on `PYTHONPATH` | install with `python -m pip install "ruledsl[mcp]"`; for the developer/source route, set `PYTHONPATH=<RuleDSL-SDK>/bindings/python` |
 | `ModuleNotFoundError: mcp` | the MCP SDK is not in this venv | `pip install "mcp>=2.0,<3"` |
 | `attempted relative import` | server started as a bare script | use `python -m ruledsl_mcp.server` |
-| `manifest_version` refused, or `isError` never appears | you may be running 1.1.1, which speaks the previous contract | run `python -m pip install --upgrade "ruledsl[mcp]"` and verify `python -c "import importlib.metadata as m; print(m.version('ruledsl'))"` reports 1.2.0 |
+| `manifest_version` refused, or `isError` never appears | you may be running 1.1.1, which speaks the previous contract | run `python -m pip install --upgrade "ruledsl[mcp]"` and verify `python -c "import importlib.metadata as m; print(m.version('ruledsl'))"` reports 1.2.1 |
 
 ---
 

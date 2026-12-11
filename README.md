@@ -3,11 +3,9 @@
 RuleDSL is infrastructure for **executable business policies**: a deterministic rule-evaluation engine embedded through a stable public C ABI design. See the [product overview and live demos](https://axiom-foundry.github.io/RuleDSL-SDK/).
 The published v1.1.0 packages matched all **624 reference outputs** from four fixed cases across **15 Intel and AMD x86_64 hosts**. On native Linux and Windows, one cent changed a USD 10 million decision from ALLOW to REVIEW. [Customer guide and downloads](https://axiom-foundry.github.io/RuleDSL-SDK/qualification/) · [Tested platforms and raw evidence](reports/cross_machine_replay_v1/v1.1.0/)
 
-**Linux & Windows x86_64 · engine/binary bundle v1.1.0 · language profiles 0.9 and 0.10 · Python package 1.2.0 · MCP package surface 0.2.0.**
+**Linux & Windows x86_64 · engine/binary bundle v1.1.1 · language profiles 0.9 and 0.10 · Python package 1.2.1 · MCP package surface 0.2.0.**
 
-The PyPI 1.2.0 artifacts were built from source commit
-`837ae3062d666c5e3ef0711966eb8f95605412e5`. This documentation records that
-published state; the engine binary remains the separate v1.1.0 bundle.
+[What's fixed in v1.1.1](docs/release_notes/v1.1.1.md) · [Run your first decision](docs/quickstart.md)
 
 **Use cases**: transaction risk scoring, host-enforced spending-limit evaluation, compliance gating, offer eligibility, real-time policy evaluation, **and a deterministic decision layer for AI agents (via MCP)**.
 
@@ -19,11 +17,13 @@ published state; the engine binary remains the separate v1.1.0 bundle.
 
 > **Get started:** Download the latest bundle from [Releases](https://github.com/axiom-foundry/RuleDSL-SDK/releases). The bundle includes the engine library, compiler, headers, language bindings, and documentation — everything you need to integrate.
 >
-> **See it before you integrate:** the [demos](https://axiom-foundry.github.io/RuleDSL-SDK/demos/) show the engine running live, and `pip install ruledsl` adds the desktop **workbench** (`ruledsl-workbench`) — author rules interactively, read the engine's decision trace, and replay production `.axbc` bytecode on your desk. Pure Python; the engine itself still comes from the v1.1.0 bundle. **MCP early access:** `pip install "ruledsl[mcp]"` installs the current 1.2.0 Python package and MCP 0.2.0 surface. The [MCP quickstart](docs/mcp_quickstart.md) also keeps a checkout/PYTHONPATH route for development and source inspection.
+> **See it before you integrate:** the [demos](https://axiom-foundry.github.io/RuleDSL-SDK/demos/) show the engine running live, and `pip install ruledsl` adds the desktop **workbench** (`ruledsl-workbench`) — author rules interactively, read the engine's decision trace, and replay production `.axbc` bytecode on your desk. Pure Python; the engine itself still comes from the v1.1.1 bundle. **MCP early access:** `pip install "ruledsl[mcp]"` installs the current 1.2.1 Python package and MCP 0.2.0 surface. The [MCP quickstart](docs/mcp_quickstart.md) also keeps a checkout/PYTHONPATH route for development and source inspection.
 
 ## Quickstart
 
-Customer workflow: **Write -> Compile -> Verify -> Evaluate**
+Extract the [latest platform bundle](https://github.com/axiom-foundry/RuleDSL-SDK/releases/latest).
+In the extracted directory, run the [Linux or Windows quickstart](docs/quickstart.md).
+The example below uses the same compiler.
 
 ```
 # 1. Write a rule
@@ -33,10 +33,10 @@ rule high_risk {
 }
 
 # 2. Compile to bytecode
-ruledslc compile rules.rule -o rules.axbc --lang 0.9 --target axbc3
+./bin/ruledslc compile rules.rule -o rules.axbc --lang 0.9 --target axbc3
 
 # 3. Verify bytecode integrity
-ruledslc verify rules.axbc
+./bin/ruledslc verify rules.axbc
 
 # 4. Evaluate via C API (see examples/)
 ```
@@ -137,7 +137,7 @@ Each paired Linux allocation ran both containers on the same kernel. Linux proce
 
 For the published DET corpus and scenarios, the shipped v1.0.2 Windows x86_64 and Linux x86_64 binaries produced bit-identical decision output under the same engine/ABI, bytecode, canonical input, and equivalent options. The committed artifacts make those observations recomputable. They are not a formal proof over every possible rule and input.
 
-- Cross-platform comparison reports (Windows-x64 vs Linux-x64) — [`reports/determinism_compare_v1/2026-07-11/`](reports/determinism_compare_v1/2026-07-11/) — each `status: pass`, every hash byte-identical (e.g. [the DET-001 comparison](reports/determinism_compare_v1/2026-07-11/DET-001/windows-x64__linux-x64/comparison.json)). This set was produced by the **v1.0.2 engine** — the same binaries you can download and run — and its hashes are identical to the earlier published sets (`2026-06-21`, `2026-06-23`), which remain committed as history.
+- Cross-platform comparison reports (Windows-x64 vs Linux-x64) — [`reports/determinism_compare_v1/2026-07-11/`](reports/determinism_compare_v1/2026-07-11/) — each `status: pass`, every hash byte-identical (e.g. [the DET-001 comparison](reports/determinism_compare_v1/2026-07-11/DET-001/windows-x64__linux-x64/comparison.json)). This set was produced by the **v1.0.2 engine** and its hashes are identical to the earlier published sets (`2026-06-21`, `2026-06-23`), which remain committed as history.
 - Each bundle ships the raw `output.bin`, inputs, options, and a `SHA256SUMS.txt` — recompute the hashes and compare the two platforms yourself.
 - Cross-machine (same-platform) reproduction — a fresh Windows-x64 desktop, running the shipped v1.0.2 binaries, reproduced the published DET-001/DET-003 golden hashes byte-for-byte: [`reports/cross_machine_replay_v1/2026-07-14/`](reports/cross_machine_replay_v1/2026-07-14/). The December cross-machine runs below extend this July result.
 
@@ -151,7 +151,7 @@ AI agents are getting real work in regulated flows. The question is never whethe
 
 - **Three tools, closed surface:** `list_rules` · `evaluate_case` · `engine_info`. There is deliberately no `decide`, no `write_rule`, no free-text compile — an agent can invoke decision logic, never alter it.
 - **Successful evaluations can leave replay evidence:** with `--decision-log` enabled, each successful `evaluate_case` writes a canonical decision record containing `rule_sha256`, `bytecode_sha256`, and `decision_hash`. The `decision_hash` covers only the canonical decision payload; there is no whole-record hash or hash chain. Failed calls return typed errors and write no decision record. This file is evidence for recomputation, not an audit ledger or system of record.
-- **Install today:** `pip install "ruledsl[mcp]"` installs Python package 1.2.0 and the MCP 0.2.0 surface. Setup, including Claude Desktop config and the developer/source checkout alternative: [docs/mcp_quickstart.md](docs/mcp_quickstart.md). The engine library still comes from the v1.1.0 release bundle.
+- **Install today:** `pip install "ruledsl[mcp]"` installs Python package 1.2.1 and the MCP 0.2.0 surface. Setup, including Claude Desktop config and the developer/source checkout alternative: [docs/mcp_quickstart.md](docs/mcp_quickstart.md). The engine library still comes from the v1.1.0 release bundle.
 
 Early access: the tool surface may still evolve before it joins the frozen compatibility contract.
 
@@ -185,7 +185,7 @@ Not a C developer? Use the ready-made wrappers:
 | Language | Location | Dependencies |
 |----------|----------|-------------|
 | Python 3.7+ | [`bindings/python/`](bindings/python/README.md) or `pip install ruledsl` | separate engine `.dll`/`.so`; the binding uses stdlib `ctypes`; the Workbench also requires Tk |
-| Python 3.10+ | [`pip install "ruledsl[mcp]"`](docs/mcp_quickstart.md) for the published 1.2.0 package; checkout/PYTHONPATH remains a developer/source alternative | separate engine `.dll`/`.so` plus the official `mcp` SDK; the range is `>=2.0,<3`, and CI verifies every version it claims (today: `2.0.0`, the only 2.x release, with its transitive closure pinned). 3.10 is that SDK's floor, not ours |
+| Python 3.10+ | [`pip install "ruledsl[mcp]"`](docs/mcp_quickstart.md) for the published 1.2.1 package; checkout/PYTHONPATH remains a developer/source alternative | separate engine `.dll`/`.so` plus the official `mcp` SDK; the range is `>=2.0,<3`, and CI verifies every version it claims (today: `2.0.0`, the only 2.x release, with its transitive closure pinned). 3.10 is that SDK's floor, not ours |
 | C# (.NET 6+) | [`bindings/csharp/`](bindings/csharp/README.md) | separate engine `.dll`/`.so`; the wrapper uses P/Invoke. CI builds **and runs** the suite on `net6.0` and `net8.0` |
 
 The [`ruledsl`](https://pypi.org/project/ruledsl/) package on PyPI carries the

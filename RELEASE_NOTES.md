@@ -1,5 +1,11 @@
 # RuleDSL SDK Release Notes
 
+## Native engine and SDK v1.1.1 · Python package 1.2.1
+
+Workbench preserves text and clocks on replay, distinguishes unmatched rows,
+and displays precise limits. The C API clears outputs after failures and
+checks the clock when a policy reads it. [Release notes](docs/release_notes/v1.1.1.md)
+
 ## Native engine and SDK v1.1.0
 
 Opt into exact comparisons for spending limits, numeric IDs and timestamps. Both platform bundles include a runnable minor-unit policy. [Release notes](docs/release_notes/v1.1.0.md)

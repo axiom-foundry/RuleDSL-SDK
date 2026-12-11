@@ -2,12 +2,12 @@
 
 | Compiler | Source profile | Bytecode | Engine ABI | Earliest runtime |
 | --- | --- | --- | --- | --- |
-| 1.0.x or 1.1.0 | 0.9 (default) | AXBC3 | 1 | 1.0.0 |
-| 1.1.0 | 0.10 (exact comparisons) | AXBC4 | 1 | 1.1.0 |
+| 1.0.x or 1.1.x | 0.9 (default) | AXBC3 | 1 | 1.0.0 |
+| 1.1.x | 0.10 (exact comparisons) | AXBC4 | 1 | 1.1.0 |
 
 ## Choosing a profile
 
-Unmarked source uses the original numeric comparison tolerance. Native SDK 1.1.0 can still compile it and evaluate historical AXBC3 artifacts.
+Unmarked source uses the original numeric comparison tolerance. Native SDK 1.1.1 can still compile it and evaluate historical AXBC3 artifacts.
 
 For exact numeric thresholds, start the source with `exact_comparisons;` before the first rule, or compile with `--lang 0.10` or `--target axbc4`. The choice travels with the compiled artifact. The six comparison operators and numeric `in` compare the represented finite binary64 values directly. A v1.0.x runtime rejects the new bytecode during compatibility checking.
 

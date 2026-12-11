@@ -67,7 +67,7 @@ For the same compiler version, same input bytes, and same compile flags, `ruleds
 `ruledslc --version` returns machine-readable metadata:
 
 ```text
-RuleDSL/1.1.0 (lang=0.9,0.10; axbc=3,4; abi=1)
+RuleDSL/1.1.1 (lang=0.9,0.10; axbc=3,4; abi=1)
 BUILD_HASH=<short-hash>
 ```
 
@@ -75,8 +75,8 @@ BUILD_HASH=<short-hash>
 
 | Compiler | Language | Bytecode target | SDK ABI | Minimum engine version |
 | --- | --- | --- | --- | --- |
-| `1.0.x` or `1.1.0` | `0.9` | `axbc3` | `1` | `1.0.0` |
-| `1.1.0` | `0.10` | `axbc4` | `1` | `1.1.0` |
+| `1.0.x` or `1.1.x` | `0.9` | `axbc3` | `1` | `1.0.0` |
+| `1.1.x` | `0.10` | `axbc4` | `1` | `1.1.0` |
 
 A source file beginning with `exact_comparisons;` selects 0.10. An explicit `--lang 0.10` or `--target axbc4` also selects it for unmarked source. A conflicting request for 0.9 or AXBC3 returns exit code 4. With no selection, unmarked source compiles as 0.9 / AXBC3. The manifest records the resolved pair and `verify` reports it.
 

@@ -211,6 +211,8 @@ jobs:
 
           PYTHONPATH="$B/bindings/python" python3 "$GITHUB_WORKSPACE/sdk/Tools/release_bundle/check_patch_103.py" "$B/bin/libruledsl_capi.so"
           python3 "$GITHUB_WORKSPACE/sdk/Tools/release_bundle/check_exact_comparisons.py" "$B"
+          gcc -std=c11 -Wall -Wextra -I "$B/include" "$GITHUB_WORKSPACE/sdk/tests/clock_and_outputs.c" -L "$B/bin" -lruledsl_capi -o "$B/clock_and_outputs"
+          "$B/clock_and_outputs"
 
           # 1) Example folders 01..05: compile rule + build main.c + diff expected_output.
           for d in "$B"/examples/0*/; do
@@ -233,9 +235,10 @@ jobs:
           # 2) Quickstart loop: the documented examples/c/minimal_eval.c path.
           (
             cd "$B"
-            ./bin/ruledslc compile examples/01_risk_scoring/rules.rule -o /tmp/qs.axbc --lang 0.9 --target axbc3
-            cc examples/c/minimal_eval.c -I include -L bin -lruledsl_capi -o /tmp/minimal_eval
-            got=$(/tmp/minimal_eval /tmp/qs.axbc)
+            unset LD_LIBRARY_PATH
+            gcc -std=c11 -O2 -Wall -Wextra -I include examples/c/minimal_eval.c -L bin -lruledsl_capi -o minimal_eval
+            ./bin/ruledslc compile examples/01_risk_scoring/rules.rule -o rules.axbc --lang 0.9 --target axbc3
+            got=$(LD_LIBRARY_PATH=./bin ./minimal_eval rules.axbc)
             exp="$(cat "$GITHUB_WORKSPACE/sdk/VERSION.txt")"$'\nDecision: matched=1 action_type=0\nDETERMINISTIC_OK'
             if [ "$got" != "$exp" ]; then
               echo "::error::quickstart loop mismatch"; printf 'got:\n%s\nexpected:\n%s\n' "$got" "$exp"; exit 1

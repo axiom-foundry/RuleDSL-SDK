@@ -6,8 +6,8 @@
 // AXIOM_VERSION_* is the SDK/product version.
 #define AXIOM_VERSION_MAJOR 1
 #define AXIOM_VERSION_MINOR 1
-#define AXIOM_VERSION_PATCH 0
-#define AXIOM_VERSION_STRING "1.1.0"
+#define AXIOM_VERSION_PATCH 1
+#define AXIOM_VERSION_STRING "1.1.1"
 
 // Default source profile. The optional exact comparison profile uses language 0.10 (AXBC4).
 #define AXIOM_RULEDSL_LANGUAGE_VERSION_MAJOR 0

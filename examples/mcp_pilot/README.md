@@ -49,8 +49,8 @@ operand protects a later field access.
 
 ## Run the acceptance verifier
 
-Prerequisites: Python 3.10+, the RuleDSL Python package 1.2.0 with MCP 0.2.0,
-and the hash-verified engine v1.1.0 bundle for your platform. The pilot policy uses the default comparison profile and also runs with v1.0.3. The engine binary
+Prerequisites: Python 3.10+, the RuleDSL Python package 1.2.1 with MCP 0.2.0,
+and the hash-verified engine v1.1.1 bundle for your platform. The pilot policy uses the default comparison profile and also runs with v1.0.3. The engine binary
 is separate from the Python package. Verify the bundle using its published
 `SHA256SUMS.txt` before using the library under `bin/`.
 
@@ -61,7 +61,7 @@ git clone https://github.com/axiom-foundry/RuleDSL-SDK.git
 cd RuleDSL-SDK
 python3 -m venv .venv
 . .venv/bin/activate
-python -m pip install "ruledsl[mcp]==1.2.0" \
+python -m pip install "ruledsl[mcp]==1.2.1" \
   -c Tools/ci/constraints-mcp-2.0.0.txt
 python examples/mcp_pilot/verify_pilot.py \
   --engine-lib /absolute/path/to/bundle/bin/libruledsl_capi.so \
@@ -73,7 +73,7 @@ git clone https://github.com/axiom-foundry/RuleDSL-SDK.git
 Set-Location RuleDSL-SDK
 py -3.11 -m venv .venv
 .\.venv\Scripts\Activate.ps1
-python -m pip install "ruledsl[mcp]==1.2.0" `
+python -m pip install "ruledsl[mcp]==1.2.1" `
   -c Tools/ci/constraints-mcp-2.0.0.txt
 python .\examples\mcp_pilot\verify_pilot.py `
   --engine-lib C:\absolute\path\to\bundle\bin\ruledsl_capi.dll `

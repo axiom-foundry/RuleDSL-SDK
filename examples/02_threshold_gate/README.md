@@ -34,7 +34,7 @@ ACTION=REVIEW
 RESULT=OK
 ```
 
-## Exact spending limit (native SDK 1.1.0)
+## Exact spending limit (native SDK 1.1.1)
 
 The companion policy `exact_minor_units.rule` uses integer kuruş and selects `exact_comparisons;` on its first line after the comment. Compile it with the CLI or pass the same source to the binding.
 

@@ -152,7 +152,7 @@ def parse_inputs(text):
     """Parse 'name = value' lines into a fields dict.
 
     Values: true/false -> bool, null -> None (MISSING), "quoted" -> string,
-    numeric literal -> float, anything else -> string.
+    numeric literal -> int or float, anything else -> string.
     """
     fields = {}
     for lineno, raw in enumerate(text.splitlines(), 1):
@@ -165,6 +165,8 @@ def parse_inputs(text):
         name, value = name.strip(), value.strip()
         if not name:
             raise ValueError(f"inputs line {lineno}: empty field name")
+        if name in fields:
+            raise ValueError(f"inputs line {lineno}: duplicate field {name!r}")
         low = value.lower()
         if low == "true":
             fields[name] = True
@@ -172,14 +174,58 @@ def parse_inputs(text):
             fields[name] = False
         elif low in ("null", "none", "missing"):
             fields[name] = None
-        elif len(value) >= 2 and value[0] == value[-1] and value[0] in "\"'":
+        elif value.startswith('"'):
+            # JSON files are rendered as one JSON scalar per line. Decode
+            # the escapes exactly once, including quotes and newlines.
+            fields[name] = json.loads(value)
+        elif len(value) >= 2 and value[0] == value[-1] == "'":
             fields[name] = value[1:-1]
+        elif value.lstrip("+-").isdigit():
+            fields[name] = int(value)
         else:
             try:
                 fields[name] = float(value)
             except ValueError:
                 fields[name] = value
     return fields
+
+
+def _unique_fields(pairs):
+    fields = {}
+    for name, value in pairs:
+        if name in fields:
+            raise ValueError(f"duplicate field {name!r}")
+        fields[name] = value
+    return fields
+
+
+def _read_entry(entry, panel_now=None):
+    """Validate the original JSON types before any editor conversion."""
+    if not isinstance(entry, dict):
+        raise ValueError("Each input must be a JSON object")
+    wrapped = isinstance(entry.get("fields"), dict)
+    fields = dict(entry["fields"] if wrapped else entry)
+    now = panel_now
+    if wrapped and "now_utc_ms" in entry:
+        if "now_utc_ms" in fields:
+            raise ValueError("duplicate now_utc_ms in the envelope and fields")
+        now = RuleDSL._check_now_utc_ms(entry["now_utc_ms"])
+    elif "now_utc_ms" in fields:
+        now = RuleDSL._check_now_utc_ms(fields.pop("now_utc_ms"))
+    for name, value in fields.items():
+        RuleDSL._check_field(name, value)
+        if (name.strip() != name or name.startswith("#") or "=" in name
+                or name.splitlines() != [name]):
+            raise ValueError(f"Cannot display field name {name!r} in the input editor")
+    return fields, now
+
+
+def _action(decision):
+    return decision.action if decision.matched else "NO MATCH"
+
+
+def _display_number(value):
+    return str(int(value)) if value == int(value) else repr(value)
 
 
 def parse_now(text):
@@ -376,6 +422,8 @@ class Workbench(tk.Tk):
         self.cases_tree.tag_configure("ERROR", foreground="#c62828")
         self.cases_tree.bind("<Double-1>", self._case_selected)
         self._cases = []
+        self._case_source = None
+        self.rules_text.bind("<<Modified>>", self._rules_modified)
         notebook.add(cases_tab, text="Cases")
         for text in (self.result_text, self.trace_text):
             for action, color in _ACTION_COLORS.items():
@@ -388,6 +436,24 @@ class Workbench(tk.Tk):
         ttk.Label(status, textvariable=self.status_var, anchor="w").pack(fill="x")
 
     # -- Behaviors ----------------------------------------------------------
+
+    def _clear_cases(self):
+        self._cases = []
+        self._case_source = None
+        for item in self.cases_tree.get_children():
+            self.cases_tree.delete(item)
+        self.cases_summary.set("Open Cases to evaluate inputs against the current rules.")
+
+    def _source(self):
+        if self.replay_bc is not None:
+            return self.replay_bc.data
+        return self.rules_text.get("1.0", "end-1c")
+
+    def _rules_modified(self, _event):
+        if self.rules_text.edit_modified():
+            self.rules_text.edit_modified(False)
+            if self._cases and self._case_source != self._source():
+                self._clear_cases()
 
     def load_scenario(self, name):
         self.exit_replay()
@@ -416,6 +482,8 @@ class Workbench(tk.Tk):
         self.rules_text.delete("1.0", "end")
         self.rules_text.insert("1.0", content)
         self.stability_var.set("")
+        self._set_text(self.result_text, [("Rules loaded. Compile & Run to evaluate.", None)])
+        self._set_text(self.trace_text, [])
         self.status_var.set(f"rules loaded: {path}")
 
     def save_rules(self, path=None):
@@ -439,6 +507,7 @@ class Workbench(tk.Tk):
             return
         with open(path, "rb") as f:
             data = f.read()
+        self._clear_cases()
         self.replay_bc = Bytecode(data)
         self.replay_path = path
         sha = hashlib.sha256(data).hexdigest()
@@ -455,6 +524,7 @@ class Workbench(tk.Tk):
         self.status_var.set(f"replaying {path}")
 
     def exit_replay(self):
+        self._clear_cases()
         if self.replay_bc is None:
             return
         self.replay_bc = None
@@ -470,22 +540,32 @@ class Workbench(tk.Tk):
             filetypes=[("JSON", "*.json"), ("All files", "*.*")])
         if not path:
             return
-        with open(path, "r", encoding="utf-8") as f:
-            data = json.load(f)
-        if not isinstance(data, dict):
-            self._show_error(ValueError("inputs JSON must be an object"))
+        try:
+            with open(path, "r", encoding="utf-8") as f:
+                fields, now = _read_entry(json.load(f, object_pairs_hook=_unique_fields))
+        except (RuleDSLError, ValueError, OSError) as exc:
+            self._reject_input(exc)
             return
-        if isinstance(data.get("fields"), dict):
-            fields = dict(data["fields"])
-            now = data.get("now_utc_ms", fields.pop("now_utc_ms", ""))
-        else:
-            fields = dict(data)
-            now = fields.pop("now_utc_ms", "")
+        self._set_inputs(fields, now)
+        self._set_text(self.result_text, [("Inputs loaded. Run to evaluate.", None)])
+        self._set_text(self.trace_text, [])
+        self.status_var.set(f"inputs loaded: {path}")
+
+    def _set_inputs(self, fields, now):
         self.inputs_text.delete("1.0", "end")
         for name, value in fields.items():
             self.inputs_text.insert("end", f"{name} = {json.dumps(value)}\n")
-        self.now_var.set("" if now == "" else f"{float(now):.0f}")
-        self.status_var.set(f"inputs loaded: {path}")
+        self.now_var.set("" if now is None else str(int(now)))
+        self.stability_var.set("")
+
+    def _reject_input(self, exc):
+        # Leave a visibly invalid line so Run cannot evaluate the previous
+        # transaction or an empty set of fields after an unsuccessful load.
+        self.inputs_text.delete("1.0", "end")
+        self.inputs_text.insert("1.0", "Input rejected. Replace this line or load another file.")
+        self.now_var.set("")
+        self._show_error(exc)
+        self.notebook.select(0)
 
     def _gather(self):
         """Returns (bytecode, fields, now_utc_ms) — the loaded .axbc in replay
@@ -519,7 +599,7 @@ class Workbench(tk.Tk):
             float(raw)
             dt = datetime.fromtimestamp(ms / 1000.0, tz=timezone.utc)
             self.now_echo.set(dt.strftime("= %Y-%m-%d %H:%M:%S UTC"))
-        except ValueError:
+        except (ValueError, OverflowError, OSError):
             self.now_echo.set(f"= {ms:.0f} ms")
 
     # -- Cases: many inputs against one ruleset -------------------------------
@@ -533,61 +613,59 @@ class Workbench(tk.Tk):
             filetypes=[("JSON / JSONL", "*.json *.jsonl"), ("All files", "*.*")])
         if not path:
             return
-        with open(path, "r", encoding="utf-8") as f:
-            raw = f.read()
+        self._clear_cases()
         try:
-            data = json.loads(raw)
-            entries = data if isinstance(data, list) else [data]
-        except ValueError:
-            entries = [json.loads(line) for line in raw.splitlines() if line.strip()]
-        self._cases = []
-        for entry in entries:
-            if isinstance(entry.get("fields"), dict):
-                fields = dict(entry["fields"])
-                now = entry.get("now_utc_ms", fields.pop("now_utc_ms", None))
-            else:
-                fields = dict(entry)
-                now = fields.pop("now_utc_ms", None)
-            self._cases.append((fields, now))
-        self._run_cases(os.path.basename(path))
-
-    def _run_cases(self, label):
-        for item in self.cases_tree.get_children():
-            self.cases_tree.delete(item)
-        try:
-            panel_now = parse_now(self.now_var.get())
-            if self.replay_bc is not None:
-                bytecode = self.replay_bc
-            else:
-                bytecode = self.engine.compile(self.rules_text.get("1.0", "end"))
-        except (RuleDSLError, ValueError) as exc:
-            self._show_error(exc)
-            return
-        counts, errors = {}, 0
-        for i, (fields, now) in enumerate(self._cases, 1):
-            inputs_str = json.dumps(fields, ensure_ascii=False)
+            with open(path, "r", encoding="utf-8") as f:
+                raw = f.read()
             try:
-                decision = self.engine.evaluate(
-                    bytecode, fields,
-                    now_utc_ms=panel_now if now is None else float(now))
-                outputs = ", ".join(f"{k}={decision.outputs[k]!r}"
-                                    for k in sorted(decision.outputs))
-                self.cases_tree.insert(
-                    "", "end", tags=(decision.action,),
-                    values=(i, inputs_str, decision.action,
-                            decision.rule_name or "-", outputs,
-                            decision_hash(decision)[:16] + "…"))
-                counts[decision.action] = counts.get(decision.action, 0) + 1
-            except RuleDSLError as exc:
+                data = json.loads(raw, object_pairs_hook=_unique_fields)
+                entries = data if isinstance(data, list) else [data]
+            except json.JSONDecodeError:
+                entries = [json.loads(line, object_pairs_hook=_unique_fields)
+                           for line in raw.splitlines() if line.strip()]
+            self._run_cases(os.path.basename(path), entries)
+        except (RuleDSLError, ValueError, OSError) as exc:
+            self._clear_cases()
+            self._show_error(exc)
+            self.notebook.select(0)
+
+    def _run_cases(self, label, entries):
+        panel_now = parse_now(self.now_var.get())
+        if self.replay_bc is not None:
+            bytecode = self.replay_bc
+        else:
+            bytecode = self.engine.compile(self.rules_text.get("1.0", "end"))
+        self._case_source = self._source()
+        counts, errors = {}, 0
+        for i, entry in enumerate(entries, 1):
+            try:
+                fields, now = _read_entry(entry, panel_now)
+                decision = self.engine.evaluate(bytecode, fields, now_utc_ms=now)
+            except (RuleDSLError, ValueError) as exc:
                 errors += 1
+                self._cases.append((None, None, exc.with_traceback(None)))
+                code = exc.code_name if isinstance(exc, RuleDSLError) else "INPUT ERROR"
                 self.cases_tree.insert(
                     "", "end", tags=("ERROR",),
-                    values=(i, inputs_str, "ERROR", exc.code_name, str(exc)[:60], "—"))
-        summary = " · ".join(f"{n} {a}" for a, n in sorted(counts.items()))
+                    values=(i, json.dumps(entry), "ERROR", code, str(exc)[:60], "—"))
+                continue
+            self._cases.append((fields, now, None))
+            action = _action(decision)
+            outputs = ", ".join(f"{k}={decision.outputs[k]!r}"
+                                for k in sorted(decision.outputs))
+            self.cases_tree.insert(
+                "", "end", tags=(action,),
+                values=(i, json.dumps(fields, ensure_ascii=False), action,
+                        decision.rule_name or "-", outputs,
+                        decision_hash(decision)[:16] + "…"))
+            counts[action] = counts.get(action, 0) + 1
+        totals = [f"{n} {a}" for a, n in sorted(counts.items())]
+        if errors:
+            totals.append(f"{errors} ERROR")
+        summary = " · ".join(totals)
         mode = "replay bytecode" if self.replay_bc is not None else "current ruleset"
         self.cases_summary.set(
             f"{label}: {len(self._cases)} cases against the {mode} — {summary}"
-            + (f" · {errors} ERROR" if errors else "")
             + "   (double-click a row to inspect it in Result/Trace)")
         self.notebook.select(2)
         self.status_var.set(f"cases run: {label}")
@@ -596,13 +674,15 @@ class Workbench(tk.Tk):
         selection = self.cases_tree.selection()
         if not selection:
             return
+        if self._source() != self._case_source:
+            self._clear_cases()
+            return
         index = int(self.cases_tree.item(selection[0], "values")[0]) - 1
-        fields, now = self._cases[index]
-        self.inputs_text.delete("1.0", "end")
-        for name, value in fields.items():
-            self.inputs_text.insert("end", f"{name} = {json.dumps(value)}\n")
-        if now is not None:
-            self.now_var.set(f"{float(now):.0f}")
+        fields, now, error = self._cases[index]
+        if error is not None:
+            self._reject_input(error)
+            return
+        self._set_inputs(fields, now)
         self.run_once()
         self.notebook.select(0)
 
@@ -617,14 +697,14 @@ class Workbench(tk.Tk):
             self._show_error(exc)
             return
         digest = decision_hash(decision)
-        lines = [(f"{decision.action}", decision.action if decision.matched else None),
+        lines = [(_action(decision), decision.action if decision.matched else None),
                  (f"matched      : {decision.matched}", None),
                  (f"rule         : {decision.rule_name or '-'}", None)]
-        if decision.action == "LIMIT":
-            window = f" per {decision.window_count:g} {decision.window_unit}" \
+        if decision.matched and decision.action == "LIMIT":
+            window = f" per {_display_number(decision.window_count)} {decision.window_unit}" \
                 if decision.window_unit else ""
             currency = f" {decision.currency}" if decision.currency else ""
-            lines.append((f"limit        : {decision.amount:g}{currency}{window}", None))
+            lines.append((f"limit        : {_display_number(decision.amount)}{currency}{window}", None))
         if decision.outputs:
             lines.append(("outputs      :", None))
             for key in sorted(decision.outputs):
