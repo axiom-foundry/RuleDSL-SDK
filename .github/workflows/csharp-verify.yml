@@ -17,8 +17,9 @@ on:
 
 # Pinned engine release: bump deliberately when a newer engine is published.
 env:
-  ENGINE_RELEASE: v1.0.3
-  ENGINE_ASSET: RuleDSL-SDK-v1.0.3-linux-x86_64
+  ENGINE_RELEASE: v1.1.0
+  ENGINE_ASSET: RuleDSL-SDK-v1.1.0-linux-x86_64
+  ENGINE_ARCHIVE_SHA256: e7a43076a891865d739656ea3370dd75cd7e0e0017d8025d6f98f7247aa3352a
 
 jobs:
   csharp:
@@ -48,6 +49,7 @@ jobs:
             --dir engine-bundle
           cd engine-bundle
           sha256sum --check --ignore-missing "$ENGINE_ASSET.SHA256SUMS.txt"
+          echo "$ENGINE_ARCHIVE_SHA256  $ENGINE_ASSET.tar.gz" | sha256sum --check --strict -
           tar -xzf "$ENGINE_ASSET.tar.gz"
           SO_PATH=$(find . -name 'libruledsl_capi.so' -print -quit)
           test -n "$SO_PATH"

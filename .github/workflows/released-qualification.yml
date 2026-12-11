@@ -1,10 +1,5 @@
 name: Qualify published RuleDSL v1.1.0 packages
 on:
-  push:
-    branches: [evidence/v1.1.0-customer-replay]
-    paths:
-      - .github/workflows/released-qualification.yml
-      - reports/cross_machine_replay_v1/v1.1.0/runner/**
   workflow_dispatch:
 permissions:
   contents: read
