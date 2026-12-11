@@ -1,0 +1,14 @@
+{
+  "archives": {
+    "RuleDSL-SDK-v1.1.1-linux-x86_64.tar.gz": "826e592ac09a1ca874ac22748c93d5e5cf98d9b80dbaa5cfd08019e8d828cfb7",
+    "RuleDSL-SDK-v1.1.1-linux-x86_64.zip": "373f8258787c4b559a13055ea8210b5fa3aacc7eeb181fb706f338e0ad0e4067",
+    "RuleDSL-SDK-v1.1.1-windows-x86_64.zip": "f16117944a7be8b211b994255ad8e37d501e8eb3f7f94d09340d4a3a45007751"
+  },
+  "engine": "e707fdebf44ecc6663cf1853215164670f39050c",
+  "libraries": {
+    "linux": "d5f8d98b5f8cd790e82ef93fbb27aaad9b66dad590ff06de9277473bd0e4e03e",
+    "windows": "f2880ca61c9e115705547fcb01720a361753223257bb3d843eefd44acab45f0a"
+  },
+  "sdk": "2c0f387d5e17f9137e8b2749ff5e9570efc9d9d8",
+  "tag": "v1.1.1"
+}
