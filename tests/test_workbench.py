@@ -68,6 +68,21 @@ class ReplayTests(unittest.TestCase):
                 self.assertIn(digest, self.inspect(row))
                 self.assertEqual(self.app._gather()[1], fields)
 
+    def test_raw_unicode_separators_inside_jsonl_strings(self):
+        self.load('rule listed { when city == "東京"; then review; } '
+                  'rule rest { when true; then allow; }')
+        rows = [{"city": city} for city in ("İzmir\u2028", "Z\u0085ürich", "a\u2029b", "東京")]
+        self.path.write_bytes(("\r\n".join(json.dumps(row, ensure_ascii=False)
+                                           for row in rows) + "\r\n").encode("utf-8"))
+        self.app.open_cases(str(self.path))
+        handles = self.app.cases_tree.get_children()
+        self.assertEqual(len(handles), len(rows))
+        for handle, fields in zip(handles, rows):
+            self.assertEqual(self.inspect(handle)[0], self.engine.evaluate(self.code, fields).action)
+            self.assertEqual(self.app._gather()[1], fields)
+            raw = "city = " + json.dumps(fields["city"], ensure_ascii=False)
+            self.assertEqual(workbench.parse_inputs(raw), fields)
+
     def test_implicit_clock_is_frozen_including_omission(self):
         self.load("rule late { when now_utc_ms > 1000; then review; } "
                   "rule rest { when true; then allow; }")

@@ -55,7 +55,12 @@ clang -std=c11 -O2 -Wall -Wextra -I include examples/c/minimal_eval.c -L bin -lr
 ```
 
 <a id="debian-12-and-the-v110-command-line-compiler"></a>
-### Debian 12 and the v1.1.x command-line compiler
+### Debian 12 and the command-line compiler
+
+On Debian 12, v1.1.1 works with the system C++ runtime. Proceed to
+[Compile a rule to bytecode](#compile-a-rule-to-bytecode) and use `./bin/ruledslc` directly.
+
+#### Older v1.1.0 bundles only
 
 The published x86_64 engine library works with Debian 12's stock C++ runtime.
 The standalone compiler in that release requires the newer `GLIBCXX_3.4.32` symbol.
@@ -77,7 +82,7 @@ Applications using the shipped C, Python or C# bindings can use the system libra
 Turn a rule into deterministic bytecode with the bundled `ruledslc` compiler (the `minimal_eval`
 program loads this `.axbc` and evaluates it):
 
-On Debian 12 use the compiler commands above. For other Linux distributions run the compiler from the extracted bundle.
+On Linux, including Debian 12 with v1.1.1, run the compiler from the extracted bundle.
 
 ```text
 ./bin/ruledslc compile examples/01_risk_scoring/rules.rule -o rules.axbc --lang 0.9 --target axbc3

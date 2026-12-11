@@ -155,7 +155,8 @@ def parse_inputs(text):
     numeric literal -> int or float, anything else -> string.
     """
     fields = {}
-    for lineno, raw in enumerate(text.splitlines(), 1):
+    # A line separator such as U+2028 can be part of a quoted JSON string.
+    for lineno, raw in enumerate(text.replace("\r\n", "\n").replace("\r", "\n").split("\n"), 1):
         line = raw.strip()
         if not line or line.startswith("#"):
             continue
@@ -622,7 +623,7 @@ class Workbench(tk.Tk):
                 entries = data if isinstance(data, list) else [data]
             except json.JSONDecodeError:
                 entries = [json.loads(line, object_pairs_hook=_unique_fields)
-                           for line in raw.splitlines() if line.strip()]
+                           for line in raw.split("\n") if line.strip(" \t")]
             self._run_cases(os.path.basename(path), entries)
         except (RuleDSLError, ValueError, OSError) as exc:
             self._clear_cases()
