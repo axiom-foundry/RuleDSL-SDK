@@ -120,6 +120,15 @@ the intended `main` deployment branch) and that the existing production PyPI
 Trusted Publisher names `pypi-publish.yml` with environment `pypi`. This change
 does not create or alter either environment or any PyPI/TestPyPI publisher.
 
+### Completed 1.2.1 evidence
+
+The [RC build](https://github.com/axiom-foundry/RuleDSL-SDK/actions/runs/48882190005) used source `2c0f387d5e17f9137e8b2749ff5e9570efc9d9d8` and created artifact `16571643854`. The [TestPyPI verification](https://github.com/axiom-foundry/RuleDSL-SDK/actions/runs/48882453224) and [production publication](https://github.com/axiom-foundry/RuleDSL-SDK/actions/runs/48882988440) used those same bytes. Both downloads from [PyPI](https://pypi.org/project/ruledsl/1.2.1/) matched the RC.
+
+| File | SHA-256 |
+| --- | --- |
+| ruledsl-1.2.1-py3-none-any.whl | `6a0eac1a908b9527160755b91efd463e614994727925f7878f2d412dee0c7d99` |
+| ruledsl-1.2.1.tar.gz | `6499a90f95e7cb042c037a8cbef027b395167943b7de8ccb0e46b255a28581b6` |
+
 ### Completed 1.2.0 evidence (2026-08-03)
 
 The operator flow above remains the reusable procedure. Its completed 1.2.0
