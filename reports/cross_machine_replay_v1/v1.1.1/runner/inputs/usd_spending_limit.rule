@@ -1,0 +1,17 @@
+# USD amounts are supplied as whole cents.
+exact_comparisons;
+
+rule above_usd_limit priority 100 {
+  when currency == "USD" and amount_cents > 1000000000;
+  then review;
+}
+
+rule within_usd_limit priority 50 {
+  when currency == "USD" and amount_cents >= 0 and amount_cents <= 1000000000;
+  then allow;
+}
+
+rule other_input {
+  when true;
+  then review;
+}

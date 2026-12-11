@@ -1,0 +1,161 @@
+{
+  "business_policy_sources": 23,
+  "engine_commit": "e707fdebf44ecc6663cf1853215164670f39050c",
+  "finance_record_sha256": "56dd48d314dbdebda745619d1da93f41f8c80c45357186b30e31365b26ae1b74",
+  "fresh_processes": 156,
+  "host_userland_combinations": 19,
+  "hosts": {
+    "fedora-matrix": {
+      "boot_fingerprint": "fb974647f748f47e4f286ce76acbef093b554b56477212d1812172d13c99dcb0",
+      "cpu": "12th Gen Intel(R) Core(TM) i5-1235U",
+      "processes_by_environment": {
+        "Fedora Linux 45 (KDE Plasma Desktop Edition)": 12
+      },
+      "vendor": "GenuineIntel"
+    },
+    "linux-slot-1-1": {
+      "boot_fingerprint": "03522ba98f784c67b85271fd3e8bb66f1d975b1179fbce3f54802b87361a693f",
+      "cpu": "Intel(R) Xeon(R) 6975P-C",
+      "processes_by_environment": {
+        "Debian GNU/Linux 12 (bookworm) (container)": 12,
+        "Ubuntu 24.04.5 LTS (container)": 12
+      },
+      "vendor": "GenuineIntel"
+    },
+    "linux-slot-1-2": {
+      "boot_fingerprint": "bc28f5e84d160eab1126d177a1b3146c576fa40f459ca1a2914204d2c49a4d0a",
+      "cpu": "AMD EPYC 9V74 80-Core Processor",
+      "processes_by_environment": {
+        "Debian GNU/Linux 12 (bookworm) (container)": 12,
+        "Ubuntu 24.04.5 LTS (container)": 12
+      },
+      "vendor": "AuthenticAMD"
+    },
+    "linux-slot-1-3": {
+      "boot_fingerprint": "d80b905344415a5d2b64d3ed60a5901b383094db1e58d2421f91919516c52d39",
+      "cpu": "AMD EPYC 7763 64-Core Processor",
+      "processes_by_environment": {
+        "Debian GNU/Linux 12 (bookworm) (container)": 12,
+        "Ubuntu 24.04.5 LTS (container)": 12
+      },
+      "vendor": "AuthenticAMD"
+    },
+    "linux-slot-1-4": {
+      "boot_fingerprint": "3bd58f9d15d3167b2eafc3dcf13ee197d67d162fcd4f32601f8c2ee32b9e826a",
+      "cpu": "AMD EPYC 7763 64-Core Processor",
+      "processes_by_environment": {
+        "Debian GNU/Linux 12 (bookworm) (container)": 12,
+        "Ubuntu 24.04.5 LTS (container)": 12
+      },
+      "vendor": "AuthenticAMD"
+    },
+    "linux-slot-1-5": {
+      "boot_fingerprint": "82431819685415e952ffd4295501f27668e9bc6b9295a870b1383f2cc00e8adb",
+      "cpu": "INTEL(R) XEON(R) PLATINUM 8573C",
+      "processes_by_environment": {
+        "Ubuntu 24.04.5 LTS": 12
+      },
+      "vendor": "GenuineIntel"
+    },
+    "linux-slot-1-6": {
+      "boot_fingerprint": "c412e68e2fd605d9ceab0e159d6b24ae431d289f6691a0a8415d6cff500bea83",
+      "cpu": "Intel(R) Xeon(R) 6975P-C",
+      "processes_by_environment": {
+        "Ubuntu 24.04.5 LTS": 12
+      },
+      "vendor": "GenuineIntel"
+    },
+    "windows-slot-1-1": {
+      "boot_fingerprint": "c867a16f88d06cc9ad428a905c7e02c77a68895e4049364dd19b7c800b12d23d",
+      "cpu": "INTEL(R) XEON(R) PLATINUM 8573C",
+      "processes_by_environment": {
+        "Windows Server 2022": 3
+      },
+      "vendor": "GenuineIntel"
+    },
+    "windows-slot-1-2": {
+      "boot_fingerprint": "f57c8a231d4a74c1c82ff5bb86504cb11d5e86db82e182522ecaa6d5576c43bb",
+      "cpu": "AMD EPYC 9V45 96-Core Processor",
+      "processes_by_environment": {
+        "Windows Server 2022": 3
+      },
+      "vendor": "AuthenticAMD"
+    },
+    "windows-slot-1-3": {
+      "boot_fingerprint": "e50a77fb3da212de68c58b3e2e3f66479adf0f1347a9cdfd70facc053f89588a",
+      "cpu": "AMD EPYC 9V74 80-Core Processor",
+      "processes_by_environment": {
+        "Windows Server 2022": 3
+      },
+      "vendor": "AuthenticAMD"
+    },
+    "windows-slot-1-4": {
+      "boot_fingerprint": "571661a7da12433688bb694eec78dfe3a51b9d01cf6deaa78a85b19d94b214b8",
+      "cpu": "AMD EPYC 7763 64-Core Processor",
+      "processes_by_environment": {
+        "Windows Server 2022": 3
+      },
+      "vendor": "AuthenticAMD"
+    },
+    "windows-slot-1-5": {
+      "boot_fingerprint": "e52bcab0837963c2ce02c20b4254028d014dff959ad7b3f534d9540b8a7c29e4",
+      "cpu": "AMD EPYC 9V74 80-Core Processor",
+      "processes_by_environment": {
+        "Windows Server 2022": 3
+      },
+      "vendor": "AuthenticAMD"
+    },
+    "windows-slot-1-6": {
+      "boot_fingerprint": "f87903bdcb2947c158ae8daf2f65fcd52b5455779765ea04784eb839ca989e30",
+      "cpu": "AMD EPYC 9V74 80-Core Processor",
+      "processes_by_environment": {
+        "Windows Server 2022": 3
+      },
+      "vendor": "AuthenticAMD"
+    },
+    "windows-slot-1-7": {
+      "boot_fingerprint": "d60028b6a5cc2e37bf2799b4651eba9e3c63a19cea7786310ad6500f4733076a",
+      "cpu": "AMD EPYC 9V74 80-Core Processor",
+      "processes_by_environment": {
+        "Windows Server 2022": 3
+      },
+      "vendor": "AuthenticAMD"
+    },
+    "windows-slot-1-8": {
+      "boot_fingerprint": "b84c9a7a3c4474b377fd9dc4153378f183a467340ce260f42bccc84639519d14",
+      "cpu": "AMD EPYC 7763 64-Core Processor",
+      "processes_by_environment": {
+        "Windows Server 2022": 3
+      },
+      "vendor": "AuthenticAMD"
+    }
+  },
+  "native_x86_64_hosts": 15,
+  "reference_files_matched": 624,
+  "reference_outputs": {
+    "DET-001": {
+      "bytes": 60,
+      "sha256": "f3714ba24ad7a84218874bff096eab721bd67bcd5641cd45d2973fd86d55c5e1",
+      "status_code": 0
+    },
+    "DET-003": {
+      "bytes": 29,
+      "sha256": "9b0dd8f9caeadd8e6ed1fabd65305041bc5d518cbf5716f54178691d88727a65",
+      "status_code": 10
+    },
+    "USD-AT": {
+      "bytes": 56,
+      "sha256": "23b41dd70e7bb9771d51b4a77537a6e62599669fc833e48305c171449ed47692",
+      "status_code": 0
+    },
+    "USD-OVER": {
+      "bytes": 55,
+      "sha256": "8e60731266300c33049204be2bded711945150e980ddda051245222acbdc3e5a",
+      "status_code": 0
+    }
+  },
+  "sdk_commit": "2c0f387d5e17f9137e8b2749ff5e9570efc9d9d8",
+  "status": "PASS",
+  "strict_det001_proof_hash": "a9aa7d29809c17fa5509c19aff1abd611a72b36f244d269103530c8ff9056035",
+  "unique_business_cases": 85
+}

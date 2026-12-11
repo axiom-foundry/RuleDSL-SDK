@@ -1,0 +1,661 @@
+{
+  "cases": [
+    {
+      "expected_action": "ALLOW",
+      "fields": {
+        "amount": 999.99
+      },
+      "policy": "cookbook-1"
+    },
+    {
+      "expected_action": "DECLINE",
+      "fields": {
+        "amount": 1000
+      },
+      "policy": "cookbook-1"
+    },
+    {
+      "expected_action": "DECLINE",
+      "fields": {
+        "amount": 1000.01
+      },
+      "policy": "cookbook-1"
+    },
+    {
+      "expected_action": "ALLOW",
+      "fields": {
+        "amount": 50000,
+        "is_vip": true
+      },
+      "policy": "cookbook-2"
+    },
+    {
+      "expected_action": "DECLINE",
+      "fields": {
+        "amount": 50000.01,
+        "is_vip": true
+      },
+      "policy": "cookbook-2"
+    },
+    {
+      "expected_action": "ALLOW",
+      "fields": {
+        "amount": 10000,
+        "is_vip": false
+      },
+      "policy": "cookbook-2"
+    },
+    {
+      "expected_action": "DECLINE",
+      "fields": {
+        "amount": 10000.01,
+        "is_vip": false
+      },
+      "policy": "cookbook-2"
+    },
+    {
+      "expected_action": "DECLINE",
+      "fields": {
+        "amount": 5000.01,
+        "ip_country": "NG"
+      },
+      "policy": "cookbook-3"
+    },
+    {
+      "expected_action": "ALLOW",
+      "fields": {
+        "amount": 5001,
+        "ip_country": "NL"
+      },
+      "policy": "cookbook-3"
+    },
+    {
+      "expected_action": "DECLINE",
+      "fields": {
+        "amount": 1000.01,
+        "channel": "APP"
+      },
+      "policy": "cookbook-4"
+    },
+    {
+      "expected_action": "ALLOW",
+      "fields": {
+        "amount": 1000.01,
+        "channel": "POS"
+      },
+      "policy": "cookbook-4"
+    },
+    {
+      "expected_action": "REVIEW",
+      "fields": {
+        "email": "person@example.com"
+      },
+      "policy": "cookbook-5"
+    },
+    {
+      "expected_action": "ALLOW",
+      "fields": {
+        "email": "person@example.org"
+      },
+      "policy": "cookbook-5"
+    },
+    {
+      "expected_action": "ALLOW",
+      "fields": {
+        "amount": 9999.99,
+        "currency": "USD"
+      },
+      "policy": "cookbook-6"
+    },
+    {
+      "expected_action": "DECLINE",
+      "fields": {
+        "amount": 10000,
+        "currency": "USD"
+      },
+      "policy": "cookbook-6"
+    },
+    {
+      "expected_action": "ALLOW",
+      "fields": {
+        "amount": 7999.99,
+        "currency": "EUR"
+      },
+      "policy": "cookbook-6"
+    },
+    {
+      "expected_action": "REVIEW",
+      "fields": {
+        "amount": 8000,
+        "currency": "EUR"
+      },
+      "policy": "cookbook-6"
+    },
+    {
+      "expected_action": "ALLOW",
+      "fields": {
+        "amount": 20000,
+        "currency": "TRY"
+      },
+      "policy": "cookbook-6"
+    },
+    {
+      "expected_action": "ALLOW",
+      "fields": {
+        "amount": 2500
+      },
+      "policy": "cookbook-7"
+    },
+    {
+      "expected_action": "LIMIT",
+      "fields": {
+        "amount": 2500.01
+      },
+      "policy": "cookbook-7"
+    },
+    {
+      "expected_action": "REVIEW",
+      "fields": {
+        "amount": 350,
+        "velocity_1h": 2
+      },
+      "policy": "cookbook-8"
+    },
+    {
+      "expected_action": "ALLOW",
+      "fields": {
+        "amount": 501,
+        "card_present": true,
+        "is_new_device": false
+      },
+      "policy": "cookbook-9"
+    },
+    {
+      "expected_action": "REVIEW",
+      "fields": {
+        "amount": 501,
+        "card_present": false,
+        "is_new_device": true
+      },
+      "policy": "cookbook-9"
+    },
+    {
+      "expected_action": "ALLOW",
+      "fields": {
+        "amount": 1000
+      },
+      "policy": "cookbook-10"
+    },
+    {
+      "expected_action": "REVIEW",
+      "fields": {
+        "amount": 1000.01
+      },
+      "policy": "cookbook-10"
+    },
+    {
+      "expected_action": "REVIEW",
+      "fields": {
+        "amount": 5000
+      },
+      "policy": "cookbook-10"
+    },
+    {
+      "expected_action": "DECLINE",
+      "fields": {
+        "amount": 5000.01
+      },
+      "policy": "cookbook-10"
+    },
+    {
+      "expected_action": "DECLINE",
+      "fields": {
+        "amount": 3100,
+        "ip_country": "RU",
+        "is_new_device": true
+      },
+      "policy": "cookbook-11"
+    },
+    {
+      "expected_action": "ALLOW",
+      "fields": {
+        "amount": 100,
+        "ip_country": "TR"
+      },
+      "policy": "cookbook-12"
+    },
+    {
+      "expected_action": "LIMIT",
+      "fields": {
+        "amount": 1000.01,
+        "ip_country": "TR"
+      },
+      "policy": "cookbook-12"
+    },
+    {
+      "expected_action": "REVIEW",
+      "fields": {
+        "amount": 5000.01,
+        "ip_country": "TR"
+      },
+      "policy": "cookbook-12"
+    },
+    {
+      "expected_action": "DECLINE",
+      "fields": {
+        "amount": 5000.01,
+        "ip_country": "KP"
+      },
+      "policy": "cookbook-12"
+    },
+    {
+      "expected_action": "ALLOW",
+      "fields": {
+        "amount_minor": 499999,
+        "budget_available": true,
+        "currency": "TRY",
+        "manual_review_required": false,
+        "supplier_status": "approved"
+      },
+      "policy": "purchase"
+    },
+    {
+      "expected_action": "ALLOW",
+      "fields": {
+        "amount_minor": 500000,
+        "budget_available": true,
+        "currency": "TRY",
+        "manual_review_required": false,
+        "supplier_status": "approved"
+      },
+      "policy": "purchase"
+    },
+    {
+      "expected_action": "REVIEW",
+      "fields": {
+        "amount_minor": 500001,
+        "budget_available": true,
+        "currency": "TRY",
+        "manual_review_required": false,
+        "supplier_status": "approved"
+      },
+      "policy": "purchase"
+    },
+    {
+      "expected_action": "ALLOW",
+      "fields": {
+        "amount_minor": 49999
+      },
+      "policy": "minor-cap-50000"
+    },
+    {
+      "expected_action": "ALLOW",
+      "fields": {
+        "amount_minor": 50000
+      },
+      "policy": "minor-cap-50000"
+    },
+    {
+      "expected_action": "REVIEW",
+      "fields": {
+        "amount_minor": 50001
+      },
+      "policy": "minor-cap-50000"
+    },
+    {
+      "expected_action": "REVIEW",
+      "fields": {
+        "amount_minor": 50002
+      },
+      "policy": "minor-cap-50000"
+    },
+    {
+      "expected_action": "REVIEW",
+      "fields": {
+        "amount_minor": 50003
+      },
+      "policy": "minor-cap-50000"
+    },
+    {
+      "expected_action": "ALLOW",
+      "fields": {
+        "amount_minor": 499999
+      },
+      "policy": "minor-cap-500000"
+    },
+    {
+      "expected_action": "ALLOW",
+      "fields": {
+        "amount_minor": 500000
+      },
+      "policy": "minor-cap-500000"
+    },
+    {
+      "expected_action": "REVIEW",
+      "fields": {
+        "amount_minor": 500001
+      },
+      "policy": "minor-cap-500000"
+    },
+    {
+      "expected_action": "REVIEW",
+      "fields": {
+        "amount_minor": 500002
+      },
+      "policy": "minor-cap-500000"
+    },
+    {
+      "expected_action": "REVIEW",
+      "fields": {
+        "amount_minor": 500003
+      },
+      "policy": "minor-cap-500000"
+    },
+    {
+      "expected_action": "ALLOW",
+      "fields": {
+        "amount_minor": 99999999
+      },
+      "policy": "minor-cap-100000000"
+    },
+    {
+      "expected_action": "ALLOW",
+      "fields": {
+        "amount_minor": 100000000
+      },
+      "policy": "minor-cap-100000000"
+    },
+    {
+      "expected_action": "REVIEW",
+      "fields": {
+        "amount_minor": 100000001
+      },
+      "policy": "minor-cap-100000000"
+    },
+    {
+      "expected_action": "REVIEW",
+      "fields": {
+        "amount_minor": 100000002
+      },
+      "policy": "minor-cap-100000000"
+    },
+    {
+      "expected_action": "REVIEW",
+      "fields": {
+        "amount_minor": 100000003
+      },
+      "policy": "minor-cap-100000000"
+    },
+    {
+      "expected_action": "ALLOW",
+      "fields": {
+        "amount_minor": 499999999
+      },
+      "policy": "minor-cap-500000000"
+    },
+    {
+      "expected_action": "ALLOW",
+      "fields": {
+        "amount_minor": 500000000
+      },
+      "policy": "minor-cap-500000000"
+    },
+    {
+      "expected_action": "REVIEW",
+      "fields": {
+        "amount_minor": 500000001
+      },
+      "policy": "minor-cap-500000000"
+    },
+    {
+      "expected_action": "REVIEW",
+      "fields": {
+        "amount_minor": 500000002
+      },
+      "policy": "minor-cap-500000000"
+    },
+    {
+      "expected_action": "REVIEW",
+      "fields": {
+        "amount_minor": 500000003
+      },
+      "policy": "minor-cap-500000000"
+    },
+    {
+      "expected_action": "ALLOW",
+      "fields": {
+        "amount_minor": 999999999
+      },
+      "policy": "minor-cap-1000000000"
+    },
+    {
+      "expected_action": "ALLOW",
+      "fields": {
+        "amount_minor": 1000000000
+      },
+      "policy": "minor-cap-1000000000"
+    },
+    {
+      "expected_action": "REVIEW",
+      "fields": {
+        "amount_minor": 1000000001
+      },
+      "policy": "minor-cap-1000000000"
+    },
+    {
+      "expected_action": "REVIEW",
+      "fields": {
+        "amount_minor": 1000000002
+      },
+      "policy": "minor-cap-1000000000"
+    },
+    {
+      "expected_action": "REVIEW",
+      "fields": {
+        "amount_minor": 1000000003
+      },
+      "policy": "minor-cap-1000000000"
+    },
+    {
+      "expected_action": "ALLOW",
+      "fields": {
+        "amount_minor": 1999999999
+      },
+      "policy": "minor-cap-2000000000"
+    },
+    {
+      "expected_action": "ALLOW",
+      "fields": {
+        "amount_minor": 2000000000
+      },
+      "policy": "minor-cap-2000000000"
+    },
+    {
+      "expected_action": "REVIEW",
+      "fields": {
+        "amount_minor": 2000000001
+      },
+      "policy": "minor-cap-2000000000"
+    },
+    {
+      "expected_action": "REVIEW",
+      "fields": {
+        "amount_minor": 2000000002
+      },
+      "policy": "minor-cap-2000000000"
+    },
+    {
+      "expected_action": "REVIEW",
+      "fields": {
+        "amount_minor": 2000000003
+      },
+      "policy": "minor-cap-2000000000"
+    },
+    {
+      "expected_action": "REVIEW",
+      "fields": {
+        "merchant_id": 1234567888
+      },
+      "policy": "merchant-numeric-eq"
+    },
+    {
+      "expected_action": "REVIEW",
+      "fields": {
+        "merchant_id": 1234567889
+      },
+      "policy": "merchant-numeric-eq"
+    },
+    {
+      "expected_action": "ALLOW",
+      "fields": {
+        "merchant_id": 1234567890
+      },
+      "policy": "merchant-numeric-eq"
+    },
+    {
+      "expected_action": "REVIEW",
+      "fields": {
+        "merchant_id": 1234567891
+      },
+      "policy": "merchant-numeric-eq"
+    },
+    {
+      "expected_action": "REVIEW",
+      "fields": {
+        "merchant_id": 1234567892
+      },
+      "policy": "merchant-numeric-eq"
+    },
+    {
+      "expected_action": "REVIEW",
+      "fields": {
+        "merchant_id": "1234567888"
+      },
+      "policy": "merchant-text-eq"
+    },
+    {
+      "expected_action": "REVIEW",
+      "fields": {
+        "merchant_id": "1234567889"
+      },
+      "policy": "merchant-text-eq"
+    },
+    {
+      "expected_action": "ALLOW",
+      "fields": {
+        "merchant_id": "1234567890"
+      },
+      "policy": "merchant-text-eq"
+    },
+    {
+      "expected_action": "REVIEW",
+      "fields": {
+        "merchant_id": "1234567891"
+      },
+      "policy": "merchant-text-eq"
+    },
+    {
+      "expected_action": "REVIEW",
+      "fields": {
+        "merchant_id": "1234567892"
+      },
+      "policy": "merchant-text-eq"
+    },
+    {
+      "expected_action": "REVIEW",
+      "fields": {
+        "merchant_id": 1234567888
+      },
+      "policy": "merchant-numeric-in"
+    },
+    {
+      "expected_action": "REVIEW",
+      "fields": {
+        "merchant_id": 1234567889
+      },
+      "policy": "merchant-numeric-in"
+    },
+    {
+      "expected_action": "ALLOW",
+      "fields": {
+        "merchant_id": 1234567890
+      },
+      "policy": "merchant-numeric-in"
+    },
+    {
+      "expected_action": "REVIEW",
+      "fields": {
+        "merchant_id": 1234567891
+      },
+      "policy": "merchant-numeric-in"
+    },
+    {
+      "expected_action": "REVIEW",
+      "fields": {
+        "merchant_id": 1234567892
+      },
+      "policy": "merchant-numeric-in"
+    },
+    {
+      "expected_action": "REVIEW",
+      "fields": {
+        "merchant_id": "1234567888"
+      },
+      "policy": "merchant-text-in"
+    },
+    {
+      "expected_action": "REVIEW",
+      "fields": {
+        "merchant_id": "1234567889"
+      },
+      "policy": "merchant-text-in"
+    },
+    {
+      "expected_action": "ALLOW",
+      "fields": {
+        "merchant_id": "1234567890"
+      },
+      "policy": "merchant-text-in"
+    },
+    {
+      "expected_action": "REVIEW",
+      "fields": {
+        "merchant_id": "1234567891"
+      },
+      "policy": "merchant-text-in"
+    },
+    {
+      "expected_action": "REVIEW",
+      "fields": {
+        "merchant_id": "1234567892"
+      },
+      "policy": "merchant-text-in"
+    }
+  ],
+  "now_utc_ms": 1700000000000,
+  "policies": {
+    "cookbook-1": "exact_comparisons;\nrule high_risk {\n  when amount >= 1000;\n  then decline;\n}\n\nrule default_allow {\n  when amount < 1000;\n  then allow;\n}",
+    "cookbook-10": "exact_comparisons;\nrule review_medium_amount priority 50 {\n  when amount > 1000 and amount <= 5000;\n  then risk_score = 60, reason = \"medium_amount\", review;\n}\n\nrule decline_high_amount priority 100 {\n  when amount > 5000;\n  then risk_score = 95, reason = \"high_amount\", decline;\n}\n\nrule allow_small {\n  when amount <= 1000;\n  then allow;\n}",
+    "cookbook-11": "exact_comparisons;\nrule fraud_score priority 100 {\n  when amount > 3000 and ip_country in [NG, RU] and is_new_device;\n  then risk_score = 95,\n       reason = \"multi_signal_fraud\",\n       category = \"high_risk\",\n       decline;\n}",
+    "cookbook-12": "exact_comparisons;\nrule block_sanctioned priority 200 {\n  when ip_country in [KP, IR, SY];\n  then reason = \"sanctioned\", decline;\n}\n\nrule review_high_amount priority 100 {\n  when amount > 5000;\n  then reason = \"high_amount\", review;\n}\n\nrule limit_daily priority 50 {\n  when amount > 1000;\n  then limit 500 USD per 1 D;\n}\n\nrule allow_default {\n  when true;\n  then reason = \"baseline\", risk_score = 10, allow;\n}",
+    "cookbook-2": "exact_comparisons;\nrule vip_override priority 200 {\n  when is_vip and amount <= 50000;\n  then allow;\n}\n\nrule high_amount priority 100 {\n  when amount > 10000;\n  then decline;\n}\n\nrule default_allow {\n  when true;\n  then allow;\n}",
+    "cookbook-3": "exact_comparisons;\nrule block_high_risk_geo priority 100 {\n  when amount > 5000 and ip_country in [NG, RU, KP];\n  then risk_score = 90, reason = \"geo_high\", decline;\n}\n\nrule allow_otherwise {\n  when true;\n  then allow;\n}",
+    "cookbook-4": "exact_comparisons;\nrule block_risky_channel {\n  when channel in [ECOM, APP] and amount > 1000;\n  then reason = \"risky_channel\", decline;\n}\n\nrule allow_other {\n  when true;\n  then allow;\n}",
+    "cookbook-5": "exact_comparisons;\nrule flag_internal_domain {\n  when email match \"@example.com\";\n  then reason = \"internal_domain\", review;\n}\n\nrule allow_other {\n  when true;\n  then allow;\n}",
+    "cookbook-6": "exact_comparisons;\nrule decline_large_usd {\n  when amount >= 10000 and currency == \"USD\";\n  then reason = \"usd_threshold\", decline;\n}\n\nrule review_large_eur {\n  when amount >= 8000 and currency == \"EUR\";\n  then reason = \"eur_threshold\", review;\n}\n\nrule allow_other {\n  when true;\n  then allow;\n}",
+    "cookbook-7": "exact_comparisons;\nrule daily_spending_cap priority 80 {\n  when amount > 2500;\n  then reason = \"daily_limit\", limit 200 USD per 1 D;\n}\n\nrule allow_small {\n  when amount <= 2500;\n  then allow;\n}",
+    "cookbook-8": "exact_comparisons;\nrule compute_risk priority 50 {\n  when amount > 0;\n  then risk_score = (amount / 100) + velocity_1h, review;\n}",
+    "cookbook-9": "exact_comparisons;\nrule trusted_device {\n  when card_present and not is_new_device;\n  then reason = \"trusted_device\", allow;\n}\n\nrule new_device_high_amount {\n  when is_new_device and amount > 500;\n  then reason = \"new_device_risk\", review;\n}\n\nrule default_review {\n  when true;\n  then review;\n}",
+    "merchant-numeric-eq": "exact_comparisons;\nrule approved priority 100 { when merchant_id == 1234567890; then allow; }\nrule others { when true; then review; }",
+    "merchant-numeric-in": "exact_comparisons;\nrule approved priority 100 { when merchant_id in [1234567890]; then allow; }\nrule others { when true; then review; }",
+    "merchant-text-eq": "exact_comparisons;\nrule approved priority 100 { when merchant_id == \"1234567890\"; then allow; }\nrule others { when true; then review; }",
+    "merchant-text-in": "exact_comparisons;\nrule approved priority 100 { when merchant_id in [\"1234567890\"]; then allow; }\nrule others { when true; then review; }",
+    "minor-cap-100000000": "exact_comparisons;\nrule above priority 100 { when amount_minor > 100000000; then review; }\nrule allowed { when true; then allow; }",
+    "minor-cap-1000000000": "exact_comparisons;\nrule above priority 100 { when amount_minor > 1000000000; then review; }\nrule allowed { when true; then allow; }",
+    "minor-cap-2000000000": "exact_comparisons;\nrule above priority 100 { when amount_minor > 2000000000; then review; }\nrule allowed { when true; then allow; }",
+    "minor-cap-50000": "exact_comparisons;\nrule above priority 100 { when amount_minor > 50000; then review; }\nrule allowed { when true; then allow; }",
+    "minor-cap-500000": "exact_comparisons;\nrule above priority 100 { when amount_minor > 500000; then review; }\nrule allowed { when true; then allow; }",
+    "minor-cap-500000000": "exact_comparisons;\nrule above priority 100 { when amount_minor > 500000000; then review; }\nrule allowed { when true; then allow; }",
+    "purchase": "exact_comparisons;\n# Purchase approval shadow pilot — deterministic, prioritized, fail closed.\n# All fields are required by the manifest schema. RuleDSL v0.9 evaluates both\n# operands of and/or, so no rule relies on short-circuit behavior.\n\nrule decline_blocked_supplier priority 700 {\n  when supplier_status == \"blocked\";\n  then reason = \"supplier_blocked\", route = \"procurement_reject\", decline;\n}\n\nrule review_unsupported_currency priority 600 {\n  when currency != \"TRY\";\n  then reason = \"unsupported_currency\", route = \"human_review\", review;\n}\n\nrule review_above_pilot_limit priority 500 {\n  when amount_minor > 500000;\n  then reason = \"amount_above_pilot_limit\", route = \"human_review\", review;\n}\n\nrule review_no_budget priority 400 {\n  when not budget_available;\n  then reason = \"budget_unavailable\", route = \"human_review\", review;\n}\n\nrule review_new_supplier priority 300 {\n  when supplier_status == \"new\";\n  then reason = \"supplier_new\", route = \"human_review\", review;\n}\n\nrule review_manual_flag priority 200 {\n  when manual_review_required;\n  then reason = \"manual_review_requested\", route = \"human_review\", review;\n}\n\nrule allow_pilot_purchase priority 100 {\n  when supplier_status == \"approved\" and budget_available and currency == \"TRY\" and amount_minor <= 500000 and not manual_review_required;\n  then reason = \"pilot_conditions_met\", route = \"straight_through\", allow;\n}\n\nrule review_fail_closed {\n  when true;\n  then reason = \"fail_closed_fallback\", route = \"human_review\", review;\n}\n"
+  }
+}

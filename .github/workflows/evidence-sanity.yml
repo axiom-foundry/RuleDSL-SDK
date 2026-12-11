@@ -18,6 +18,9 @@ jobs:
       - name: Recompute the v1.1.0 records from the committed cloud and workstation captures
         run: python3 reports/cross_machine_replay_v1/v1.1.0/verify.py
 
+      - name: Recompute v1.1.1 records and compare them with the four references
+        run: python3 reports/cross_machine_replay_v1/v1.1.1/verify.py
+
   customer-finance:
     name: customer finance replay (${{ matrix.os }})
     runs-on: ${{ matrix.os }}
@@ -29,16 +32,18 @@ jobs:
       contents: read
     steps:
       - uses: actions/checkout@v4
+      - uses: ilammy/msvc-dev-cmd@v1
+        if: runner.os == 'Windows'
       - name: Run the documented customer command against the published archive
         shell: pwsh
         env:
           GH_TOKEN: ${{ github.token }}
         run: |
           $ErrorActionPreference = 'Stop'
-          $report = 'reports/cross_machine_replay_v1/v1.1.0'
+          $report = 'reports/cross_machine_replay_v1/v1.1.1'
           $release = Get-Content "$report/runner/inputs/release.json" -Raw | ConvertFrom-Json -AsHashtable
           $platform = if ($IsWindows) { 'windows' } else { 'linux' }
-          $bundle = "RuleDSL-SDK-v1.1.0-$platform-x86_64"
+          $bundle = "RuleDSL-SDK-v1.1.1-$platform-x86_64"
           $asset = if ($IsWindows) { "$bundle.zip" } else { "$bundle.tar.gz" }
           gh release download $release.tag --repo axiom-foundry/RuleDSL-SDK --pattern $asset --dir $env:RUNNER_TEMP
           if ($LASTEXITCODE) { throw 'Download failed' }
@@ -50,3 +55,17 @@ jobs:
           }
           python "$report/replay_finance.py" (Join-Path $env:RUNNER_TEMP $bundle) (Join-Path $env:RUNNER_TEMP 'finance-results')
           if ($LASTEXITCODE) { throw 'Customer replay failed' }
+
+          Push-Location (Join-Path $env:RUNNER_TEMP $bundle)
+          $client = Join-Path $env:GITHUB_WORKSPACE 'tests/clock_and_outputs.c'
+          if ($IsWindows) {
+            $env:PATH = "$PWD/bin;$env:PATH"
+            cl /nologo /W4 /std:c11 /I include $client /link /LIBPATH:bin ruledsl_capi.lib /OUT:clock_and_outputs.exe
+          } else {
+            $env:LD_LIBRARY_PATH = "$PWD/bin"
+            gcc -std=c11 -Wall -Wextra -I include $client -L bin -lruledsl_capi -o clock_and_outputs
+          }
+          if ($LASTEXITCODE) { throw 'C client compilation failed' }
+          if ($IsWindows) { ./clock_and_outputs.exe } else { ./clock_and_outputs }
+          if ($LASTEXITCODE) { throw 'Clock and assigned output checks failed' }
+          Pop-Location

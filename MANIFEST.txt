@@ -177,6 +177,7 @@ site/index.html
 site/language/index.html
 site/qualification/index.html
 site/qualification/ruledsl-v1.1.0-platforms.png
+site/qualification/ruledsl-v1.1.1-platforms.png
 tests/clock_and_outputs.c
 tests/fixtures/evidence_sample.json
 tests/mcp/test_binding_lifecycle.py

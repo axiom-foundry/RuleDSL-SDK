@@ -3,15 +3,15 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>RuleDSL engine v1.1.0 | Cross-platform decision evidence</title>
+  <title>RuleDSL engine v1.1.1 | Cross-platform decision evidence</title>
   <meta name="description" content="Run the one-cent spending policy and inspect 624 byte-for-byte matches from the published RuleDSL packages on 15 Intel and AMD x86_64 hosts.">
   <meta property="og:title" content="Can one cent change a $10 million decision?">
-  <meta property="og:description" content="See the RuleDSL v1.1.0 decision records from native Linux, Windows Server 2022 and paired Linux containers.">
+  <meta property="og:description" content="See the RuleDSL v1.1.1 decision records from native Linux, Windows Server 2022 and paired Linux containers.">
   <meta property="og:url" content="https://axiom-foundry.github.io/RuleDSL-SDK/qualification/">
-  <meta property="og:image" content="https://axiom-foundry.github.io/RuleDSL-SDK/qualification/ruledsl-v1.1.0-platforms.png">
+  <meta property="og:image" content="https://axiom-foundry.github.io/RuleDSL-SDK/qualification/ruledsl-v1.1.1-platforms.png">
   <meta property="og:image:width" content="1122">
   <meta property="og:image:height" content="1402">
-  <meta property="og:image:alt" content="Intel and AMD x86_64 systems tested with v1.1.0. All 624 reference outputs matched on 15 hosts.">
+  <meta property="og:image:alt" content="Intel and AMD x86_64 systems tested with v1.1.1. All 624 reference outputs matched on 15 hosts.">
   <meta property="og:type" content="website">
   <style>
     :root { color-scheme:light; --ink:#102e34; --sub:#364e53; --teal:#006969; --line:#bacdcb; --paper:#fbfcf8; }
@@ -32,9 +32,9 @@
   </style>
 </head>
 <body>
-<header><strong><a href="../">RuleDSL engine</a></strong><a href="https://github.com/axiom-foundry/RuleDSL-SDK/releases/tag/v1.1.0">Evaluation downloads</a></header>
+<header><strong><a href="../">RuleDSL engine</a></strong><a href="https://github.com/axiom-foundry/RuleDSL-SDK/releases/tag/v1.1.1">Evaluation downloads</a></header>
 <main>
-  <p class="version">v1.1.0 · Release qualification</p>
+  <p class="version">v1.1.1 · Release qualification</p>
   <h1>Can one cent change a $10 million decision?</h1>
   <p>RuleDSL runs spending policies inside your application. We gave its Linux and Windows packages the same USD rule and changed a single input by one cent.</p>
   <div class="receipts" aria-label="Observed USD decisions">
@@ -42,22 +42,22 @@
     <div><span class="amount">$10,000,000.01</span><span class="decision">REVIEW</span></div>
   </div>
   <p>The policy takes whole cents and uses exact comparisons. Your application decides how to handle a transaction marked for review.</p>
-  <div class="actions"><a href="https://github.com/axiom-foundry/RuleDSL-SDK/blob/main/reports/cross_machine_replay_v1/v1.1.0/runner/inputs/usd_spending_limit.rule">Read the rule</a><a href="https://github.com/axiom-foundry/RuleDSL-SDK/blob/main/reports/cross_machine_replay_v1/v1.1.0/records/linux.json">Native Linux record</a><a href="https://github.com/axiom-foundry/RuleDSL-SDK/blob/main/reports/cross_machine_replay_v1/v1.1.0/records/windows.json">Native Windows record</a></div>
+  <div class="actions"><a href="https://github.com/axiom-foundry/RuleDSL-SDK/blob/main/reports/cross_machine_replay_v1/v1.1.1/runner/inputs/usd_spending_limit.rule">Read the rule</a><a href="https://github.com/axiom-foundry/RuleDSL-SDK/blob/main/reports/cross_machine_replay_v1/v1.1.1/records/linux.json">Native Linux record</a><a href="https://github.com/axiom-foundry/RuleDSL-SDK/blob/main/reports/cross_machine_replay_v1/v1.1.1/records/windows.json">Native Windows record</a></div>
   <section>
     <h2><span class="metric">624 / 624</span> reference outputs matched</h2>
     <p>On 15 Intel and AMD x86_64 hosts, 156 fresh processes ran four fixed cases. Each output matched its own reference byte for byte. Every process also reproduced the expected decisions for 85 business scenarios.</p>
     <ul>
       <li>Intel Xeon and AMD EPYC on eight native Windows Server 2022 guests.</li>
       <li>Intel Xeon and AMD EPYC on four GitHub Linux guests, each running paired Ubuntu 24.04 and Debian 12 containers on one kernel.</li>
-      <li>Two Intel Xeon machines on native Ubuntu 24.04 at AWS and one Intel Core i5 workstation on Fedora 45.</li>
+      <li>Two Intel Xeon machines on native Ubuntu 24.04 on GitHub Actions and one Intel Core i5 workstation on Fedora 45.</li>
     </ul>
-    <p>On Debian 12 the standalone compiler used two user-local GCC libraries. The in-process engine used Debian's own system libraries. <a href="https://github.com/axiom-foundry/RuleDSL-SDK/blob/main/docs/quickstart.md#debian-12-and-the-v110-command-line-compiler">Debian 12 setup</a></p>
-    <div class="actions"><a href="https://github.com/axiom-foundry/RuleDSL-SDK/tree/main/reports/cross_machine_replay_v1/v1.1.0">Platform table, raw outputs and offline verifier</a><a href="https://github.com/axiom-foundry/RuleDSL-SDK/actions/runs/48863419365">GitHub run</a><a href="ruledsl-v1.1.0-platforms.png">Platform graphic (PNG)</a></div>
+    <p>Both the compiler and the engine ran on the standard Debian 12 C++ runtime. The four reference cases include three decisions and one expected error. The total includes repeated runs on virtual machines.</p>
+    <div class="actions"><a href="https://github.com/axiom-foundry/RuleDSL-SDK/tree/main/reports/cross_machine_replay_v1/v1.1.1">Platform table, raw outputs and offline verifier</a><a href="https://github.com/axiom-foundry/RuleDSL-SDK/actions/runs/48882881998">GitHub run</a><a href="ruledsl-v1.1.1-platforms.png">Platform graphic (PNG)</a></div>
   </section>
   <section>
     <h2>Run it in your environment</h2>
-    <p>Download the v1.1.0 evaluation bundle for your platform. From a checkout of the public SDK, the finance replay command writes the observed decisions and two binary USD records to a new directory.</p>
-    <div class="actions"><a class="primary" href="https://github.com/axiom-foundry/RuleDSL-SDK/releases/tag/v1.1.0">Download v1.1.0</a><a href="https://github.com/axiom-foundry/RuleDSL-SDK/tree/main/reports/cross_machine_replay_v1/v1.1.0#reproduce-the-checks">Reproduce the checks</a></div>
+    <p>Download the v1.1.1 evaluation bundle for your platform. From a checkout of the public SDK, the finance replay command writes the observed decisions and two binary USD records to a new directory.</p>
+    <div class="actions"><a class="primary" href="https://github.com/axiom-foundry/RuleDSL-SDK/releases/tag/v1.1.1">Download v1.1.1</a><a href="https://github.com/axiom-foundry/RuleDSL-SDK/tree/main/reports/cross_machine_replay_v1/v1.1.1#reproduce-the-checks">Reproduce the checks</a></div>
     <p>Production use requires a separate commercial agreement. <a href="https://github.com/axiom-foundry/RuleDSL-SDK/blob/main/docs/contact.md">Request a commercial evaluation</a></p>
   </section>
 </main>

@@ -1,7 +1,7 @@
 # RuleDSL SDK (C API)
 
 RuleDSL is infrastructure for **executable business policies**: a deterministic rule-evaluation engine embedded through a stable public C ABI design. See the [product overview and live demos](https://axiom-foundry.github.io/RuleDSL-SDK/).
-The published v1.1.0 packages matched all **624 reference outputs** from four fixed cases across **15 Intel and AMD x86_64 hosts**. On native Linux and Windows, one cent changed a USD 10 million decision from ALLOW to REVIEW. [Customer guide and downloads](https://axiom-foundry.github.io/RuleDSL-SDK/qualification/) · [Tested platforms and raw evidence](reports/cross_machine_replay_v1/v1.1.0/)
+The published v1.1.1 packages matched all **624 reference outputs** from four fixed cases across **15 Intel and AMD x86_64 hosts**. On native Linux and Windows, one cent changed a USD 10 million decision from ALLOW to REVIEW. [Customer guide and downloads](https://axiom-foundry.github.io/RuleDSL-SDK/qualification/) · [Tested platforms and raw evidence](reports/cross_machine_replay_v1/v1.1.1/)
 
 **Linux & Windows x86_64 · engine/binary bundle v1.1.1 · language profiles 0.9 and 0.10 · Python package 1.2.1 · MCP package surface 0.2.0.**
 
@@ -109,6 +109,12 @@ your target hardware and workload.
 
 ## Published determinism evidence
 
+### v1.1.1 server and desktop results
+
+[624/624 reference outputs matched](reports/cross_machine_replay_v1/v1.1.1/). The four fixed cases include an expected error. Each of 156 fresh processes also reproduced 85 business scenarios. Eight Windows Server 2022 guests, two native Ubuntu 24.04 guests, four guests with paired Ubuntu 24.04 and Debian 12 containers, and a Fedora 45 workstation supplied the results. The compiler now works with Debian 12's system C++ runtime.
+
+The [USD policy](reports/cross_machine_replay_v1/v1.1.1/runner/inputs/usd_spending_limit.rule) used exact comparisons and whole cents. At 1,000,000,000 cents it returned `ALLOW`. At 1,000,000,001 cents it returned `REVIEW`. [Download the packages](https://github.com/axiom-foundry/RuleDSL-SDK/releases/tag/v1.1.1) · [Repeat the checks](reports/cross_machine_replay_v1/v1.1.1/#reproduce-the-checks) · [GitHub run](https://github.com/axiom-foundry/RuleDSL-SDK/actions/runs/48882881998)
+
 ### v1.1.0 server and desktop results
 
 All 156 fresh processes matched four reference outputs each and reproduced 85 business scenarios per process. The 15 hosts comprise eight native Windows Server 2022 guests (Intel Xeon and AMD EPYC), four GitHub Linux guests (each running paired Ubuntu 24.04 and Debian 12 containers), two native Ubuntu EC2 guests and a Fedora 45 workstation. The USD policy returned `ALLOW` at 1,000,000,000 cents and `REVIEW` at 1,000,000,001 cents. On Debian 12 the standalone compiler used an isolated GCC runtime. [Platform table and reproducible evidence](reports/cross_machine_replay_v1/v1.1.0/) · [USD rule](reports/cross_machine_replay_v1/v1.1.0/runner/inputs/usd_spending_limit.rule) · [TRY threshold example](examples/02_threshold_gate/)
@@ -151,7 +157,7 @@ AI agents are getting real work in regulated flows. The question is never whethe
 
 - **Three tools, closed surface:** `list_rules` · `evaluate_case` · `engine_info`. There is deliberately no `decide`, no `write_rule`, no free-text compile — an agent can invoke decision logic, never alter it.
 - **Successful evaluations can leave replay evidence:** with `--decision-log` enabled, each successful `evaluate_case` writes a canonical decision record containing `rule_sha256`, `bytecode_sha256`, and `decision_hash`. The `decision_hash` covers only the canonical decision payload; there is no whole-record hash or hash chain. Failed calls return typed errors and write no decision record. This file is evidence for recomputation, not an audit ledger or system of record.
-- **Install today:** `pip install "ruledsl[mcp]"` installs Python package 1.2.1 and the MCP 0.2.0 surface. Setup, including Claude Desktop config and the developer/source checkout alternative: [docs/mcp_quickstart.md](docs/mcp_quickstart.md). The engine library still comes from the v1.1.0 release bundle.
+- **Install today:** `pip install "ruledsl[mcp]"` installs Python package 1.2.1 and the MCP 0.2.0 surface. Setup, including Claude Desktop config and the developer/source checkout alternative: [docs/mcp_quickstart.md](docs/mcp_quickstart.md). The engine library still comes from the v1.1.1 release bundle.
 
 Early access: the tool surface may still evolve before it joins the frozen compatibility contract.
 
