@@ -18,7 +18,7 @@ name: python37-verify
 #   - the Python binding: the engine-free validation / typed-error suite
 #     (tests/mcp/test_validate.py, which also pins the validate <-> _build_fields
 #     parity) and the lifetime + value-fidelity suite
-#     (tests/mcp/test_binding_lifecycle.py) against the hash-verified v1.0.2
+#     (tests/mcp/test_binding_lifecycle.py) against the hash-verified v1.0.3
 #     engine, both resolving `ruledsl` from the INSTALLED package
 #   - the workbench through its REAL GUI path under Xvfb: Tk/widget
 #     initialization, the default scenario, an actual Workbench.run_many() call
@@ -54,8 +54,8 @@ on:
 
 # Same pinned engine release as mcp-verify.yml; bump both together.
 env:
-  ENGINE_RELEASE: v1.0.2
-  ENGINE_ASSET: RuleDSL-SDK-v1.0.2-linux-x86_64
+  ENGINE_RELEASE: v1.0.3
+  ENGINE_ASSET: RuleDSL-SDK-v1.0.3-linux-x86_64
 
 jobs:
   py37:
