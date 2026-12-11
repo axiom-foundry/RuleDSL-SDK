@@ -116,6 +116,7 @@ docs/quickstart.md
 docs/release_audit_summary_plan.md
 docs/release_notes/v1.0.1.md
 docs/release_notes/v1.0.2.md
+docs/release_notes/v1.0.3.md
 docs/replay_contract.md
 docs/rule_cookbook.md
 docs/sdk_struct_contract.md

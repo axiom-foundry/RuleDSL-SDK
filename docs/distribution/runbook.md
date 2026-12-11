@@ -70,6 +70,8 @@ ruledslc verify rules.axbc
 - The release-candidate packet (RC bundle + hashes) MUST be archived before announcement.
 - Publish/announce only after all gate items above pass.
 
+On a native release tag, `.github/workflows/publish-bundles.yml` waits for the Linux and Windows bundle jobs. Each job builds from the reviewed engine pin and exercises the packaged library and compiler. The publish job checks both archive checksum files and uploads the three archives and both checksum files to one GitHub Release. The platform workflows also support manual candidate builds.
+
 ## PyPI 1.2.0 operator flow
 
 The release rule is **build once, publish the same bytes**. Never rebuild after

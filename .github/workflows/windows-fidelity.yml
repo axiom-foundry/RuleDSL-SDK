@@ -19,11 +19,19 @@ jobs:
         with:
           path: sdk
 
+      - name: Read the engine revision for this SDK
+        id: pin
+        shell: pwsh
+        run: |
+          $sha = (Get-Content sdk/docs/distribution/engine_source_sha.txt -Raw).Trim()
+          if ($sha -cnotmatch '^[a-f0-9]{40}$') { throw "Invalid engine source revision" }
+          "sha=$sha" >> $env:GITHUB_OUTPUT
+
       - name: Checkout engine (private source)
         uses: actions/checkout@v4
         with:
           repository: axiom-foundry/RuleDSL
-          ref: main
+          ref: ${{ steps.pin.outputs.sha }}
           token: ${{ secrets.ENGINE_REPO_TOKEN }}
           path: engine
 
@@ -98,7 +106,7 @@ jobs:
           cl /nologo /W4 /std:c11 /I include examples/c/minimal_eval.c /link /LIBPATH:$libdir ruledsl_capi.lib /OUT:minimal_eval.exe
           if ($LASTEXITCODE -ne 0) { Write-Error "quickstart cl build failed"; exit 1 }
           $got = (& .\minimal_eval.exe qs.axbc 2>&1 | Out-String) -replace "`r`n", "`n"
-          $exp = "RuleDSL/1.0.2 (abi=1)`nDecision: matched=1 action_type=0`nDETERMINISTIC_OK"
+          $exp = (Get-Content "$env:GITHUB_WORKSPACE/sdk/VERSION.txt" -Raw).Trim() + "`nDecision: matched=1 action_type=0`nDETERMINISTIC_OK"
           if ($got.Trim() -ne $exp.Trim()) {
             Write-Host "::error::quickstart loop output mismatch"
             Write-Host "got:`n$($got.Trim())`nexpected:`n$exp"

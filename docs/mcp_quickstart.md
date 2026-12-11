@@ -4,7 +4,7 @@ Status: **EXPERIMENTAL** — not part of the release contract surface; no
 ABI or compatibility promise; may change or be withdrawn without a major
 engine version bump. Design contract: `docs/design/mcp_server_v0.md`.
 
-Version pairing: **engine bundle v1.0.2**, **Python package 1.2.0**, and
+Version pairing: **engine bundle v1.0.3**, **Python package 1.2.0**, and
 **MCP package surface 0.2.0**. The Python package is pure Python; the engine
 binary is never inside it.
 
@@ -97,18 +97,18 @@ operations checklist, use the
 
 - **The engine library** (`ruledsl_capi.dll` on Windows,
   `libruledsl_capi.so` on Linux) from a **release bundle**: download
-  `RuleDSL-SDK-v1.0.2` for your platform and verify hashes first —
+  `RuleDSL-SDK-v1.0.3` for your platform and verify hashes first —
   `SHA256SUMS.txt` is authoritative (see `docs/distribution.md`):
 
   ```bash
   # Linux
-  sha256sum --ignore-missing -c RuleDSL-SDK-v1.0.2-linux-x86_64.SHA256SUMS.txt
+  sha256sum --ignore-missing -c RuleDSL-SDK-v1.0.3-linux-x86_64.SHA256SUMS.txt
   ```
 
   ```powershell
   # Windows (PowerShell): compute, then compare against the .SHA256SUMS.txt value
-  Get-FileHash .\RuleDSL-SDK-v1.0.2-windows-x86_64.zip -Algorithm SHA256
-  Get-Content .\RuleDSL-SDK-v1.0.2-windows-x86_64.SHA256SUMS.txt
+  Get-FileHash .\RuleDSL-SDK-v1.0.3-windows-x86_64.zip -Algorithm SHA256
+  Get-Content .\RuleDSL-SDK-v1.0.3-windows-x86_64.SHA256SUMS.txt
   ```
 
   Then use the library from the bundle's `bin/`.

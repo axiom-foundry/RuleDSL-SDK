@@ -1,5 +1,9 @@
 # RuleDSL SDK Release Notes
 
+## Native engine and SDK v1.0.3
+
+The native packages correct assigned outputs, scientific-notation priorities and the C compatibility query. [Release notes](docs/release_notes/v1.0.3.md)
+
 ## Python package 1.2.0 — MCP contract stabilization
 
 *Published to PyPI on 2026-08-03 from source commit
