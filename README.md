@@ -3,11 +3,11 @@
 RuleDSL is infrastructure for **executable business policies**: a deterministic rule-evaluation engine embedded through a stable public C ABI design. See the [product overview and live demos](https://axiom-foundry.github.io/RuleDSL-SDK/).
 Published v1.0.2 evidence verifies byte-identical decisions on Windows x86_64 and Linux x86_64 when the engine/ABI, bytecode, canonical input, and evaluation options match.
 
-**Linux & Windows x86_64 · engine/binary bundle v1.0.2 · language implementation v0.9 (v1.0 = target spec) · Python package 1.2.0 · MCP package surface 0.2.0.**
+**Linux & Windows x86_64 · engine/binary bundle v1.0.3 · language implementation v0.9 (v1.0 = target spec) · Python package 1.2.0 · MCP package surface 0.2.0.**
 
 The PyPI 1.2.0 artifacts were built from source commit
 `837ae3062d666c5e3ef0711966eb8f95605412e5`. This documentation records that
-published state; the engine binary remains the separate v1.0.2 bundle.
+published state; the engine binary remains the separate v1.0.3 bundle.
 
 **Use cases**: transaction risk scoring, host-enforced spending-limit evaluation, compliance gating, offer eligibility, real-time policy evaluation, **and a deterministic decision layer for AI agents (via MCP)**.
 
@@ -19,7 +19,7 @@ published state; the engine binary remains the separate v1.0.2 bundle.
 
 > **Get started:** Download the latest bundle from [Releases](https://github.com/axiom-foundry/RuleDSL-SDK/releases). The bundle includes the engine library, compiler, headers, language bindings, and documentation — everything you need to integrate.
 >
-> **See it before you integrate:** the [demos](https://axiom-foundry.github.io/RuleDSL-SDK/demos/) show the engine running live, and `pip install ruledsl` adds the desktop **workbench** (`ruledsl-workbench`) — author rules interactively, read the engine's decision trace, and replay production `.axbc` bytecode on your desk. Pure Python; the engine itself still comes from the v1.0.2 bundle. **MCP early access:** `pip install "ruledsl[mcp]"` installs the current 1.2.0 Python package and MCP 0.2.0 surface. The [MCP quickstart](docs/mcp_quickstart.md) also keeps a checkout/PYTHONPATH route for development and source inspection.
+> **See it before you integrate:** the [demos](https://axiom-foundry.github.io/RuleDSL-SDK/demos/) show the engine running live, and `pip install ruledsl` adds the desktop **workbench** (`ruledsl-workbench`) — author rules interactively, read the engine's decision trace, and replay production `.axbc` bytecode on your desk. Pure Python; the engine itself still comes from the v1.0.3 bundle. **MCP early access:** `pip install "ruledsl[mcp]"` installs the current 1.2.0 Python package and MCP 0.2.0 surface. The [MCP quickstart](docs/mcp_quickstart.md) also keeps a checkout/PYTHONPATH route for development and source inspection.
 
 ## Quickstart
 
@@ -111,7 +111,9 @@ For the published DET corpus and scenarios, the shipped v1.0.2 Windows x86_64 an
 
 - Cross-platform comparison reports (Windows-x64 vs Linux-x64) — [`reports/determinism_compare_v1/2026-07-11/`](reports/determinism_compare_v1/2026-07-11/) — each `status: pass`, every hash byte-identical (e.g. [the DET-001 comparison](reports/determinism_compare_v1/2026-07-11/DET-001/windows-x64__linux-x64/comparison.json)). This set was produced by the **v1.0.2 engine** — the same binaries you can download and run — and its hashes are identical to the earlier published sets (`2026-06-21`, `2026-06-23`), which remain committed as history.
 - Each bundle ships the raw `output.bin`, inputs, options, and a `SHA256SUMS.txt` — recompute the hashes and compare the two platforms yourself.
-- Cross-machine (same-platform) reproduction — a fresh Windows-x64 desktop, running the shipped v1.0.2 binaries, reproduced the published DET-001/DET-003 golden hashes byte-for-byte: [`reports/cross_machine_replay_v1/2026-07-14/`](reports/cross_machine_replay_v1/2026-07-14/). One operator, two machines; broader multi-host and independent third-party reproduction remain open.
+- Cross-machine (same-platform) reproduction — a fresh Windows-x64 desktop, running the shipped v1.0.2 binaries, reproduced the published DET-001/DET-003 golden hashes byte-for-byte: [`reports/cross_machine_replay_v1/2026-07-14/`](reports/cross_machine_replay_v1/2026-07-14/). The December cross-machine runs below extend this July result.
+
+In December 2026 the v1.0.2 replay covered Intel and AMD x86_64 systems running Ubuntu, Debian, Fedora and native Windows. Across the two batches, 123 fresh processes produced 246 output files for two fixed cases. Every file matched its case's published reference. The paired Ubuntu and Debian containers shared the kernel of each Linux runner. [AMD runner record](https://github.com/axiom-foundry/RuleDSL-SDK/actions/runs/48758305661) · [Paired Linux and Windows run](https://github.com/axiom-foundry/RuleDSL-SDK/actions/runs/48761412559)
 
 The build contract rejects fast-math. The committed comparison reports and raw bundle files let readers recompute the published corpus results and inspect any hash divergence directly.
 
@@ -121,7 +123,7 @@ AI agents are getting real work in regulated flows. The question is never whethe
 
 - **Three tools, closed surface:** `list_rules` · `evaluate_case` · `engine_info`. There is deliberately no `decide`, no `write_rule`, no free-text compile — an agent can invoke decision logic, never alter it.
 - **Successful evaluations can leave replay evidence:** with `--decision-log` enabled, each successful `evaluate_case` writes a canonical decision record containing `rule_sha256`, `bytecode_sha256`, and `decision_hash`. The `decision_hash` covers only the canonical decision payload; there is no whole-record hash or hash chain. Failed calls return typed errors and write no decision record. This file is evidence for recomputation, not an audit ledger or system of record.
-- **Install today:** `pip install "ruledsl[mcp]"` installs Python package 1.2.0 and the MCP 0.2.0 surface. Setup, including Claude Desktop config and the developer/source checkout alternative: [docs/mcp_quickstart.md](docs/mcp_quickstart.md). The engine library still comes from the v1.0.2 release bundle.
+- **Install today:** `pip install "ruledsl[mcp]"` installs Python package 1.2.0 and the MCP 0.2.0 surface. Setup, including Claude Desktop config and the developer/source checkout alternative: [docs/mcp_quickstart.md](docs/mcp_quickstart.md). The engine library still comes from the v1.0.3 release bundle.
 
 Early access: the tool surface may still evolve before it joins the frozen compatibility contract.
 

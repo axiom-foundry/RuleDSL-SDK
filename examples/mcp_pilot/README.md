@@ -50,7 +50,7 @@ operand protects a later field access.
 ## Run the acceptance verifier
 
 Prerequisites: Python 3.10+, the RuleDSL Python package 1.2.0 with MCP 0.2.0,
-and the hash-verified engine v1.0.2 bundle for your platform. The engine binary
+and the hash-verified engine v1.0.3 bundle for your platform. The engine binary
 is separate from the Python package. Verify the bundle using its published
 `SHA256SUMS.txt` before using the library under `bin/`.
 
