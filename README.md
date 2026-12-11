@@ -1,7 +1,7 @@
 # RuleDSL SDK (C API)
 
 RuleDSL is infrastructure for **executable business policies**: a deterministic rule-evaluation engine embedded through a stable public C ABI design. See the [product overview and live demos](https://axiom-foundry.github.io/RuleDSL-SDK/).
-The published v1.0.3 packages matched all 270 reference outputs for two fixed test cases across 8 Intel and AMD x86_64 hosts. [Tested platforms and raw evidence](#v103-server-and-desktop-results)
+The published v1.0.3 packages matched all 276 reference outputs for two fixed test cases across 9 Intel and AMD x86_64 hosts. [Tested platforms and raw evidence](#v103-server-and-desktop-results)
 
 **Linux & Windows x86_64 · engine/binary bundle v1.0.3 · language implementation v0.9 (v1.0 = target spec) · Python package 1.2.0 · MCP package surface 0.2.0.**
 
@@ -109,7 +109,7 @@ your target hardware and workload.
 
 ### v1.0.3 server and desktop results
 
-The published Linux and Windows packages matched **270/270 reference outputs** across **8 x86_64 hosts**. Each of the 135 fresh processes ran the same two cases, one policy decision and one expected error. The decision matched its 60-byte reference and the error matched its 29-byte reference and status code.
+The published Linux and Windows packages matched **276/276 reference outputs** across **9 x86_64 hosts**. Each of the 138 fresh processes ran the same two cases, one policy decision and one expected error. The decision matched its 60-byte reference and the error matched its 29-byte reference and status code.
 
 | Processor | Operating system | Host | Allocations | Fresh processes | Matching outputs |
 | --- | --- | --- | ---: | ---: | ---: |
@@ -123,8 +123,9 @@ The published Linux and Windows packages matched **270/270 reference outputs** a
 | Intel Xeon Platinum 8488C | Ubuntu 24.04.5 LTS | AWS EC2 c7i-flex.large | 1 | 12 | 24/24 |
 | Intel Xeon Platinum 8573C | Debian 12 container | GitHub Actions | 1 | 12 | 24/24 |
 | Intel Xeon Platinum 8573C | Ubuntu 24.04.5 LTS container | GitHub Actions | 1 | 12 | 24/24 |
+| Intel Xeon Platinum 8573C | Windows Server 2022 | GitHub Actions | 1 | 3 | 6/6 |
 
-Each paired Linux allocation ran both containers on the same kernel. Linux processes covered English and Turkish locales, UTC and Istanbul time, with three repetitions per combination. Windows used three native processes. Each process also checked the three v1.0.3 corrections. The raw bytes, public reference inputs, original CI archives and offline verifier are in the [evidence bundle](reports/cross_machine_replay_v1/v1.0.3/). [GitHub Actions run](https://github.com/axiom-foundry/RuleDSL-SDK/actions/runs/48839585442)
+Each paired Linux allocation ran both containers on the same kernel. Linux processes covered English and Turkish locales, UTC and Istanbul time, with three repetitions per combination. Each Windows host ran three native processes. Each process also checked the three v1.0.3 corrections. Both captures include raw bytes, original CI archives and an offline verifier. [Original eight-host capture](reports/cross_machine_replay_v1/v1.0.3/) · [Intel Windows capture and combined results](reports/cross_machine_replay_v1/v1.0.3/windows-intel/)
 
 ### Earlier v1.0.2 results
 
