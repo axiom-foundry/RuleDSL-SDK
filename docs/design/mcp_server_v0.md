@@ -392,8 +392,8 @@ Supported keywords — a deliberately small JSON Schema subset:
 - CLI discovery helper: `ruledsl-mcp --print-example-rules` prints the
   shipped example rule-library path and exits — information only; `--rules`
   remains required and explicit (§2.2 discipline applies to paths too).
-- Quickstart (setup, Claude Desktop config, e2e smoke client):
-  `docs/mcp_quickstart.md`.
+- [First run](../mcp_quickstart.md) and [server reference](../mcp_reference.md)
+  for manual setup, client configuration and the end-to-end smoke test.
 - **Experimental status:** the MCP server is explicitly EXPERIMENTAL in
   v0. It is not part of the release contract surface, carries no ABI or
   compatibility promise, and may change or be withdrawn without a major

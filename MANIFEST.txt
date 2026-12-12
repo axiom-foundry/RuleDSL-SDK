@@ -108,6 +108,7 @@ docs/language/status_v1_0.md
 docs/language/string_lexing_v1_0.md
 docs/legal/README.md
 docs/mcp_quickstart.md
+docs/mcp_reference.md
 docs/migration_and_lockin_model.md
 docs/ownership_contract.md
 docs/product_brief.md
@@ -159,6 +160,9 @@ examples/mcp_pilot/acceptance_cases.json
 examples/mcp_pilot/rules/manifest.json
 examples/mcp_pilot/rules/purchase_approval.ruledsl.txt
 examples/mcp_pilot/verify_pilot.py
+examples/mcp_usd/demo.py
+examples/mcp_usd/rules/manifest.json
+examples/mcp_usd/rules/purchase_approval.ruledsl.txt
 include/axiom/export.h
 include/axiom/ruledsl_c.h
 include/axiom/version.h
@@ -175,6 +179,11 @@ site/assets/ruledsl-workbench-demo.mp4
 site/demos/index.html
 site/index.html
 site/language/index.html
+site/mcp/demo.css
+site/mcp/demo.js
+site/mcp/index.html
+site/mcp/mark.svg
+site/mcp/records.json
 site/qualification/index.html
 site/qualification/ruledsl-v1.1.0-platforms.png
 site/qualification/ruledsl-v1.1.1-platforms.png
@@ -185,6 +194,7 @@ tests/mcp/test_cli.py
 tests/mcp/test_handlers.py
 tests/mcp/test_library.py
 tests/mcp/test_pilot_pack.py
+tests/mcp/test_usd_demo.py
 tests/mcp/test_validate.py
 tests/mcp/test_wire_parity.py
 tests/test_workbench.py

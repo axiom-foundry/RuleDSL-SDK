@@ -1,0 +1,142 @@
+{
+  "limit": {
+    "fields": {
+      "amount_minor": 500000,
+      "currency": "USD",
+      "supplier_status": "approved",
+      "budget_available": true,
+      "manual_review_required": false
+    },
+    "rule_id": "purchase_approval",
+    "rule_sha256": "e091ee234b92821aecae25146f1404f63ab63bd6c90a24ae2f46b133b0eb3a09",
+    "bytecode_sha256": "766a38d9b2215e8218df58161c3b77241060104001678ec8b6c72a42550cd5a0",
+    "decision": {
+      "matched": true,
+      "action_type": 0,
+      "rule_name": "allow_pilot_purchase",
+      "amount": 0.0,
+      "currency": null,
+      "window_count": 0.0,
+      "window_unit": null,
+      "outputs": {
+        "reason": "pilot_conditions_met",
+        "route": "straight_through"
+      }
+    },
+    "decision_hash": "102c01e64b6b520ae47f2c068ca897b53feca1506c694e84c76f659a9ac93f0b",
+    "now_utc_ms": 1700000000000,
+    "engine_version": "1.1.1"
+  },
+  "cent": {
+    "fields": {
+      "amount_minor": 500001,
+      "currency": "USD",
+      "supplier_status": "approved",
+      "budget_available": true,
+      "manual_review_required": false
+    },
+    "rule_id": "purchase_approval",
+    "rule_sha256": "e091ee234b92821aecae25146f1404f63ab63bd6c90a24ae2f46b133b0eb3a09",
+    "bytecode_sha256": "766a38d9b2215e8218df58161c3b77241060104001678ec8b6c72a42550cd5a0",
+    "decision": {
+      "matched": true,
+      "action_type": 2,
+      "rule_name": "review_above_pilot_limit",
+      "amount": 0.0,
+      "currency": null,
+      "window_count": 0.0,
+      "window_unit": null,
+      "outputs": {
+        "reason": "amount_above_pilot_limit",
+        "route": "human_review"
+      }
+    },
+    "decision_hash": "a7b8103614547a3bb73caacd7feb5f0a6d5197b65b3c3f557ddc00787f0006f1",
+    "now_utc_ms": 1700000000000,
+    "engine_version": "1.1.1"
+  },
+  "blocked": {
+    "fields": {
+      "amount_minor": 500000,
+      "currency": "USD",
+      "supplier_status": "blocked",
+      "budget_available": true,
+      "manual_review_required": false
+    },
+    "rule_id": "purchase_approval",
+    "rule_sha256": "e091ee234b92821aecae25146f1404f63ab63bd6c90a24ae2f46b133b0eb3a09",
+    "bytecode_sha256": "766a38d9b2215e8218df58161c3b77241060104001678ec8b6c72a42550cd5a0",
+    "decision": {
+      "matched": true,
+      "action_type": 1,
+      "rule_name": "decline_blocked_supplier",
+      "amount": 0.0,
+      "currency": null,
+      "window_count": 0.0,
+      "window_unit": null,
+      "outputs": {
+        "reason": "supplier_blocked",
+        "route": "procurement_reject"
+      }
+    },
+    "decision_hash": "71df7efbef42894086465a55fd3872bb1fe68a2668838a98f6ae080f10d21568",
+    "now_utc_ms": 1700000000000,
+    "engine_version": "1.1.1"
+  },
+  "budget": {
+    "fields": {
+      "amount_minor": 500000,
+      "currency": "USD",
+      "supplier_status": "approved",
+      "budget_available": false,
+      "manual_review_required": false
+    },
+    "rule_id": "purchase_approval",
+    "rule_sha256": "e091ee234b92821aecae25146f1404f63ab63bd6c90a24ae2f46b133b0eb3a09",
+    "bytecode_sha256": "766a38d9b2215e8218df58161c3b77241060104001678ec8b6c72a42550cd5a0",
+    "decision": {
+      "matched": true,
+      "action_type": 2,
+      "rule_name": "review_no_budget",
+      "amount": 0.0,
+      "currency": null,
+      "window_count": 0.0,
+      "window_unit": null,
+      "outputs": {
+        "reason": "budget_unavailable",
+        "route": "human_review"
+      }
+    },
+    "decision_hash": "3cd19af7126eb97b91db4e11e257903b467c8c888e0c1e459e65ae9ae3e4e739",
+    "now_utc_ms": 1700000000000,
+    "engine_version": "1.1.1"
+  },
+  "new": {
+    "fields": {
+      "amount_minor": 500000,
+      "currency": "USD",
+      "supplier_status": "new",
+      "budget_available": true,
+      "manual_review_required": false
+    },
+    "rule_id": "purchase_approval",
+    "rule_sha256": "e091ee234b92821aecae25146f1404f63ab63bd6c90a24ae2f46b133b0eb3a09",
+    "bytecode_sha256": "766a38d9b2215e8218df58161c3b77241060104001678ec8b6c72a42550cd5a0",
+    "decision": {
+      "matched": true,
+      "action_type": 2,
+      "rule_name": "review_new_supplier",
+      "amount": 0.0,
+      "currency": null,
+      "window_count": 0.0,
+      "window_unit": null,
+      "outputs": {
+        "reason": "supplier_new",
+        "route": "human_review"
+      }
+    },
+    "decision_hash": "fdafe5c8726ee69a30f4218a764e70c6fc46a877969a082f6a993c41c2c87ca3",
+    "now_utc_ms": 1700000000000,
+    "engine_version": "1.1.1"
+  }
+}
