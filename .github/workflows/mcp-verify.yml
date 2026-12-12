@@ -104,7 +104,7 @@ jobs:
           python Tools/mcp_demo/smoke_client.py \
             --engine-lib "$ENGINE_LIB" \
             --wrapper "$GITHUB_WORKSPACE/bindings/python" | tee smoke.out
-          # Pin to the published golden hash (docs/mcp_quickstart.md section 4).
+          # Pin to the published golden hash (docs/mcp_reference.md section 4).
           # This hash covers the DECISION PAYLOAD only, so it deliberately
           # survives changes to the request contract (manifest v2, isError,
           # explicit schemas). If it ever moves, the decision path itself
@@ -144,3 +144,42 @@ jobs:
           # Full pip path, from a neutral cwd: no checkout, no --wrapper, no --rules.
           (cd "$RUNNER_TEMP" && python -m ruledsl_mcp.smoke --engine-lib "$ENGINE_LIB") | tee smoke_pip.out
           grep -q "decision_hash=e1e99393ea54ee315439861eacb0de7cbfb9410bfb99627f03f7121fb3f921cd" smoke_pip.out
+
+  quickstart:
+    name: MCP one-cent demo (${{ matrix.os }})
+    runs-on: ${{ matrix.os }}
+    permissions:
+      contents: read
+    timeout-minutes: 10
+    strategy:
+      fail-fast: false
+      matrix:
+        os: [ubuntu-24.04, windows-2022]
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+      # Exercise the same three lines as docs/mcp_quickstart.md against PyPI
+      # and the published native release. The demo compares all five full
+      # MCP results and all five log records with the data used by the page.
+      - name: Run the Linux quickstart
+        if: runner.os == 'Linux'
+        run: |
+          python3 -m venv .venv
+          .venv/bin/python -m pip install "ruledsl[mcp]==1.2.1" -c Tools/ci/constraints-mcp-2.0.0.txt
+          .venv/bin/python examples/mcp_usd/demo.py
+          .venv/bin/python tests/mcp/test_usd_demo.py
+      - name: Run the Windows quickstart
+        if: runner.os == 'Windows'
+        shell: pwsh
+        run: |
+          python -m venv .venv
+          if ($LASTEXITCODE) { exit $LASTEXITCODE }
+          .\.venv\Scripts\python.exe -m pip install "ruledsl[mcp]==1.2.1" -c Tools/ci/constraints-mcp-2.0.0.txt
+          if ($LASTEXITCODE) { exit $LASTEXITCODE }
+          .\.venv\Scripts\python.exe examples/mcp_usd/demo.py
+          if ($LASTEXITCODE) { exit $LASTEXITCODE }
+          .\.venv\Scripts\python.exe tests/mcp/test_usd_demo.py

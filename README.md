@@ -153,11 +153,15 @@ The build contract rejects fast-math. The committed comparison reports and raw b
 
 ## AI agents (MCP) — early access
 
+**[Explore the one-cent demo](https://axiom-foundry.github.io/RuleDSL-SDK/mcp/)** · [Run it on Windows or Linux](docs/mcp_quickstart.md)
+
+Compare five recorded purchase decisions in your browser, then run the same requests through your own local MCP server.
+
 AI agents are getting real work in regulated flows. The question is never whether the model is smart — it's whether the decision can be **replayed**. RuleDSL's answer ships as the MCP 0.2.0 early-access server: **the agent invokes; the engine decides.** The agent still chooses a declared rule and extracts the fields; a wrong rule or wrong field extraction is outside the engine's determinism guarantee.
 
 - **Three tools, closed surface:** `list_rules` · `evaluate_case` · `engine_info`. There is deliberately no `decide`, no `write_rule`, no free-text compile — an agent can invoke decision logic, never alter it.
 - **Successful evaluations can leave replay evidence:** with `--decision-log` enabled, each successful `evaluate_case` writes a canonical decision record containing `rule_sha256`, `bytecode_sha256`, and `decision_hash`. The `decision_hash` covers only the canonical decision payload; there is no whole-record hash or hash chain. Failed calls return typed errors and write no decision record. This file is evidence for recomputation, not an audit ledger or system of record.
-- **Install today:** `pip install "ruledsl[mcp]"` installs Python package 1.2.1 and the MCP 0.2.0 surface. Setup, including Claude Desktop config and the developer/source checkout alternative: [docs/mcp_quickstart.md](docs/mcp_quickstart.md). The engine library still comes from the v1.1.1 release bundle.
+- **Install today:** `pip install "ruledsl[mcp]"` installs Python package 1.2.1 and the MCP 0.2.0 surface. See the [server reference](docs/mcp_reference.md) for client configuration and source setup. The engine library still comes from the v1.1.1 release bundle.
 
 Early access: the tool surface may still evolve before it joins the frozen compatibility contract.
 
@@ -191,7 +195,7 @@ Not a C developer? Use the ready-made wrappers:
 | Language | Location | Dependencies |
 |----------|----------|-------------|
 | Python 3.7+ | [`bindings/python/`](bindings/python/README.md) or `pip install ruledsl` | separate engine `.dll`/`.so`; the binding uses stdlib `ctypes`; the Workbench also requires Tk |
-| Python 3.10+ | [`pip install "ruledsl[mcp]"`](docs/mcp_quickstart.md) for the published 1.2.1 package; checkout/PYTHONPATH remains a developer/source alternative | separate engine `.dll`/`.so` plus the official `mcp` SDK; the range is `>=2.0,<3`, and CI verifies every version it claims (today: `2.0.0`, the only 2.x release, with its transitive closure pinned). 3.10 is that SDK's floor, not ours |
+| Python 3.10+ | [`pip install "ruledsl[mcp]"`](docs/mcp_quickstart.md) for the published 1.2.1 package; [source setup](docs/mcp_reference.md) is also available | separate engine `.dll`/`.so` plus the official `mcp` SDK; the range is `>=2.0,<3`, and CI verifies every version it claims (today: `2.0.0`, the only 2.x release, with its transitive closure pinned). 3.10 is that SDK's floor, not ours |
 | C# (.NET 6+) | [`bindings/csharp/`](bindings/csharp/README.md) | separate engine `.dll`/`.so`; the wrapper uses P/Invoke. CI builds **and runs** the suite on `net6.0` and `net8.0` |
 
 The [`ruledsl`](https://pypi.org/project/ruledsl/) package on PyPI carries the
@@ -212,7 +216,7 @@ ruledsl-workbench --dll path/to/bundle/bin/ruledsl_capi.dll
 | Error handling | [`docs/errors.md`](docs/errors.md) |
 | Troubleshooting | [`docs/troubleshooting.md`](docs/troubleshooting.md) |
 | Integration snippets | [`docs/integration_snippets.md`](docs/integration_snippets.md) |
-| MCP server quickstart (early access) | [`docs/mcp_quickstart.md`](docs/mcp_quickstart.md) |
+| MCP server (early access) | [Quickstart](docs/mcp_quickstart.md) · [Reference](docs/mcp_reference.md) |
 | Purchase-approval MCP shadow pilot | [`examples/mcp_pilot/`](examples/mcp_pilot/) |
 | MCP design contract | [`docs/design/mcp_server_v0.md`](docs/design/mcp_server_v0.md) |
 

@@ -1,0 +1,67 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>One cent, two decisions · RuleDSL MCP demo</title>
+  <meta name="description" content="Explore five recorded RuleDSL purchase decisions. Change one condition, see the matching rule, then run the same requests through MCP on your computer.">
+  <meta property="og:title" content="Can one cent change a purchase decision?">
+  <meta property="og:description" content="See what RuleDSL returned at $5,000.00 and $5,000.01. Explore the recorded MCP results without installing anything.">
+  <meta property="og:url" content="https://axiom-foundry.github.io/RuleDSL-SDK/mcp/">
+  <meta property="og:image" content="https://axiom-foundry.github.io/RuleDSL-SDK/assets/og-banner.png">
+  <link rel="icon" href="mark.svg">
+  <link rel="stylesheet" href="demo.css">
+  <script src="demo.js" defer></script>
+</head>
+<body>
+  <header>
+    <div class="wrap">
+      <a href="../" class="brand"><img alt="" src="mark.svg" width="38" height="38">RuleDSL</a>
+      <span class="subtitle">MCP demo</span>
+      <a class="local" href="https://github.com/axiom-foundry/RuleDSL-SDK/blob/main/docs/mcp_quickstart.md#run-it-locally">Run locally <span aria-hidden="true">↗</span></a>
+    </div>
+  </header>
+  <main class="wrap">
+    <h1>Can one cent change a decision?</h1>
+    <p class="intro">Compare five recorded MCP decisions. Pick one change below.</p>
+    <section class="request" aria-label="Example purchase">
+      <div>
+        <h2>Purchase request</h2>
+        <p>Can we buy a <strong>$5,000.00 printer</strong> from an approved supplier? We have the budget. No manual check is required.</p>
+      </div>
+      <div id="choices" role="group" aria-label="Choose a change" hidden>
+        <button type="button" data-case="cent" aria-pressed="true">Add 1¢</button>
+        <button type="button" data-case="blocked" aria-pressed="false">Blocked supplier</button>
+        <button type="button" data-case="budget" aria-pressed="false">No budget</button>
+        <button type="button" data-case="new" aria-pressed="false">New supplier</button>
+      </div>
+    </section>
+    <p id="fallback">At $5,000.00 the policy returned <b>ALLOW</b>. At $5,000.01 it returned <b>REVIEW</b>. <a href="records.json">See all five records</a>.</p>
+    <section id="cards" aria-label="Purchase decisions" hidden>
+      <article id="baseline"></article>
+      <article id="comparison" aria-live="polite" aria-atomic="true"></article>
+    </section>
+    <template id="result">
+      <div class="row"><h2></h2><strong class="badge"></strong></div>
+      <p class="price"></p>
+      <ul class="facts"></ul>
+      <p class="reason"></p>
+      <details>
+        <summary><code></code><span>View record</span></summary>
+        <pre tabindex="0" aria-label="Recorded MCP response"></pre>
+      </details>
+    </template>
+    <aside>
+      <div>
+        <h2>Try the same five requests on your computer</h2>
+        <p>Run the actual MCP server on Windows or Linux. No AI account required.</p>
+      </div>
+      <a class="guide" href="https://github.com/axiom-foundry/RuleDSL-SDK/blob/main/docs/mcp_quickstart.md#run-it-locally">Open quickstart <span aria-hidden="true">→</span></a>
+    </aside>
+    <footer>
+      <p>RuleDSL v1.1.1 · MCP early access · Sample data only. This preview makes no AI calls and places no orders.</p>
+      <p><a href="https://github.com/axiom-foundry/RuleDSL-SDK/blob/main/examples/mcp_usd/rules/purchase_approval.ruledsl.txt">Purchase policy</a> · <a href="records.json">All records</a></p>
+    </footer>
+  </main>
+</body>
+</html>
