@@ -153,17 +153,19 @@ The build contract rejects fast-math. The committed comparison reports and raw b
 
 ## AI agents (MCP) — early access
 
-**[Explore the one-cent demo](https://axiom-foundry.github.io/RuleDSL-SDK/mcp/)** · [Run it on Windows or Linux](docs/mcp_quickstart.md)
+**[Explore five recorded decisions in the one-cent demo](https://axiom-foundry.github.io/RuleDSL-SDK/mcp/)** · [Run it on Windows or Linux](docs/mcp_quickstart.md)
 
-Compare five recorded purchase decisions in your browser, then run the same requests through your own local MCP server.
+### If AI can write the rules, why use RuleDSL?
 
-AI agents are getting real work in regulated flows. The question is never whether the model is smart — it's whether the decision can be **replayed**. RuleDSL's answer ships as the MCP 0.2.0 early-access server: **the agent invokes; the engine decides.** The agent still chooses a declared rule and extracts the fields; a wrong rule or wrong field extraction is outside the engine's determinism guarantee.
+**Your AI model can change. Your approved decision logic can stay the same.**
 
-- **Three tools, closed surface:** `list_rules` · `evaluate_case` · `engine_info`. There is deliberately no `decide`, no `write_rule`, no free-text compile — an agent can invoke decision logic, never alter it.
-- **Successful evaluations can leave replay evidence:** with `--decision-log` enabled, each successful `evaluate_case` writes a canonical decision record containing `rule_sha256`, `bytecode_sha256`, and `decision_hash`. The `decision_hash` covers only the canonical decision payload; there is no whole-record hash or hash chain. Failed calls return typed errors and write no decision record. This file is evidence for recomputation, not an audit ledger or system of record.
-- **Install today:** `pip install "ruledsl[mcp]"` installs Python package 1.2.1 and the MCP 0.2.0 surface. See the [server reference](docs/mcp_reference.md) for client configuration and source setup. The engine library still comes from the v1.1.1 release bundle.
+AI can draft a rule. Your team approves the version RuleDSL runs. Six months later, you can [replay the decision](docs/mcp_reference.md#9-replay-a-decision-without-an-ai-model) without calling the model again. Use the same engine, compiled rule, inputs and evaluation settings to reproduce the result.
 
-Early access: the tool surface may still evolve before it joins the frozen compatibility contract.
+- **Agent access.** The MCP server exposes `list_rules`, `evaluate_case` and `engine_info`. An agent can run a listed rule but cannot edit it through this server. Your application still needs to check the agent’s choice of rule and input fields.
+- **Decision records.** The server logs each successful evaluation to the file you specify with `--decision-log`. Failed calls return typed errors and write no record. See [what the log captures and omits](docs/mcp_reference.md#8-what-the-decision-log-is-and-is-not).
+- **Setup.** `pip install "ruledsl[mcp]"` installs Python package 1.2.1 with MCP 0.2.0. The engine library comes separately from the v1.1.1 bundle. See the [server reference](docs/mcp_reference.md) for manual setup.
+
+The early-access MCP interface may change independently of engine releases.
 
 ## Why RuleDSL (vs other rule engines)
 
