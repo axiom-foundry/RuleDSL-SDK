@@ -7,7 +7,8 @@ and separate settings. The [purchase pilot](../examples/mcp_pilot/README.md) use
 
 [Install](#1-prerequisites) · [Start a server](#2-running-the-server) ·
 [Connect a client](#3-claude-desktop-configuration) · [Test the connection](#5-e2e-smoke-client) ·
-[Troubleshoot](#6-troubleshooting) · [Rule inputs](#7-declaring-a-rules-input-schema)
+[Troubleshoot](#6-troubleshooting) · [Rule inputs](#7-declaring-a-rules-input-schema) ·
+[Replay a decision](#9-replay-a-decision-without-an-ai-model)
 
 Status: **EXPERIMENTAL** — not part of the release contract surface; no
 ABI or compatibility promise; may change or be withdrawn without a major
@@ -402,3 +403,30 @@ request id, principal or tenant, no hash over the whole record and no chain
 between records, no entry for failed calls, no PII redaction, and no size or
 rotation limit. Treat the file as evidence *of a decision*, not as a system
 of record. See `docs/design/mcp_server_v0.md` §4.1.
+
+---
+
+## 9. Replay a decision without an AI model
+
+Suppose your spending limit has changed. Why did the original $5,000.01
+printer request go to review? For this approved supplier, the price exceeded
+the [original limit](../examples/mcp_usd/rules/purchase_approval.ruledsl.txt)
+of 500,000 cents by one cent. The [saved record](../site/mcp/records.json)
+shows `amount_minor` of `500001` and the matching rule, `review_above_pilot_limit`.
+
+1. **Save what you ran.** Keep the successful decision record, the rule files
+   and their manifest, the engine binary, the Python and MCP packages and the
+   evaluation settings. A hash alone cannot restore a rule.
+2. **Restore the original policy.** Start the same server version with the
+   original rule library and matching engine and ABI. Write to a separate log.
+   The server compiles the rules at startup.
+3. **Replay the request.** Call `evaluate_case` with the recorded `rule_id`,
+   `fields` and `now_utc_ms`. Compare the complete returned record with the
+   original, including `rule_sha256`, `bytecode_sha256` and the decision.
+   The `decision_hash` covers only the decision payload.
+
+The [local demo](mcp_quickstart.md#run-it-locally) checks all five saved
+records without an AI account. A match confirms what the engine returned for
+those inputs. Check separately that the agent chose the right rule and extracted
+the intended values. See the [determinism contract](contracts/determinism_contract_v1_0.md)
+for supported platforms and evaluation conditions.
