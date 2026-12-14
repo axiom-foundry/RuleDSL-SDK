@@ -3,10 +3,11 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>One cent, two decisions · RuleDSL MCP demo</title>
-  <meta name="description" content="Explore five recorded RuleDSL purchase decisions. Change one condition, see the matching rule, then run the same requests through MCP on your computer.">
-  <meta property="og:title" content="Can one cent change a purchase decision?">
-  <meta property="og:description" content="See what RuleDSL returned at $5,000.00 and $5,000.01. Explore the recorded MCP results without installing anything.">
+  <title>AI asks via MCP. Your rules decide. · RuleDSL</title>
+  <meta name="description" content="Compare the same printer purchase at $5,000.00 and $5,000.01. See the rule behind each recorded decision and replay the requests locally.">
+  <link rel="canonical" href="https://ruledsl.com/mcp/">
+  <meta property="og:title" content="AI asks via MCP. Your rules decide.">
+  <meta property="og:description" content="RuleDSL returned ALLOW at $5,000.00 and REVIEW at $5,000.01. Compare the recorded MCP decisions, inspect the rules and replay the example locally.">
   <meta property="og:url" content="https://ruledsl.com/mcp/">
   <meta property="og:image" content="https://ruledsl.com/assets/og-banner.png">
   <link rel="icon" href="mark.svg">
@@ -17,27 +18,33 @@
   <header>
     <div class="wrap">
       <a href="../" class="brand"><img alt="" src="mark.svg" width="38" height="38">RuleDSL</a>
-      <span class="subtitle">MCP demo</span>
-      <a class="local" href="https://github.com/axiom-foundry/RuleDSL-SDK/blob/main/docs/mcp_quickstart.md#run-it-locally">Run locally <span aria-hidden="true">↗</span></a>
+      <span class="subtitle">Purchase approval pilot</span>
+      <span class="versions">Engine 1.1.1 <span aria-hidden="true">/</span> MCP 0.2.0</span>
+      <span class="locale">EN · USD</span>
     </div>
   </header>
   <main class="wrap">
-    <h1>Can one cent change a decision?</h1>
-    <p class="intro">Compare five recorded MCP decisions. Pick one change below.</p>
-    <section class="request" aria-label="Example purchase">
-      <div>
-        <h2>Purchase request</h2>
-        <p>Can we buy a <strong>$5,000.00 printer</strong> from an approved supplier? We have the budget. No manual check is required.</p>
-      </div>
+    <div class="intro">
+      <h1>AI asks via <em>MCP.</em> Your rules decide.</h1>
       <div id="choices" role="group" aria-label="Choose a change" hidden>
-        <button type="button" data-case="cent" aria-pressed="true">Add 1¢</button>
+        <button type="button" data-case="cent" aria-pressed="true">1 cent</button>
         <button type="button" data-case="blocked" aria-pressed="false">Blocked supplier</button>
         <button type="button" data-case="budget" aria-pressed="false">No budget</button>
         <button type="button" data-case="new" aria-pressed="false">New supplier</button>
       </div>
+    </div>
+    <section class="request" aria-labelledby="request-title">
+      <div>
+        <h2 id="request-title">Purchase request</h2>
+        <p id="request">Can we buy a $5,000.00 printer from our approved supplier? We have the budget and no separate manual check is requested. <span id="question">What if the price goes up by one cent to $5,000.01?</span></p>
+      </div>
+      <div class="ask" hidden>
+        <button type="button" id="ask" aria-haspopup="dialog" aria-describedby="ask-note">Ask Codex <span aria-hidden="true">↗</span></button>
+        <small id="ask-note">View and copy the prompt</small>
+      </div>
     </section>
     <p id="fallback">At $5,000.00 the policy returned <b>ALLOW</b>. At $5,000.01 it returned <b>REVIEW</b>. <a href="records.json">See all five records</a>.</p>
-    <section id="cards" aria-label="Purchase decisions" hidden>
+    <section id="cards" aria-label="Recorded purchase decisions" hidden>
       <article id="baseline"></article>
       <article id="comparison" aria-live="polite" aria-atomic="true"></article>
     </section>
@@ -47,21 +54,37 @@
       <ul class="facts"></ul>
       <p class="reason"></p>
       <details>
-        <summary><code></code><span>View record</span></summary>
+        <summary>
+          <span class="identity"><code></code><small class="digest"></small></span>
+          <span class="view">View record</span>
+        </summary>
         <pre tabindex="0" aria-label="Recorded MCP response"></pre>
       </details>
     </template>
     <aside>
       <div>
-        <h2>Try the same five requests on your computer</h2>
-        <p>Run the actual MCP server on Windows or Linux. No AI account required.</p>
+        <h2 id="replay-note">Replay the five purchase decisions locally</h2>
+        <p>Recorded MCP results · Open the guide to run the same requests on Windows or Linux.</p>
       </div>
-      <a class="guide" href="https://github.com/axiom-foundry/RuleDSL-SDK/blob/main/docs/mcp_quickstart.md#run-it-locally">Open quickstart <span aria-hidden="true">→</span></a>
+      <a class="guide" href="https://github.com/axiom-foundry/RuleDSL-SDK/blob/main/docs/mcp_quickstart.md#run-it-locally" target="_blank" rel="noopener" aria-label="Replay locally · open the setup guide in a new tab">Replay locally <span aria-hidden="true">↗</span></a>
     </aside>
     <footer>
-      <p>RuleDSL v1.1.1 · MCP early access · Sample data only. This preview makes no AI calls and places no orders.</p>
-      <p><a href="https://github.com/axiom-foundry/RuleDSL-SDK/blob/main/examples/mcp_usd/rules/purchase_approval.ruledsl.txt">Purchase policy</a> · <a href="records.json">All records</a></p>
+      <p>Sample data only. This preview makes no AI calls and places no orders.</p>
+      <p>MCP early access · <a href="https://github.com/axiom-foundry/RuleDSL-SDK/blob/main/examples/mcp_usd/rules/purchase_approval.ruledsl.txt" target="_blank" rel="noopener">Purchase policy</a> · <a href="records.json" target="_blank" rel="noopener">All five records</a></p>
     </footer>
   </main>
+  <dialog id="prompt" aria-labelledby="prompt-title">
+    <form method="dialog">
+      <button type="submit" aria-label="Close" class="dismiss">×</button>
+    </form>
+    <h2 id="prompt-title">Ask Codex</h2>
+    <p>Copy this example into Codex with the <code>ruledsl_usd</code> MCP server configured. Codex runs the requests in your own setup.</p>
+    <textarea readonly aria-label="Prompt for the selected comparison" rows="9"></textarea>
+    <div class="row">
+      <a href="https://github.com/axiom-foundry/RuleDSL-SDK/blob/main/docs/mcp_quickstart.md#try-it-with-your-ai-assistant" target="_blank" rel="noopener">MCP setup guide ↗</a>
+      <button type="button" id="copy">Copy prompt</button>
+    </div>
+    <p role="status"></p>
+  </dialog>
 </body>
 </html>
