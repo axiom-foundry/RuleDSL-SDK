@@ -165,7 +165,7 @@ AI can draft a rule. Your team approves the version RuleDSL runs. Six months lat
 - **Decision records.** The server logs each successful evaluation to the file you specify with `--decision-log`. Failed calls return typed errors and write no record. See [what the log captures and omits](docs/mcp_reference.md#8-what-the-decision-log-is-and-is-not).
 - **Setup.** `pip install "ruledsl[mcp]"` installs Python package 1.2.1 with MCP 0.2.0. The engine library comes separately from the v1.1.1 bundle. See the [server reference](docs/mcp_reference.md) for manual setup.
 
-The experimental MCP interface may change independently of engine releases.
+The early-access MCP interface may change independently of engine releases.
 
 ## Why RuleDSL (vs other rule engines)
 
