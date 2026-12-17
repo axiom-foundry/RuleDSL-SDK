@@ -32,7 +32,7 @@
         }
 
         * { box-sizing: border-box; }
-        html { scroll-behavior: smooth; scroll-padding-top: 24px; }
+        html { scroll-behavior: smooth; scroll-padding-top: max(69px, 4.5rem); }
         body {
             margin: 0;
             font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", system-ui, sans-serif;
@@ -63,7 +63,13 @@
         }
         .skip-link:focus { top: 12px; }
 
-        nav { border-bottom: 1px solid var(--border); background: rgba(15, 17, 23, 0.98); }
+        nav {
+            position: sticky;
+            top: 0;
+            z-index: 5;
+            border-bottom: 1px solid var(--border);
+            background: var(--bg);
+        }
         .nav-shell {
             min-height: 68px;
             display: flex;
@@ -388,7 +394,14 @@
         footer p { margin: 0; }
 
         @media (max-width: 940px) {
-            .nav-shell { align-items: flex-start; flex-direction: column; }
+            /* Leave space for the logo and wrapped links when following a fragment. */
+            html { scroll-padding-top: 7.25rem; }
+            .nav-shell {
+                align-items: flex-start;
+                flex-direction: column;
+                row-gap: 0.5rem;
+                padding-block: 0.625rem;
+            }
             .nav-links { justify-content: flex-start; }
             .cards-3 { grid-template-columns: repeat(2, minmax(0, 1fr)); }
             .steps { grid-template-columns: repeat(2, minmax(0, 1fr)); }
@@ -410,6 +423,9 @@
             .source-grid, .steps, .evidence-links { grid-template-columns: 1fr; }
             .problem-flow, .card, .developer-card, .boundary-card { padding: 20px; }
             pre { padding: 18px; font-size: 0.8rem; }
+        }
+        @media (max-width: 380px) {
+            html { scroll-padding-top: 9rem; }
         }
         @media (prefers-reduced-motion: reduce) {
             html { scroll-behavior: auto; }
