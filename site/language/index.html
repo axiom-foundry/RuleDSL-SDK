@@ -49,13 +49,6 @@
             justify-content: space-between;
             align-items: center;
         }
-        .logo {
-            font-size: 1.25rem;
-            font-weight: 700;
-            color: var(--accent);
-            text-decoration: none;
-        }
-        .logo span { color: var(--muted); font-weight: 400; }
         nav a {
             color: var(--muted);
             text-decoration: none;
@@ -241,12 +234,18 @@
             .card-grid { grid-template-columns: 1fr; }
         }
     </style>
+  <link rel="icon" type="image/x-icon" sizes="16x16 32x32 48x48" href="../favicon.ico">
+  <link rel="icon" type="image/png" sizes="48x48" href="../assets/favicon-48.png">
+  <link rel="icon" type="image/svg+xml" sizes="any" href="../assets/icon.svg">
+  <link rel="apple-touch-icon" sizes="180x180" href="../apple-touch-icon.png">
+  <link rel="manifest" href="../site.webmanifest">
+  <link rel="stylesheet" href="../assets/brand.css">
 </head>
 <body>
 
 <nav>
     <div class="container">
-        <a href="../" class="logo">RuleDSL <span>Language</span></a>
+        <a href="../" class="rule-brand"><img src="../assets/nib.svg" width="32" height="32" alt="">RuleDSL <span class="section-name">Language</span></a>
         <div>
             <a href="#structure">Structure</a>
             <a href="#expressions">Expressions</a>
