@@ -16,10 +16,23 @@
   <rect width="1200" height="630" fill="#0f1117"/>
   <rect width="1200" height="630" fill="url(#accentGlow)"/>
   <rect width="1200" height="630" fill="url(#tealGlow)"/>
-  <rect x="96" y="96" width="6" height="438" rx="3" fill="#7f9cff"/>
+  <rect x="96" y="96" width="6" height="438" rx="3" fill="#02aea6"/>
 
   <g font-family="Segoe UI, Arial, sans-serif">
-    <text x="132" y="166" fill="#7f9cff" font-size="52" font-weight="700" letter-spacing="-1">RuleDSL</text>
+    <g transform="translate(125 119) scale(0.071)"><defs>
+  <linearGradient id="rule-ink" gradientUnits="userSpaceOnUse" x1="0" y1="0" x2="800" y2="0">
+    <stop offset="0.5" stop-color="#02AEA6"/>
+    <stop offset="0.5" stop-color="#79E3D5"/>
+  </linearGradient>
+</defs>
+<g fill="url(#rule-ink)">
+  <path d="M234 13H566V66H234Z"/>
+  <path fill-rule="evenodd" d="M 272 87 L 272 104 C 272 189 204 263 93 344 C 155 484 253 607 390 787 L 390 454.767 A 42 42 0 1 1 410 454.767 L 410 787 C 547 607 645 484 707 344 C 596 263 528 189 528 104 L 528 87 Z
+    M 341 244 H 324 C 279 244 247 269 247 311 V 340 C 247 374 235 392 205 397 V 423 C 235 428 247 446 247 480 V 509 C 247 551 279 576 324 576 H 341 V 545 C 315 541 301 525 301 498 V 470 C 301 439 284 418 252 410 C 284 402 301 381 301 350 V 322 C 301 295 315 279 341 275 Z
+    M 459 244 H 476 C 521 244 553 269 553 311 V 340 C 553 374 565 392 595 397 V 423 C 565 428 553 446 553 480 V 509 C 553 551 521 576 476 576 H 459 V 545 C 485 541 499 525 499 498 V 470 C 499 439 516 418 548 410 C 516 402 499 381 499 350 V 322 C 499 295 485 279 459 275 Z"/>
+</g>
+</g>
+    <text x="190" y="166" fill="#eef0f6" font-size="52" font-weight="700" letter-spacing="-1">RuleDSL</text>
     <text x="132" y="305" fill="#eef0f6" font-size="78" font-weight="700" letter-spacing="-2.4">Executable Business</text>
     <text x="132" y="397" fill="#eef0f6" font-size="78" font-weight="700" letter-spacing="-2.4">Policies</text>
     <text x="132" y="501" fill="#5ddbd1" font-size="34" font-weight="600" letter-spacing="0.4">Deterministic · Versioned · Replayable</text>

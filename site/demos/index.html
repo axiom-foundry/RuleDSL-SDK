@@ -32,8 +32,6 @@
         .container { max-width: var(--max-w); margin: 0 auto; padding: 0 24px; }
         nav { border-bottom: 1px solid var(--border); padding: 16px 0; }
         nav .container { display: flex; justify-content: space-between; align-items: center; }
-        .logo { font-size: 1.25rem; font-weight: 700; color: var(--accent); text-decoration: none; }
-        .logo span { color: var(--muted); font-weight: 400; }
         nav a { color: var(--muted); text-decoration: none; margin-left: 24px; font-size: 0.9rem; }
         nav a:hover { color: var(--text); }
         header { text-align: center; padding: 56px 0 8px; }
@@ -69,11 +67,17 @@
         footer { border-top: 1px solid var(--border); padding: 28px 0 40px; color: var(--muted); font-size: 0.85rem; text-align: center; }
         footer a { color: var(--accent); text-decoration: none; }
     </style>
+  <link rel="icon" type="image/x-icon" sizes="16x16 32x32 48x48" href="../favicon.ico">
+  <link rel="icon" type="image/png" sizes="48x48" href="../assets/favicon-48.png">
+  <link rel="icon" type="image/svg+xml" sizes="any" href="../assets/icon.svg">
+  <link rel="apple-touch-icon" sizes="180x180" href="../apple-touch-icon.png">
+  <link rel="manifest" href="../site.webmanifest">
+  <link rel="stylesheet" href="../assets/brand.css">
 </head>
 <body>
     <nav>
         <div class="container">
-            <a href="../" class="logo">RuleDSL <span>SDK</span></a>
+            <a href="../" class="rule-brand"><img src="../assets/nib.svg" width="32" height="32" alt="">RuleDSL <span class="section-name">SDK</span></a>
             <div>
                 <a href="../">Home</a>
                 <a href="../language/">Language</a>

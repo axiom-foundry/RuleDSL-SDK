@@ -16,15 +16,14 @@ a:hover { text-decoration-thickness: 2px }
 :focus-visible { outline: 3px solid #2488ff; outline-offset: 3px }
 .wrap { width: min(1160px, 93%); margin-inline: auto }
 header { background: white; border-bottom: 1px solid var(--line) }
-header .wrap, .brand, .row, aside, footer, summary, .intro, #choices {
+header .wrap, .row, aside, footer, summary, .intro, #choices {
   display: flex;
   align-items: center;
   justify-content: space-between;
   gap: 1rem;
 }
 header .wrap { min-height: 72px }
-.brand { gap: .55rem; color: var(--ink); font-size: 1.55rem; font-weight: 850; letter-spacing: -.055em; text-decoration: none }
-.brand:hover, summary:hover .view { text-decoration: underline }
+summary:hover .view { text-decoration: underline }
 .subtitle { color: var(--muted); margin-right: auto; border-left: 1px solid var(--line); padding-left: 1rem }
 .versions, .locale { font-size: .875rem; font-weight: 600; color: var(--muted) }
 .versions span { padding: 0 .6rem; color: #849ba7 }
@@ -117,8 +116,6 @@ dialog textarea { width: 100%; resize: vertical; font: .9rem/1.5 ui-monospace, m
 }
 @media (max-width: 740px) {
   header .wrap { min-height: 60px; gap: .55rem }
-  .brand { font-size: 1.22rem; gap: .36rem }
-  .brand img { width: 29px; height: 29px }
   .subtitle { font-size: .81rem; padding-left: .55rem }
   .versions { display: none }
   .locale { font-size: .68rem; padding: .3rem .55rem }
