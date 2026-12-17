@@ -17,7 +17,7 @@
     :root { color-scheme:light; --ink:#102e34; --sub:#364e53; --teal:#006969; --line:#bacdcb; --paper:#fbfcf8; }
     * { box-sizing:border-box } body { margin:0; background:var(--paper); color:var(--ink); font:1rem/1.55 "Segoe UI",Arial,sans-serif; }
     header, main, footer { width:min(100% - 40px, 62rem); margin:auto } header, footer { display:flex; flex-wrap:wrap; align-items:center; justify-content:space-between; gap:1rem; padding:1.4rem 0; }
-    header { border-bottom:1px solid var(--line) } header strong { font-size:1.2rem } header a,footer a { color:var(--ink) }
+    header { border-bottom:1px solid var(--line) } header a,footer a { color:var(--ink) }
     main { padding:clamp(2.8rem,7vw,5rem) 0 } a { color:var(--teal); text-underline-offset:.2em } a:focus-visible { outline:3px solid var(--teal); outline-offset:4px }
     h1,h2,p { margin:0 } h1 { max-width:14ch; font-size:clamp(2.5rem,6.5vw,4.8rem); line-height:1.02; letter-spacing:-.05em; margin:.5rem 0 1.1rem }
     h2 { font-size:clamp(1.45rem,3.5vw,2.05rem); line-height:1.15; letter-spacing:-.03em; margin-bottom:.9rem }
@@ -30,9 +30,15 @@
     ul { margin:.8rem 0; padding-left:1.25rem } li+li { margin-top:.35rem } footer { border-top:1px solid var(--line); font-size:.95rem }
     @media(max-width:34rem){ .receipts { grid-template-columns:1fr } .receipts div+div { border-left:0; border-top:1px solid var(--line) } }
   </style>
+  <link rel="icon" type="image/x-icon" sizes="16x16 32x32 48x48" href="../favicon.ico">
+  <link rel="icon" type="image/png" sizes="48x48" href="../assets/favicon-48.png">
+  <link rel="icon" type="image/svg+xml" sizes="any" href="../assets/icon.svg">
+  <link rel="apple-touch-icon" sizes="180x180" href="../apple-touch-icon.png">
+  <link rel="manifest" href="../site.webmanifest">
+  <link rel="stylesheet" href="../assets/brand.css">
 </head>
 <body>
-<header><strong><a href="../">RuleDSL engine</a></strong><a href="https://github.com/axiom-foundry/RuleDSL-SDK/releases/tag/v1.1.1">Evaluation downloads</a></header>
+<header><a href="../" class="rule-brand on-paper"><img src="../assets/nib-on-white.svg" width="32" height="32" alt="">RuleDSL <span class="section-name">engine</span></a><a href="https://github.com/axiom-foundry/RuleDSL-SDK/releases/tag/v1.1.1">Evaluation downloads</a></header>
 <main>
   <p class="version">v1.1.1 · Release qualification</p>
   <h1>Can one cent change a $10 million decision?</h1>
