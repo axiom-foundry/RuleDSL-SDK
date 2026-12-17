@@ -170,6 +170,14 @@ rules/allow_small.ruledsl.txt
 rules/block_extreme.ruledsl.txt
 rules/manifest.json
 rules/velocity_limits.ruledsl.txt
+site/apple-touch-icon.png
+site/assets/brand.css
+site/assets/favicon-48.png
+site/assets/icon-192.png
+site/assets/icon-512.png
+site/assets/icon.svg
+site/assets/nib-on-white.svg
+site/assets/nib.svg
 site/assets/og-banner-spec.md
 site/assets/og-banner.png
 site/assets/og-banner.svg
@@ -177,6 +185,7 @@ site/assets/ruledsl-duo-demo.mp4
 site/assets/ruledsl-throughput-demo.mp4
 site/assets/ruledsl-workbench-demo.mp4
 site/demos/index.html
+site/favicon.ico
 site/index.html
 site/language/index.html
 site/mcp/demo.css
@@ -187,6 +196,7 @@ site/mcp/records.json
 site/qualification/index.html
 site/qualification/ruledsl-v1.1.0-platforms.png
 site/qualification/ruledsl-v1.1.1-platforms.png
+site/site.webmanifest
 tests/clock_and_outputs.c
 tests/fixtures/evidence_sample.json
 tests/mcp/test_binding_lifecycle.py
