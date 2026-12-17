@@ -1,6 +1,15 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64">
-<path d="M49 4C24 -4 1 12 1 32C1 46 10 56 23 60C4 42 15 8 49 4Z" fill="#003e4c"/>
-<path d="M58 15C38 2 12 16 12 37C12 48 19 57 30 61C14 43 29 11 58 15Z" fill="#007d77"/>
-<path d="M63 29C53 13 23 18 23 40C23 50 28 57 38 61C23 41 44 22 63 29Z" fill="#19b6a5"/>
-<path d="M63 39C55 27 35 30 35 46C35 53 39 59 46 61C39 49 48 36 63 39Z" fill="#85d8cf"/>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 800" role="img" aria-label="RuleDSL">
+  <title>RuleDSL · Fountain pen and braces</title>
+  <defs>
+  <linearGradient id="rule-ink" gradientUnits="userSpaceOnUse" x1="0" y1="0" x2="800" y2="0">
+    <stop offset="0.5" stop-color="#006862"/>
+    <stop offset="0.5" stop-color="#009388"/>
+  </linearGradient>
+</defs>
+<g fill="url(#rule-ink)">
+  <path d="M234 13H566V66H234Z"/>
+  <path fill-rule="evenodd" d="M 272 87 L 272 104 C 272 189 204 263 93 344 C 155 484 253 607 390 787 L 390 454.767 A 42 42 0 1 1 410 454.767 L 410 787 C 547 607 645 484 707 344 C 596 263 528 189 528 104 L 528 87 Z
+    M 341 244 H 324 C 279 244 247 269 247 311 V 340 C 247 374 235 392 205 397 V 423 C 235 428 247 446 247 480 V 509 C 247 551 279 576 324 576 H 341 V 545 C 315 541 301 525 301 498 V 470 C 301 439 284 418 252 410 C 284 402 301 381 301 350 V 322 C 301 295 315 279 341 275 Z
+    M 459 244 H 476 C 521 244 553 269 553 311 V 340 C 553 374 565 392 595 397 V 423 C 565 428 553 446 553 480 V 509 C 553 551 521 576 476 576 H 459 V 545 C 485 541 499 525 499 498 V 470 C 499 439 516 418 548 410 C 516 402 499 381 499 350 V 322 C 499 295 485 279 459 275 Z"/>
+</g>
 </svg>
